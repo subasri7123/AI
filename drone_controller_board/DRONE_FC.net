@@ -1,0 +1,10976 @@
+(export
+	(version "E")
+	(design
+		(source "/home/antigravity/subasri7123/AI/drone_controller_board/DRONE_FC.kicad_sch")
+		(date "2026-12-28T19:40:22")
+		(tool "Eeschema 10.0.9-10.0.9~ubuntu24.04.1")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "DRONE FLIGHT CONTROLLER — STM32H743 (DJI-Class Architecture)")
+				(company "Open Hardware / India-Sourced Design")
+				(rev "1.0")
+				(date "2026-12-28")
+				(source "DRONE_FC.kicad_sch")
+				(comment
+					(number "1")
+					(value "Hierarchical Root | 14+ Market FCs Benchmarked | LionCircuits & Robu.in Primary Sourcing")
+				)
+				(comment
+					(number "2")
+					(value "Sheet 1 of 7")
+				)
+				(comment
+					(number "3")
+					(value "Sourcing Priority: LionCircuits & Robu.in -> Element14 -> DigiKey/Mouser")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "2")
+			(name "/Power Supply, Protection & Sensing/")
+			(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			(title_block
+				(title "DRONE FC — Power Supply, Protection & Sensing")
+				(company "Open Hardware / India-Sourced Design")
+				(rev "1.0")
+				(date "2026-12-28")
+				(source "power.kicad_sch")
+				(comment
+					(number "1")
+					(value "2S-6S LiPo (7.4-25.2V) -> 5V/3.5A (TPS54360), 9V/2A (TPS54231), 3V3 MCU & 3V3_SNS LDOs")
+				)
+				(comment
+					(number "2")
+					(value "Sheet 2 of 7")
+				)
+				(comment
+					(number "3")
+					(value "Sourcing Priority: LionCircuits & Robu.in -> Element14 -> DigiKey/Mouser")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "3")
+			(name "/4-in-1 ESC Interface & M5-M8 Expansion/")
+			(tstamps "/7e611c33-807d-468c-a337-0dd695b91674/")
+			(title_block
+				(title "DRONE FC — 4-in-1 ESC Interface & M5-M8 Expansion")
+				(company "Open Hardware / India-Sourced Design")
+				(rev "1.0")
+				(date "2026-12-28")
+				(source "motor_esc.kicad_sch")
+				(comment
+					(number "1")
+					(value "JST-SH 8-pin 4-in-1 ESC (DShot300/600/1200) + M5-M8 Aux Motors/Servos")
+				)
+				(comment
+					(number "2")
+					(value "Sheet 5 of 7")
+				)
+				(comment
+					(number "3")
+					(value "Sourcing Priority: LionCircuits & Robu.in -> Element14 -> DigiKey/Mouser")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "4")
+			(name "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+			(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			(title_block
+				(title "DRONE FC — STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+				(company "Open Hardware / India-Sourced Design")
+				(rev "1.0")
+				(date "2026-12-28")
+				(source "mcu.kicad_sch")
+				(comment
+					(number "1")
+					(value "480MHz Cortex-M7, 2MB Flash, 1MB RAM — LionCircuits & Robu.in stocked")
+				)
+				(comment
+					(number "2")
+					(value "Sheet 3 of 7")
+				)
+				(comment
+					(number "3")
+					(value "Sourcing Priority: LionCircuits & Robu.in -> Element14 -> DigiKey/Mouser")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "5")
+			(name "/Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX/")
+			(tstamps "/9e3b5fb6-9150-49bd-9d57-9230db7cae29/")
+			(title_block
+				(title "DRONE FC — Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX")
+				(company "Open Hardware / India-Sourced Design")
+				(rev "1.0")
+				(date "2026-12-28")
+				(source "video_osd.kicad_sch")
+				(comment
+					(number "1")
+					(value "Dual Video Support: AT7456E Analog OSD (SPI2) + 6-pin JST-GH DJI O3/O4 / Walksnail HD")
+				)
+				(comment
+					(number "2")
+					(value "Sheet 6 of 7")
+				)
+				(comment
+					(number "3")
+					(value "Sourcing Priority: LionCircuits & Robu.in -> Element14 -> DigiKey/Mouser")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "6")
+			(name "/Dual IMUs, Barometer & Magnetometer/")
+			(tstamps "/53764a5c-e63f-484d-b0c6-6698caddb8ee/")
+			(title_block
+				(title "DRONE FC — Dual IMUs, Barometer & Magnetometer")
+				(company "Open Hardware / India-Sourced Design")
+				(rev "1.0")
+				(date "2026-12-28")
+				(source "sensors.kicad_sch")
+				(comment
+					(number "1")
+					(value "Isolated +3V3_SNS rail | Dual ICM-42688-P (SPI1/SPI3) + BMP388 + BMM150 (I2C2)")
+				)
+				(comment
+					(number "2")
+					(value "Sheet 4 of 7")
+				)
+				(comment
+					(number "3")
+					(value "Sourcing Priority: LionCircuits & Robu.in -> Element14 -> DigiKey/Mouser")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "7")
+			(name "/External Ports, DroneCAN, Blackbox & LED/")
+			(tstamps "/0567ef74-caf0-4e8a-9a53-1136354e131d/")
+			(title_block
+				(title "DRONE FC — External Ports, DroneCAN, Blackbox & LED")
+				(company "Open Hardware / India-Sourced Design")
+				(rev "1.0")
+				(date "2026-12-28")
+				(source "ports_comm.kicad_sch")
+				(comment
+					(number "1")
+					(value "GPS/Compass, RC RX (ELRS/CRSF), Telemetry, DroneCAN (TJA1051), I2C, microSD, W25Q128, WS2812B")
+				)
+				(comment
+					(number "2")
+					(value "Sheet 7 of 7")
+				)
+				(comment
+					(number "3")
+					(value "Sourcing Priority: LionCircuits & Robu.in -> Element14 -> DigiKey/Mouser")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "470uF/35V")
+			(fields
+				(field
+					(name "MPN") "EEU-FR1V471")
+				(field
+					(name "Supplier") "Element14 / Robu.in")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "CP")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "EEU-FR1V471")
+			)
+			(property
+				(name "Supplier")
+				(value "Element14 / Robu.in")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "a9234e10-2ecb-4ba9-aa36-3b42ae35b1f9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "100nF/50V")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "1eb4fcf9-7759-4a86-b041-38da9b7b1d76")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "10uF/50V")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "191146cc-e9b9-44c0-8913-2fa2a0079c51")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "2.2nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "3a516d83-70dc-40ed-b5cf-6ac201f0c784")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "100nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "5be57464-fd8d-4fcf-8d3f-aa804eb2e4df")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "22uF/16V")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "02741135-84e3-43d7-accc-fee05aa91938")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C8")
+			(value "22uF/16V")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "5214208a-594f-4465-abe9-2aa066af2086")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C9")
+			(value "10uF/50V")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "f156cce8-81ab-4c83-9eca-291da78e5545")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C10")
+			(value "10nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "913e1b3b-4d6e-483f-9762-561a97e79c06")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C11")
+			(value "100nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "fb04bf94-d188-4cf8-9789-ad819606e9ff")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C12")
+			(value "2.2nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "56b12e68-d714-4cd3-b156-a10dd1e23918")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C13")
+			(value "22uF/16V")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "d8e8eafe-47b5-4af9-89a9-eb5a3301c5ec")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C14")
+			(value "10uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "b86fe242-ddd1-4790-bb54-1600d07ed035")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C17")
+			(value "10uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "efed0a51-011d-47c3-9edf-074b9cfc5192")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C21")
+			(value "100nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "02bd5f8c-fd86-40e3-8f0b-564d64cbf359")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "SMBJ30A")
+			(fields
+				(field
+					(name "MPN") "SMBJ30A")
+				(field
+					(name "Supplier") "LionCircuits / Element14")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "D_TVS")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "SMBJ30A")
+			)
+			(property
+				(name "Supplier")
+				(value "LionCircuits / Element14")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "5d33301e-213b-4b86-9320-9003e56482be")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "SS36")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "D_SCH")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "75168f9f-d8e3-454e-90b8-e727d909535c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D3")
+			(value "SS34")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "D_SCH")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "b14d57a3-137b-40d2-b9f3-749827d73b67")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D4")
+			(value "SS14")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "D_SCH")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "bc450a38-6857-4d13-a8e4-82b7c695da9e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D5")
+			(value "SS14")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "D_SCH")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "94beb5ac-6602-406b-981d-ed0b03f4630c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "XT60_VBAT")
+			(footprint "Connector_AMASS:AMASS_XT60-M_1x02_P7.20mm_Vertical")
+			(fields
+				(field
+					(name "MPN") "XT60PW-M")
+				(field
+					(name "Supplier") "Robu.in / Local")
+				(field
+					(name "Footprint") "Connector_AMASS:AMASS_XT60-M_1x02_P7.20mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_2")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "XT60PW-M")
+			)
+			(property
+				(name "Supplier")
+				(value "Robu.in / Local")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "f9419313-45b2-4b20-af1d-5699dec67417")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L1")
+			(value "10uH/4A")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "L")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "1c626043-d839-489b-82ae-a3850d6986aa")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L2")
+			(value "15uH/2.5A")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "L")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "d78423c1-7cc6-405a-942a-8474583e9e1a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "LD1")
+			(value "GREEN")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "LED")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "f56fc694-408a-4352-a38b-379fdfa5932e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "100k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "94d22d6f-1212-4d45-a128-343de620c1b3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "22k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "e189aa54-5511-4480-9e0a-029e2d0f9e01")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "162k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "d06f764f-e1a9-45b9-baa9-1e9029f78c6d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "15k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "2944eccf-a29c-4278-8b43-1f5fb3d6c58b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "52.3k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "50c35129-5b2d-454b-a381-5894c1da4065")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "10k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "7a4d87da-cd6c-48d3-9f91-52389316b217")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "102k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "4bbb34ac-819a-49aa-ac51-9557b28af287")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "10k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "85be0d84-3170-4d31-a65b-fdb905c64fce")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R9")
+			(value "22k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "7540f85c-ba7d-41d9-bdb4-c63513ff924d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R10")
+			(value "100k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "8c9f227c-3915-496e-bdd0-9e1655e06df6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R11")
+			(value "1k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "b0da513f-9410-4c40-a956-b31c96840008")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R12")
+			(value "180k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "7bb58d56-3540-449d-81fc-a243d1a4aca8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R13")
+			(value "10k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "0447a8a2-254e-4300-90d4-c9207844fe3f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R14")
+			(value "1k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "d90d2c21-8f1c-4e8b-8840-1db4bfb29cc5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "TPS54360DDAR")
+			(fields
+				(field
+					(name "MPN") "TPS54360DDAR")
+				(field
+					(name "Supplier") "LionCircuits")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "TPS54360")
+				(description "4.5-60V 3.5A Step-Down Buck Converter")
+			)
+			(property
+				(name "MPN")
+				(value "TPS54360DDAR")
+			)
+			(property
+				(name "Supplier")
+				(value "LionCircuits")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "4c4430a0-ff81-4817-a03a-055ca75c7564")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "TPS54231DRG4")
+			(fields
+				(field
+					(name "MPN") "TPS54231DRG4")
+				(field
+					(name "Supplier") "LionCircuits")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "TPS54231")
+				(description "3.5-28V 2A Step-Down Buck Converter")
+			)
+			(property
+				(name "MPN")
+				(value "TPS54231DRG4")
+			)
+			(property
+				(name "Supplier")
+				(value "LionCircuits")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "af146364-e272-4a69-87d3-c6f9e3b4230b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "AP2112K-3.3")
+			(fields
+				(field
+					(name "MPN") "AP2112K-3.3TRG1")
+				(field
+					(name "Supplier") "Element14 / DigiKey")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "LDO_3V3")
+				(description "600mA Low-Noise 3.3V LDO")
+			)
+			(property
+				(name "MPN")
+				(value "AP2112K-3.3TRG1")
+			)
+			(property
+				(name "Supplier")
+				(value "Element14 / DigiKey")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "4d945bec-d741-47d7-a6bb-1e4005e67816")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U4")
+			(value "AP2112K-3.3")
+			(fields
+				(field
+					(name "MPN") "AP2112K-3.3TRG1")
+				(field
+					(name "Supplier") "Element14 / DigiKey")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "LDO_3V3")
+				(description "600mA Low-Noise 3.3V LDO")
+			)
+			(property
+				(name "MPN")
+				(value "AP2112K-3.3TRG1")
+			)
+			(property
+				(name "Supplier")
+				(value "Element14 / DigiKey")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power Supply, Protection & Sensing")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/Power Supply, Protection & Sensing/")
+				(tstamps "/ac526500-b89b-4f33-9781-c06eb9a4a779/")
+			)
+			(tstamps "541dbf28-17f6-439b-92b9-7a013e2ed4b4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J5")
+			(value "JST-SH_8P_ESC")
+			(fields
+				(field
+					(name "MPN") "SM08B-SRSS-TB")
+				(field
+					(name "Supplier") "Robu.in / DigiKey")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_8")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "SM08B-SRSS-TB")
+			)
+			(property
+				(name "Supplier")
+				(value "Robu.in / DigiKey")
+			)
+			(property
+				(name "Sheetname")
+				(value "4-in-1 ESC Interface & M5-M8 Expansion")
+			)
+			(property
+				(name "Sheetfile")
+				(value "motor_esc.kicad_sch")
+			)
+			(sheetpath
+				(names "/4-in-1 ESC Interface & M5-M8 Expansion/")
+				(tstamps "/7e611c33-807d-468c-a337-0dd695b91674/")
+			)
+			(tstamps "ecb9e74b-8983-4db8-81aa-39500d1b884c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J6")
+			(value "M5-M8_HDR")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_6")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "4-in-1 ESC Interface & M5-M8 Expansion")
+			)
+			(property
+				(name "Sheetfile")
+				(value "motor_esc.kicad_sch")
+			)
+			(sheetpath
+				(names "/4-in-1 ESC Interface & M5-M8 Expansion/")
+				(tstamps "/7e611c33-807d-468c-a337-0dd695b91674/")
+			)
+			(tstamps "ec43e31f-9bf4-4fb4-a0f8-c2aaa7e76a2c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R26")
+			(value "33R")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "4-in-1 ESC Interface & M5-M8 Expansion")
+			)
+			(property
+				(name "Sheetfile")
+				(value "motor_esc.kicad_sch")
+			)
+			(sheetpath
+				(names "/4-in-1 ESC Interface & M5-M8 Expansion/")
+				(tstamps "/7e611c33-807d-468c-a337-0dd695b91674/")
+			)
+			(tstamps "e12c416d-ae9a-4f67-90e4-ca011939d18a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R27")
+			(value "33R")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "4-in-1 ESC Interface & M5-M8 Expansion")
+			)
+			(property
+				(name "Sheetfile")
+				(value "motor_esc.kicad_sch")
+			)
+			(sheetpath
+				(names "/4-in-1 ESC Interface & M5-M8 Expansion/")
+				(tstamps "/7e611c33-807d-468c-a337-0dd695b91674/")
+			)
+			(tstamps "d9b983ed-b726-4964-b970-bf3ee2c23f8d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R28")
+			(value "33R")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "4-in-1 ESC Interface & M5-M8 Expansion")
+			)
+			(property
+				(name "Sheetfile")
+				(value "motor_esc.kicad_sch")
+			)
+			(sheetpath
+				(names "/4-in-1 ESC Interface & M5-M8 Expansion/")
+				(tstamps "/7e611c33-807d-468c-a337-0dd695b91674/")
+			)
+			(tstamps "a6e5ee35-2a34-4f09-9166-32f498b07448")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R29")
+			(value "33R")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "4-in-1 ESC Interface & M5-M8 Expansion")
+			)
+			(property
+				(name "Sheetfile")
+				(value "motor_esc.kicad_sch")
+			)
+			(sheetpath
+				(names "/4-in-1 ESC Interface & M5-M8 Expansion/")
+				(tstamps "/7e611c33-807d-468c-a337-0dd695b91674/")
+			)
+			(tstamps "b11891aa-694c-4a2d-b5e5-048cf5706419")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R30")
+			(value "33R")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "4-in-1 ESC Interface & M5-M8 Expansion")
+			)
+			(property
+				(name "Sheetfile")
+				(value "motor_esc.kicad_sch")
+			)
+			(sheetpath
+				(names "/4-in-1 ESC Interface & M5-M8 Expansion/")
+				(tstamps "/7e611c33-807d-468c-a337-0dd695b91674/")
+			)
+			(tstamps "8ab605b7-d285-4883-8ee1-21e1cc62df94")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R31")
+			(value "33R")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "4-in-1 ESC Interface & M5-M8 Expansion")
+			)
+			(property
+				(name "Sheetfile")
+				(value "motor_esc.kicad_sch")
+			)
+			(sheetpath
+				(names "/4-in-1 ESC Interface & M5-M8 Expansion/")
+				(tstamps "/7e611c33-807d-468c-a337-0dd695b91674/")
+			)
+			(tstamps "a8007cb0-de8c-43c8-ad1c-dc08aa86b7ed")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R32")
+			(value "33R")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "4-in-1 ESC Interface & M5-M8 Expansion")
+			)
+			(property
+				(name "Sheetfile")
+				(value "motor_esc.kicad_sch")
+			)
+			(sheetpath
+				(names "/4-in-1 ESC Interface & M5-M8 Expansion/")
+				(tstamps "/7e611c33-807d-468c-a337-0dd695b91674/")
+			)
+			(tstamps "385ef636-5c0d-4aef-b824-a9387ef6053e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R33")
+			(value "33R")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "4-in-1 ESC Interface & M5-M8 Expansion")
+			)
+			(property
+				(name "Sheetfile")
+				(value "motor_esc.kicad_sch")
+			)
+			(sheetpath
+				(names "/4-in-1 ESC Interface & M5-M8 Expansion/")
+				(tstamps "/7e611c33-807d-468c-a337-0dd695b91674/")
+			)
+			(tstamps "faa9b718-11da-4cb9-9c5a-cb6d9d60a4ef")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C22")
+			(value "20pF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "bcf158a6-9d75-4682-adaf-0b653529a79d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C23")
+			(value "20pF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "f245bfd0-2929-4cb4-8c84-7661e69b2a25")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C24")
+			(value "4.7uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "cf94c07f-67e8-4ecd-9eba-76cb0a6ebe89")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C25")
+			(value "100nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "270b715a-c00c-4421-bf89-064f14cf96ab")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C26")
+			(value "100nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "2a54b5bd-acfa-4795-b360-94c1fafd06cf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C27")
+			(value "100nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "b7693a39-601d-42f0-9354-706462e6c547")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C28")
+			(value "100nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "25a61e09-c265-406b-ab29-a0d7db75bab0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C33")
+			(value "2.2uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "52a3a76f-a19a-4b01-8679-1fffcc6694ad")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C34")
+			(value "2.2uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "00802796-fdac-4a2a-a38c-20abcb82c76a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "FB1")
+			(value "600R@100MHz")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "FB")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "e5436b89-5f7f-4409-9d90-fd2a9d2676a7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "USB-C")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "USB_C")
+				(description "USB Type-C Receptacle (USB 2.0)")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "f15ba8d2-73a7-43cf-8a98-3036fa4223f7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "SWD_HDR")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_4")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "7cf2e278-0c04-4f2c-9624-a0b1f7c4d853")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J4")
+			(value "BUZZER_5V")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "10d69919-5293-47fc-ba56-54c3876cc618")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "LD2")
+			(value "BLUE_STAT")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "LED")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "6d5c050d-ef66-4922-b22a-2332357dace4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "LD3")
+			(value "AMBER_ACT")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "LED")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "614a66fc-d1ce-4957-b29f-12b6c7585471")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q1")
+			(value "2N7002")
+			(fields
+				(field
+					(name "MPN") "2N7002")
+				(field
+					(name "Supplier") "LionCircuits / Robu.in")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "NMOS")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "2N7002")
+			)
+			(property
+				(name "Supplier")
+				(value "LionCircuits / Robu.in")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "bc9d21b0-08f6-4dde-a953-f845b640ffe9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R15")
+			(value "10k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "abac517e-737e-4c7a-b930-20b7e59e544a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R16")
+			(value "5.1k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "4e9c41ba-8de1-47ea-a86f-3c953a6aaa4c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R17")
+			(value "5.1k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "99885d0d-9a38-4745-bc67-f2031a4ec30e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R20")
+			(value "1k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "9a0c6c77-a5fc-4e57-a922-513fe6f8e1b0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R21")
+			(value "1k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "5d29d41d-4890-4509-aaa9-cd823256edff")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R22")
+			(value "1k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "8aa19092-897f-406a-8404-5e71ddc4f9f6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R23")
+			(value "100k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "0ce9bca0-8f5d-4377-9a7b-10e69b02d9eb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW1")
+			(value "BOOT0")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "SW_PUSH")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "57a9d09d-51ca-4a02-bd36-662e3171a683")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW2")
+			(value "NRST")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "SW_PUSH")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "ac52a347-b567-45f1-85f2-799bb834f594")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U5")
+			(value "STM32H743VIT6")
+			(fields
+				(field
+					(name "MPN") "STM32H743VIT6")
+				(field
+					(name "Supplier") "LionCircuits / Robu.in")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "STM32H743")
+				(description "STM32H743VIT6 480MHz Cortex-M7 2MB Flash 1MB RAM")
+			)
+			(property
+				(name "MPN")
+				(value "STM32H743VIT6")
+			)
+			(property
+				(name "Supplier")
+				(value "LionCircuits / Robu.in")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "a6dacdf0-a97a-4c2f-bc1c-5fc1e532f81d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "62")
+						)
+						(pin
+							(num "63")
+						)
+						(pin
+							(num "64")
+						)
+						(pin
+							(num "65")
+						)
+						(pin
+							(num "67")
+						)
+						(pin
+							(num "66")
+						)
+						(pin
+							(num "68")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "41")
+						)
+						(pin
+							(num "42")
+						)
+						(pin
+							(num "43")
+						)
+						(pin
+							(num "44")
+						)
+						(pin
+							(num "45")
+						)
+						(pin
+							(num "46")
+						)
+						(pin
+							(num "47")
+						)
+						(pin
+							(num "48")
+						)
+						(pin
+							(num "49")
+						)
+						(pin
+							(num "50")
+						)
+						(pin
+							(num "51")
+						)
+						(pin
+							(num "52")
+						)
+						(pin
+							(num "53")
+						)
+						(pin
+							(num "54")
+						)
+						(pin
+							(num "55")
+						)
+						(pin
+							(num "56")
+						)
+						(pin
+							(num "57")
+						)
+						(pin
+							(num "58")
+						)
+						(pin
+							(num "59")
+						)
+						(pin
+							(num "60")
+						)
+						(pin
+							(num "61")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U6")
+			(value "USBLC6-2SC6")
+			(fields
+				(field
+					(name "MPN") "USBLC6-2SC6")
+				(field
+					(name "Supplier") "LionCircuits / Robu.in")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "USBLC6")
+				(description "USB 2.0 ESD Protection")
+			)
+			(property
+				(name "MPN")
+				(value "USBLC6-2SC6")
+			)
+			(property
+				(name "Supplier")
+				(value "LionCircuits / Robu.in")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "fee886c3-6a65-4f09-8532-d9eccd00c9a5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Y1")
+			(value "8MHz")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Crystal")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "STM32H743VIT6 MCU, USB-C, SWD & Buzzer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "mcu.kicad_sch")
+			)
+			(sheetpath
+				(names "/STM32H743VIT6 MCU, USB-C, SWD & Buzzer/")
+				(tstamps "/704ccf76-eac7-45af-9154-6144dc546b56/")
+			)
+			(tstamps "81afa1fa-d248-4184-9b43-d32e1ce64c11")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C48")
+			(value "100nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX")
+			)
+			(property
+				(name "Sheetfile")
+				(value "video_osd.kicad_sch")
+			)
+			(sheetpath
+				(names "/Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX/")
+				(tstamps "/9e3b5fb6-9150-49bd-9d57-9230db7cae29/")
+			)
+			(tstamps "c447136d-e8c3-43b9-887d-92f62fe5a548")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C49")
+			(value "220uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX")
+			)
+			(property
+				(name "Sheetfile")
+				(value "video_osd.kicad_sch")
+			)
+			(sheetpath
+				(names "/Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX/")
+				(tstamps "/9e3b5fb6-9150-49bd-9d57-9230db7cae29/")
+			)
+			(tstamps "c5ad5003-993f-40f2-aefe-d6f2fee74222")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J7")
+			(value "ANALOG_CAM")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX")
+			)
+			(property
+				(name "Sheetfile")
+				(value "video_osd.kicad_sch")
+			)
+			(sheetpath
+				(names "/Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX/")
+				(tstamps "/9e3b5fb6-9150-49bd-9d57-9230db7cae29/")
+			)
+			(tstamps "974a8c79-bc14-4141-8d8f-65be8ab4caa4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J8")
+			(value "ANALOG_VTX")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_4")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX")
+			)
+			(property
+				(name "Sheetfile")
+				(value "video_osd.kicad_sch")
+			)
+			(sheetpath
+				(names "/Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX/")
+				(tstamps "/9e3b5fb6-9150-49bd-9d57-9230db7cae29/")
+			)
+			(tstamps "6007749b-2709-4329-a44c-40ba474cc583")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J9")
+			(value "CAM_PWR_SEL")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX")
+			)
+			(property
+				(name "Sheetfile")
+				(value "video_osd.kicad_sch")
+			)
+			(sheetpath
+				(names "/Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX/")
+				(tstamps "/9e3b5fb6-9150-49bd-9d57-9230db7cae29/")
+			)
+			(tstamps "02cdff8f-b11b-46c7-b74b-8a5d05c5db6e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J10")
+			(value "DJI_O3_HD_VTX")
+			(fields
+				(field
+					(name "MPN") "SM06B-GHS-TB")
+				(field
+					(name "Supplier") "Robu.in / Element14")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_6")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "SM06B-GHS-TB")
+			)
+			(property
+				(name "Supplier")
+				(value "Robu.in / Element14")
+			)
+			(property
+				(name "Sheetname")
+				(value "Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX")
+			)
+			(property
+				(name "Sheetfile")
+				(value "video_osd.kicad_sch")
+			)
+			(sheetpath
+				(names "/Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX/")
+				(tstamps "/9e3b5fb6-9150-49bd-9d57-9230db7cae29/")
+			)
+			(tstamps "9c367acc-c8fa-4b80-8f64-f5b7f746c7b9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R34")
+			(value "75R")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX")
+			)
+			(property
+				(name "Sheetfile")
+				(value "video_osd.kicad_sch")
+			)
+			(sheetpath
+				(names "/Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX/")
+				(tstamps "/9e3b5fb6-9150-49bd-9d57-9230db7cae29/")
+			)
+			(tstamps "3d8d6d8b-006f-42fd-b383-f63deb813317")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R35")
+			(value "75R")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX")
+			)
+			(property
+				(name "Sheetfile")
+				(value "video_osd.kicad_sch")
+			)
+			(sheetpath
+				(names "/Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX/")
+				(tstamps "/9e3b5fb6-9150-49bd-9d57-9230db7cae29/")
+			)
+			(tstamps "ba3237ee-9558-4a34-94c2-4bfcbd2f9da5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U11")
+			(value "AT7456E")
+			(fields
+				(field
+					(name "MPN") "AT7456E")
+				(field
+					(name "Supplier") "DigiKey / Mouser / Element14")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "AT7456E")
+				(description "Analog On-Screen Display IC (MAX7456 compatible)")
+			)
+			(property
+				(name "MPN")
+				(value "AT7456E")
+			)
+			(property
+				(name "Supplier")
+				(value "DigiKey / Mouser / Element14")
+			)
+			(property
+				(name "Sheetname")
+				(value "Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX")
+			)
+			(property
+				(name "Sheetfile")
+				(value "video_osd.kicad_sch")
+			)
+			(sheetpath
+				(names "/Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX/")
+				(tstamps "/9e3b5fb6-9150-49bd-9d57-9230db7cae29/")
+			)
+			(tstamps "6c005cfb-9ed7-4839-b6cd-6154caf49cbf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Y2")
+			(value "27MHz")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Crystal")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX")
+			)
+			(property
+				(name "Sheetfile")
+				(value "video_osd.kicad_sch")
+			)
+			(sheetpath
+				(names "/Analog OSD (AT7456E) & DJI O3/O4 Digital HD VTX/")
+				(tstamps "/9e3b5fb6-9150-49bd-9d57-9230db7cae29/")
+			)
+			(tstamps "3c6ddf75-220f-4066-aa4b-eef43156b97b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C36")
+			(value "100nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Dual IMUs, Barometer & Magnetometer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sensors.kicad_sch")
+			)
+			(sheetpath
+				(names "/Dual IMUs, Barometer & Magnetometer/")
+				(tstamps "/53764a5c-e63f-484d-b0c6-6698caddb8ee/")
+			)
+			(tstamps "70a4b63e-1f54-4f23-82bb-d240892888e2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C37")
+			(value "1uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Dual IMUs, Barometer & Magnetometer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sensors.kicad_sch")
+			)
+			(sheetpath
+				(names "/Dual IMUs, Barometer & Magnetometer/")
+				(tstamps "/53764a5c-e63f-484d-b0c6-6698caddb8ee/")
+			)
+			(tstamps "b31f9950-3cd2-4488-99c5-4e1068f7cc30")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C38")
+			(value "100nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Dual IMUs, Barometer & Magnetometer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sensors.kicad_sch")
+			)
+			(sheetpath
+				(names "/Dual IMUs, Barometer & Magnetometer/")
+				(tstamps "/53764a5c-e63f-484d-b0c6-6698caddb8ee/")
+			)
+			(tstamps "11bccda2-beda-467f-b385-f21c57f587ad")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C39")
+			(value "1uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Dual IMUs, Barometer & Magnetometer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sensors.kicad_sch")
+			)
+			(sheetpath
+				(names "/Dual IMUs, Barometer & Magnetometer/")
+				(tstamps "/53764a5c-e63f-484d-b0c6-6698caddb8ee/")
+			)
+			(tstamps "857b1292-b198-449b-8950-3cc2021b3534")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C40")
+			(value "100nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Dual IMUs, Barometer & Magnetometer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sensors.kicad_sch")
+			)
+			(sheetpath
+				(names "/Dual IMUs, Barometer & Magnetometer/")
+				(tstamps "/53764a5c-e63f-484d-b0c6-6698caddb8ee/")
+			)
+			(tstamps "21f6038c-daf0-4fa1-afae-560d425f8b19")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R24")
+			(value "4.7k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Dual IMUs, Barometer & Magnetometer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sensors.kicad_sch")
+			)
+			(sheetpath
+				(names "/Dual IMUs, Barometer & Magnetometer/")
+				(tstamps "/53764a5c-e63f-484d-b0c6-6698caddb8ee/")
+			)
+			(tstamps "c074d600-6b6f-47c2-9a1e-dae2d224be5f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R25")
+			(value "4.7k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Dual IMUs, Barometer & Magnetometer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sensors.kicad_sch")
+			)
+			(sheetpath
+				(names "/Dual IMUs, Barometer & Magnetometer/")
+				(tstamps "/53764a5c-e63f-484d-b0c6-6698caddb8ee/")
+			)
+			(tstamps "9d831ca6-a47c-4fe1-98bc-cc6b563b8b0c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U7")
+			(value "ICM-42688-P")
+			(fields
+				(field
+					(name "MPN") "ICM-42688-P")
+				(field
+					(name "Supplier") "LionCircuits / Robu.in")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "ICM42688P")
+				(description "High-Precision 6-Axis IMU (SPI)")
+			)
+			(property
+				(name "MPN")
+				(value "ICM-42688-P")
+			)
+			(property
+				(name "Supplier")
+				(value "LionCircuits / Robu.in")
+			)
+			(property
+				(name "Sheetname")
+				(value "Dual IMUs, Barometer & Magnetometer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sensors.kicad_sch")
+			)
+			(sheetpath
+				(names "/Dual IMUs, Barometer & Magnetometer/")
+				(tstamps "/53764a5c-e63f-484d-b0c6-6698caddb8ee/")
+			)
+			(tstamps "2bf129d6-f181-4e72-9b0c-5539c195c923")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U8")
+			(value "ICM-42688-P")
+			(fields
+				(field
+					(name "MPN") "ICM-42688-P")
+				(field
+					(name "Supplier") "LionCircuits / Robu.in")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "ICM42688P")
+				(description "High-Precision 6-Axis IMU (SPI)")
+			)
+			(property
+				(name "MPN")
+				(value "ICM-42688-P")
+			)
+			(property
+				(name "Supplier")
+				(value "LionCircuits / Robu.in")
+			)
+			(property
+				(name "Sheetname")
+				(value "Dual IMUs, Barometer & Magnetometer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sensors.kicad_sch")
+			)
+			(sheetpath
+				(names "/Dual IMUs, Barometer & Magnetometer/")
+				(tstamps "/53764a5c-e63f-484d-b0c6-6698caddb8ee/")
+			)
+			(tstamps "02119452-8bed-43ae-9635-a1fb59d1f7f4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U9")
+			(value "BMP388")
+			(fields
+				(field
+					(name "MPN") "BMP388")
+				(field
+					(name "Supplier") "Robu.in / DigiKey")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "BMP388")
+				(description "24-bit Barometric Pressure Sensor (I2C addr 0x76)")
+			)
+			(property
+				(name "MPN")
+				(value "BMP388")
+			)
+			(property
+				(name "Supplier")
+				(value "Robu.in / DigiKey")
+			)
+			(property
+				(name "Sheetname")
+				(value "Dual IMUs, Barometer & Magnetometer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sensors.kicad_sch")
+			)
+			(sheetpath
+				(names "/Dual IMUs, Barometer & Magnetometer/")
+				(tstamps "/53764a5c-e63f-484d-b0c6-6698caddb8ee/")
+			)
+			(tstamps "b39c41da-f11a-42bc-ae1e-fb244bc37897")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U10")
+			(value "BMM150")
+			(fields
+				(field
+					(name "MPN") "BMM150")
+				(field
+					(name "Supplier") "Robu.in / Mouser")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "BMM150")
+				(description "3-Axis Geomagnetic Sensor (I2C addr 0x10)")
+			)
+			(property
+				(name "MPN")
+				(value "BMM150")
+			)
+			(property
+				(name "Supplier")
+				(value "Robu.in / Mouser")
+			)
+			(property
+				(name "Sheetname")
+				(value "Dual IMUs, Barometer & Magnetometer")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sensors.kicad_sch")
+			)
+			(sheetpath
+				(names "/Dual IMUs, Barometer & Magnetometer/")
+				(tstamps "/53764a5c-e63f-484d-b0c6-6698caddb8ee/")
+			)
+			(tstamps "2605b828-194a-4a34-b693-54cde23e335b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J11")
+			(value "GPS_MAG")
+			(fields
+				(field
+					(name "MPN") "SM06B-GHS-TB")
+				(field
+					(name "Supplier") "Robu.in / Element14")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_6")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "SM06B-GHS-TB")
+			)
+			(property
+				(name "Supplier")
+				(value "Robu.in / Element14")
+			)
+			(property
+				(name "Sheetname")
+				(value "External Ports, DroneCAN, Blackbox & LED")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ports_comm.kicad_sch")
+			)
+			(sheetpath
+				(names "/External Ports, DroneCAN, Blackbox & LED/")
+				(tstamps "/0567ef74-caf0-4e8a-9a53-1136354e131d/")
+			)
+			(tstamps "13374f28-23ea-4812-92b0-848def622b08")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J12")
+			(value "RC_RX_UART6")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_4")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "External Ports, DroneCAN, Blackbox & LED")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ports_comm.kicad_sch")
+			)
+			(sheetpath
+				(names "/External Ports, DroneCAN, Blackbox & LED/")
+				(tstamps "/0567ef74-caf0-4e8a-9a53-1136354e131d/")
+			)
+			(tstamps "c100bd46-780a-4c7e-92de-90823171c3b5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J13")
+			(value "TELEM_UART3")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_4")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "External Ports, DroneCAN, Blackbox & LED")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ports_comm.kicad_sch")
+			)
+			(sheetpath
+				(names "/External Ports, DroneCAN, Blackbox & LED/")
+				(tstamps "/0567ef74-caf0-4e8a-9a53-1136354e131d/")
+			)
+			(tstamps "d00f8876-2960-43b4-b73e-836a60bbb0ea")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J14")
+			(value "SPARE_UART7")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_4")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "External Ports, DroneCAN, Blackbox & LED")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ports_comm.kicad_sch")
+			)
+			(sheetpath
+				(names "/External Ports, DroneCAN, Blackbox & LED/")
+				(tstamps "/0567ef74-caf0-4e8a-9a53-1136354e131d/")
+			)
+			(tstamps "ae204a2b-7eb8-40eb-b136-be2ef687c561")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J15")
+			(value "I2C1_EXP")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_4")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "External Ports, DroneCAN, Blackbox & LED")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ports_comm.kicad_sch")
+			)
+			(sheetpath
+				(names "/External Ports, DroneCAN, Blackbox & LED/")
+				(tstamps "/0567ef74-caf0-4e8a-9a53-1136354e131d/")
+			)
+			(tstamps "7d4bb033-3921-4dc3-9645-5507da1b4a66")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J16")
+			(value "DRONECAN_4P")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_4")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "External Ports, DroneCAN, Blackbox & LED")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ports_comm.kicad_sch")
+			)
+			(sheetpath
+				(names "/External Ports, DroneCAN, Blackbox & LED/")
+				(tstamps "/0567ef74-caf0-4e8a-9a53-1136354e131d/")
+			)
+			(tstamps "98a813c3-2f5b-4d3b-b902-2a6eae341f38")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J18")
+			(value "MicroSD_SDMMC1")
+			(fields
+				(field
+					(name "MPN") "DM3AT-SF-PEJM5")
+				(field
+					(name "Supplier") "Robu.in / Element14")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "MicroSD")
+				(description "microSD Card Socket for Blackbox Logging")
+			)
+			(property
+				(name "MPN")
+				(value "DM3AT-SF-PEJM5")
+			)
+			(property
+				(name "Supplier")
+				(value "Robu.in / Element14")
+			)
+			(property
+				(name "Sheetname")
+				(value "External Ports, DroneCAN, Blackbox & LED")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ports_comm.kicad_sch")
+			)
+			(sheetpath
+				(names "/External Ports, DroneCAN, Blackbox & LED/")
+				(tstamps "/0567ef74-caf0-4e8a-9a53-1136354e131d/")
+			)
+			(tstamps "2af33fd6-9a46-4e82-a2d1-1ba339c475d2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "9")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J19")
+			(value "WS2812B_LED")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "Conn_3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "External Ports, DroneCAN, Blackbox & LED")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ports_comm.kicad_sch")
+			)
+			(sheetpath
+				(names "/External Ports, DroneCAN, Blackbox & LED/")
+				(tstamps "/0567ef74-caf0-4e8a-9a53-1136354e131d/")
+			)
+			(tstamps "ae27cf44-ade8-4f59-a271-38be712300e9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R36")
+			(value "4.7k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "External Ports, DroneCAN, Blackbox & LED")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ports_comm.kicad_sch")
+			)
+			(sheetpath
+				(names "/External Ports, DroneCAN, Blackbox & LED/")
+				(tstamps "/0567ef74-caf0-4e8a-9a53-1136354e131d/")
+			)
+			(tstamps "f3e9e355-765d-4b22-aaac-e8f648d663ab")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R37")
+			(value "4.7k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "External Ports, DroneCAN, Blackbox & LED")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ports_comm.kicad_sch")
+			)
+			(sheetpath
+				(names "/External Ports, DroneCAN, Blackbox & LED/")
+				(tstamps "/0567ef74-caf0-4e8a-9a53-1136354e131d/")
+			)
+			(tstamps "7413454c-4cd8-43af-ad3e-9bed921a473a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R38")
+			(value "120R")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "External Ports, DroneCAN, Blackbox & LED")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ports_comm.kicad_sch")
+			)
+			(sheetpath
+				(names "/External Ports, DroneCAN, Blackbox & LED/")
+				(tstamps "/0567ef74-caf0-4e8a-9a53-1136354e131d/")
+			)
+			(tstamps "67a5c14a-8acf-4b65-86ba-6c5e37217bd6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R39")
+			(value "330R")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "External Ports, DroneCAN, Blackbox & LED")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ports_comm.kicad_sch")
+			)
+			(sheetpath
+				(names "/External Ports, DroneCAN, Blackbox & LED/")
+				(tstamps "/0567ef74-caf0-4e8a-9a53-1136354e131d/")
+			)
+			(tstamps "8addb311-1531-4cf0-9b7a-a9d3d095e364")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U12")
+			(value "TJA1051T/3/1J")
+			(fields
+				(field
+					(name "MPN") "TJA1051T/3/1J")
+				(field
+					(name "Supplier") "Robu.in / Element14")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "TJA1051")
+				(description "High-Speed 5Mbps CAN FD Transceiver")
+			)
+			(property
+				(name "MPN")
+				(value "TJA1051T/3/1J")
+			)
+			(property
+				(name "Supplier")
+				(value "Robu.in / Element14")
+			)
+			(property
+				(name "Sheetname")
+				(value "External Ports, DroneCAN, Blackbox & LED")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ports_comm.kicad_sch")
+			)
+			(sheetpath
+				(names "/External Ports, DroneCAN, Blackbox & LED/")
+				(tstamps "/0567ef74-caf0-4e8a-9a53-1136354e131d/")
+			)
+			(tstamps "b4392629-c606-4f97-9079-2151a25947c0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U13")
+			(value "W25Q128JVSIQ")
+			(fields
+				(field
+					(name "MPN") "W25Q128JVSIQ")
+				(field
+					(name "Supplier") "Robu.in / DigiKey")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneLib")
+				(part "W25Q128")
+				(description "128Mbit SPI NOR Flash (Optional Blackbox)")
+			)
+			(property
+				(name "MPN")
+				(value "W25Q128JVSIQ")
+			)
+			(property
+				(name "Supplier")
+				(value "Robu.in / DigiKey")
+			)
+			(property
+				(name "Sheetname")
+				(value "External Ports, DroneCAN, Blackbox & LED")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ports_comm.kicad_sch")
+			)
+			(sheetpath
+				(names "/External Ports, DroneCAN, Blackbox & LED/")
+				(tstamps "/0567ef74-caf0-4e8a-9a53-1136354e131d/")
+			)
+			(tstamps "a93fd8cb-c1b4-493c-b8db-aa6ca3bc37c6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "DroneLib")
+			(part "AT7456E")
+			(description "Analog On-Screen Display IC (MAX7456 compatible)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "AT7456E")
+				(field
+					(name "Footprint") "Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Analog On-Screen Display IC (MAX7456 compatible)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "SCLK")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "SDIN")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "SDOUT")
+					(type "tri_state")
+				)
+				(pin
+					(num "4")
+					(name "CS")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "CLKIN")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "CLKOUT")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "VIN")
+					(type "input")
+				)
+				(pin
+					(num "8")
+					(name "VOUT")
+					(type "output")
+				)
+				(pin
+					(num "9")
+					(name "SAG")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "DVDD")
+					(type "power_in")
+				)
+				(pin
+					(num "11")
+					(name "AVDD")
+					(type "power_in")
+				)
+				(pin
+					(num "12")
+					(name "PVDD")
+					(type "power_in")
+				)
+				(pin
+					(num "13")
+					(name "DGND")
+					(type "power_in")
+				)
+				(pin
+					(num "14")
+					(name "AGND")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "BMM150")
+			(description "3-Axis Geomagnetic Sensor (I2C addr 0x10)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "BMM150")
+				(field
+					(name "Footprint") "Package_CSP:WLCSP-12_1.56x1.56mm_P0.4mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "3-Axis Geomagnetic Sensor (I2C addr 0x10)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "SCK/SCL")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "SDI/SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "SDO(ADDR)")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "CSB")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "PS(I2C)")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "7")
+					(name "VDDIO")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "BMP388")
+			(description "24-bit Barometric Pressure Sensor (I2C addr 0x76)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "BMP388")
+				(field
+					(name "Footprint") "Package_LGA:Bosch_LGA-10_2x2mm_P0.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "24-bit Barometric Pressure Sensor (I2C addr 0x76)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "SCK/SCL")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "SDI/SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "SDO(ADDR)")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "CSB(I2C)")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "VDDIO")
+					(type "power_in")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "C")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "CP")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint") "Capacitor_SMD:CP_Elec_8x10")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "Conn_2")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_2")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "Conn_3")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_3")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "Conn_4")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_4")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "Conn_6")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_6")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "Pin_6")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "Conn_8")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_8")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "Pin_6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "Pin_7")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "Pin_8")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "Crystal")
+			(fields
+				(field
+					(name "Reference") "Y")
+				(field
+					(name "Value") "Crystal")
+				(field
+					(name "Footprint") "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "D_SCH")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "SS14")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "K")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "D_TVS")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "SMBJ30A")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "K")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "FB")
+			(fields
+				(field
+					(name "Reference") "L")
+				(field
+					(name "Value") "FB")
+				(field
+					(name "Footprint") "Inductor_SMD:L_6.3x6.3_H3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "ICM42688P")
+			(description "High-Precision 6-Axis IMU (SPI)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ICM-42688-P")
+				(field
+					(name "Footprint") "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "High-Precision 6-Axis IMU (SPI)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "SCLK")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "MOSI/SDI")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "CS")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "MISO/SDO")
+					(type "tri_state")
+				)
+				(pin
+					(num "5")
+					(name "INT1")
+					(type "output")
+				)
+				(pin
+					(num "6")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "7")
+					(name "VDDIO")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "L")
+			(fields
+				(field
+					(name "Reference") "L")
+				(field
+					(name "Value") "L")
+				(field
+					(name "Footprint") "Inductor_SMD:L_6.3x6.3_H3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "LDO_3V3")
+			(description "600mA Low-Noise 3.3V LDO")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "AP2112K-3.3")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "600mA Low-Noise 3.3V LDO")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "VOUT")
+					(type "power_out")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "LED")
+			(fields
+				(field
+					(name "Reference") "LD")
+				(field
+					(name "Value") "LED")
+				(field
+					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "K")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "MicroSD")
+			(description "microSD Card Socket for Blackbox Logging")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "MicroSD_Card")
+				(field
+					(name "Footprint") "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "microSD Card Socket for Blackbox Logging")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "DAT2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "2")
+					(name "DAT3/CS")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "CMD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "CLK")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "VSS")
+					(type "power_in")
+				)
+				(pin
+					(num "7")
+					(name "DAT0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "DAT1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "9")
+					(name "SHIELD")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "NMOS")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "2N7002")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "R")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "STM32H743")
+			(description "STM32H743VIT6 480MHz Cortex-M7 2MB Flash 1MB RAM")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "STM32H743VIT6")
+				(field
+					(name "Footprint") "Package_QFP:LQFP-100_14x14mm_P0.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "STM32H743VIT6 480MHz Cortex-M7 2MB Flash 1MB RAM")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "OSC_IN/PH0")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "OSC_OUT/PH1")
+					(type "output")
+				)
+				(pin
+					(num "3")
+					(name "NRST")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "BOOT0")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "USB_DP/PA12")
+					(type "bidirectional")
+				)
+				(pin
+					(num "6")
+					(name "USB_DM/PA11")
+					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "SWDIO/PA13")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "SWCLK/PA14")
+					(type "input")
+				)
+				(pin
+					(num "9")
+					(name "CAN1_RX/PD0")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "CAN1_TX/PD1")
+					(type "output")
+				)
+				(pin
+					(num "11")
+					(name "ADC_VBAT/PC0")
+					(type "input")
+				)
+				(pin
+					(num "12")
+					(name "ADC_CURR/PC1")
+					(type "input")
+				)
+				(pin
+					(num "13")
+					(name "I2C1_SCL/PB6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "14")
+					(name "I2C1_SDA/PB7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "15")
+					(name "I2C2_SCL/PB10")
+					(type "bidirectional")
+				)
+				(pin
+					(num "16")
+					(name "I2C2_SDA/PB11")
+					(type "bidirectional")
+				)
+				(pin
+					(num "17")
+					(name "STAT_LED/PE3")
+					(type "output")
+				)
+				(pin
+					(num "18")
+					(name "ACT_LED/PE4")
+					(type "output")
+				)
+				(pin
+					(num "19")
+					(name "BUZZER_EN/PE2")
+					(type "output")
+				)
+				(pin
+					(num "20")
+					(name "LED_DATA/PA8")
+					(type "output")
+				)
+				(pin
+					(num "21")
+					(name "SPI1_SCK/PA5")
+					(type "output")
+				)
+				(pin
+					(num "22")
+					(name "SPI1_MISO/PA6")
+					(type "input")
+				)
+				(pin
+					(num "23")
+					(name "SPI1_MOSI/PD7")
+					(type "output")
+				)
+				(pin
+					(num "24")
+					(name "IMU1_CS/PC15")
+					(type "output")
+				)
+				(pin
+					(num "25")
+					(name "IMU1_INT/PC4")
+					(type "input")
+				)
+				(pin
+					(num "26")
+					(name "SPI2_SCK/PB13")
+					(type "output")
+				)
+				(pin
+					(num "27")
+					(name "SPI2_MISO/PB14")
+					(type "input")
+				)
+				(pin
+					(num "28")
+					(name "SPI2_MOSI/PB15")
+					(type "output")
+				)
+				(pin
+					(num "29")
+					(name "OSD_CS/PB12")
+					(type "output")
+				)
+				(pin
+					(num "30")
+					(name "SPI3_SCK/PB3")
+					(type "output")
+				)
+				(pin
+					(num "31")
+					(name "SPI3_MISO/PB4")
+					(type "input")
+				)
+				(pin
+					(num "32")
+					(name "SPI3_MOSI/PB5")
+					(type "output")
+				)
+				(pin
+					(num "33")
+					(name "IMU2_CS/PC13")
+					(type "output")
+				)
+				(pin
+					(num "34")
+					(name "IMU2_INT/PC5")
+					(type "input")
+				)
+				(pin
+					(num "35")
+					(name "FLASH_CS/PD15")
+					(type "output")
+				)
+				(pin
+					(num "36")
+					(name "UART1_TX/PA9")
+					(type "output")
+				)
+				(pin
+					(num "37")
+					(name "UART1_RX/PA10")
+					(type "input")
+				)
+				(pin
+					(num "38")
+					(name "UART2_TX/PD5")
+					(type "output")
+				)
+				(pin
+					(num "39")
+					(name "UART2_RX/PD6")
+					(type "input")
+				)
+				(pin
+					(num "40")
+					(name "UART3_TX/PD8")
+					(type "output")
+				)
+				(pin
+					(num "41")
+					(name "UART3_RX/PD9")
+					(type "input")
+				)
+				(pin
+					(num "42")
+					(name "UART4_RX/PB8")
+					(type "input")
+				)
+				(pin
+					(num "43")
+					(name "UART4_TX/PB9")
+					(type "output")
+				)
+				(pin
+					(num "44")
+					(name "UART6_TX/PC6")
+					(type "output")
+				)
+				(pin
+					(num "45")
+					(name "UART6_RX/PC7")
+					(type "input")
+				)
+				(pin
+					(num "46")
+					(name "UART7_TX/PE8")
+					(type "output")
+				)
+				(pin
+					(num "47")
+					(name "UART7_RX/PE7")
+					(type "input")
+				)
+				(pin
+					(num "48")
+					(name "SD_CLK/PC12")
+					(type "output")
+				)
+				(pin
+					(num "49")
+					(name "SD_CMD/PD2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "50")
+					(name "SD_D0/PC8")
+					(type "bidirectional")
+				)
+				(pin
+					(num "51")
+					(name "SD_D1/PC9")
+					(type "bidirectional")
+				)
+				(pin
+					(num "52")
+					(name "SD_D2/PC10")
+					(type "bidirectional")
+				)
+				(pin
+					(num "53")
+					(name "SD_D3/PC11")
+					(type "bidirectional")
+				)
+				(pin
+					(num "54")
+					(name "M1_TIM3CH3/PB0")
+					(type "output")
+				)
+				(pin
+					(num "55")
+					(name "M2_TIM3CH4/PB1")
+					(type "output")
+				)
+				(pin
+					(num "56")
+					(name "M3_TIM5CH1/PA0")
+					(type "output")
+				)
+				(pin
+					(num "57")
+					(name "M4_TIM5CH2/PA1")
+					(type "output")
+				)
+				(pin
+					(num "58")
+					(name "M5_TIM5CH3/PA2")
+					(type "output")
+				)
+				(pin
+					(num "59")
+					(name "M6_TIM5CH4/PA3")
+					(type "output")
+				)
+				(pin
+					(num "60")
+					(name "M7_TIM4CH1/PD12")
+					(type "output")
+				)
+				(pin
+					(num "61")
+					(name "M8_TIM4CH2/PD13")
+					(type "output")
+				)
+				(pin
+					(num "62")
+					(name "VCAP1")
+					(type "passive")
+				)
+				(pin
+					(num "63")
+					(name "VCAP2")
+					(type "passive")
+				)
+				(pin
+					(num "64")
+					(name "VBAT")
+					(type "power_in")
+				)
+				(pin
+					(num "65")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "66")
+					(name "VDDA")
+					(type "power_in")
+				)
+				(pin
+					(num "67")
+					(name "VSS")
+					(type "power_in")
+				)
+				(pin
+					(num "68")
+					(name "VSSA")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "SW_PUSH")
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "SW_PUSH")
+				(field
+					(name "Footprint") "Button_Switch_SMD:SW_SPST_CK_RS282G05A3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "TJA1051")
+			(description "High-Speed 5Mbps CAN FD Transceiver")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TJA1051T/3/1J")
+				(field
+					(name "Footprint") "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "High-Speed 5Mbps CAN FD Transceiver")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "TXD")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "VCC")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "RXD")
+					(type "output")
+				)
+				(pin
+					(num "5")
+					(name "VIO")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "CANL")
+					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "CANH")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "S")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "TPS54231")
+			(description "3.5-28V 2A Step-Down Buck Converter")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS54231DRG4")
+				(field
+					(name "Footprint") "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "3.5-28V 2A Step-Down Buck Converter")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "BOOT")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "SS")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "VSENSE")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "COMP")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "PH")
+					(type "power_out")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "TPS54360")
+			(description "4.5-60V 3.5A Step-Down Buck Converter")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS54360DDAR")
+				(field
+					(name "Footprint") "Package_SO:HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.4x3.2mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "4.5-60V 3.5A Step-Down Buck Converter")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "BOOT")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "RT/CLK")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "FB")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "COMP")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "SW")
+					(type "power_out")
+				)
+				(pin
+					(num "9")
+					(name "EP")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "USBLC6")
+			(description "USB 2.0 ESD Protection")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "USBLC6-2SC6")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "USB 2.0 ESD Protection")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "I/O1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "I/O2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "I/O2_O")
+					(type "bidirectional")
+				)
+				(pin
+					(num "5")
+					(name "VBUS")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "I/O1_O")
+					(type "bidirectional")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "USB_C")
+			(description "USB Type-C Receptacle (USB 2.0)")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "USB-C_16P")
+				(field
+					(name "Footprint") "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "USB Type-C Receptacle (USB 2.0)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VBUS")
+					(type "power_out")
+				)
+				(pin
+					(num "2")
+					(name "D+")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "D-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "CC1")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "CC2")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "7")
+					(name "SHIELD")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneLib")
+			(part "W25Q128")
+			(description "128Mbit SPI NOR Flash (Optional Blackbox)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "W25Q128JVSIQ")
+				(field
+					(name "Footprint") "Package_SO:SOIC-8_5.23x5.23mm_P1.27mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "128Mbit SPI NOR Flash (Optional Blackbox)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "/CS")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "DO/MISO")
+					(type "tri_state")
+				)
+				(pin
+					(num "3")
+					(name "/WP")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "DI/MOSI")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "CLK")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "/HOLD")
+					(type "input")
+				)
+				(pin
+					(num "8")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+	)
+	(libraries)
+	(nets
+		(net
+			(code "1")
+			(name "+3V3")
+			(class "Default")
+			(node
+				(ref "C14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C24")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C25")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C26")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C27")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C28")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "FB1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J15")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J18")
+				(pin "4")
+				(pinfunction "VDD_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R36")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R37")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "5")
+				(pinfunction "VIO_5")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U13")
+				(pin "3")
+				(pinfunction "/WP_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U13")
+				(pin "7")
+				(pinfunction "/HOLD_7")
+				(pintype "input")
+			)
+			(node
+				(ref "U13")
+				(pin "8")
+				(pinfunction "VCC_8")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "5")
+				(pinfunction "VOUT_5")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U5")
+				(pin "64")
+				(pinfunction "VBAT_64")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "65")
+				(pinfunction "VDD_65")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "2")
+			(name "+3V3_SNS")
+			(class "Default")
+			(node
+				(ref "C17")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C36")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C37")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C38")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C39")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C40")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R24")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R25")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "5")
+				(pinfunction "PS(I2C)_5")
+				(pintype "input")
+			)
+			(node
+				(ref "U10")
+				(pin "6")
+				(pinfunction "VDD_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U10")
+				(pin "7")
+				(pinfunction "VDDIO_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "5")
+				(pinfunction "VOUT_5")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U7")
+				(pin "6")
+				(pinfunction "VDD_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U7")
+				(pin "7")
+				(pinfunction "VDDIO_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "6")
+				(pinfunction "VDD_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "7")
+				(pinfunction "VDDIO_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U9")
+				(pin "4")
+				(pinfunction "CSB(I2C)_4")
+				(pintype "input")
+			)
+			(node
+				(ref "U9")
+				(pin "5")
+				(pinfunction "VDD_5")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U9")
+				(pin "6")
+				(pinfunction "VDDIO_6")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "3")
+			(name "+5V")
+			(class "Default")
+			(node
+				(ref "D4")
+				(pin "2")
+				(pinfunction "K_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D5")
+				(pin "2")
+				(pinfunction "K_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J11")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J12")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J13")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J14")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J16")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J19")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J9")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "10")
+				(pinfunction "DVDD_10")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U11")
+				(pin "11")
+				(pinfunction "AVDD_11")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U11")
+				(pin "12")
+				(pinfunction "PVDD_12")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U12")
+				(pin "3")
+				(pinfunction "VCC_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "EN_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U4")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "3")
+				(pinfunction "EN_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "4")
+			(name "+5V_BUCK")
+			(class "Default")
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "+9V")
+			(class "Default")
+			(node
+				(ref "C13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J10")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J9")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "L2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "+VBAT")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "K_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "VIN_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "VIN_2")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "7")
+			(name "ACT_LED")
+			(class "Default")
+			(node
+				(ref "R21")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "18")
+				(pinfunction "ACT_LED/PE4_18")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "8")
+			(name "ADC_CURR")
+			(class "Default")
+			(node
+				(ref "C21")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "12")
+				(pinfunction "ADC_CURR/PC1_12")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "9")
+			(name "ADC_VBAT")
+			(class "Default")
+			(node
+				(ref "R12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "11")
+				(pinfunction "ADC_VBAT/PC0_11")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "10")
+			(name "BOOT0")
+			(class "Default")
+			(node
+				(ref "R15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "4")
+				(pinfunction "BOOT0_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "11")
+			(name "BUZZER_EN")
+			(class "Default")
+			(node
+				(ref "R22")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "19")
+				(pinfunction "BUZZER_EN/PE2_19")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "12")
+			(name "CAM_PWR")
+			(class "Default")
+			(node
+				(ref "J7")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J9")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "CAM_VIN")
+			(class "Default")
+			(node
+				(ref "C48")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R34")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "CAN1_RX")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "4")
+				(pinfunction "RXD_4")
+				(pintype "output")
+			)
+			(node
+				(ref "U5")
+				(pin "9")
+				(pinfunction "CAN1_RX/PD0_9")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "15")
+			(name "CAN1_TX")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "1")
+				(pinfunction "TXD_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "10")
+				(pinfunction "CAN1_TX/PD1_10")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "16")
+			(name "ESC_CURR")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "FLASH_CS")
+			(class "Default")
+			(node
+				(ref "U13")
+				(pin "1")
+				(pinfunction "/CS_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "35")
+				(pinfunction "FLASH_CS/PD15_35")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "18")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C21")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C22")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C23")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C24")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C25")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C26")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C27")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C28")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C33")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C34")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C36")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C37")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C38")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C39")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C40")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C49")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J10")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J10")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "J11")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "J12")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J13")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J14")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J15")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J16")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J18")
+				(pin "6")
+				(pinfunction "VSS_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "J18")
+				(pin "9")
+				(pinfunction "SHIELD_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "J19")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "6")
+				(pinfunction "GND_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "J2")
+				(pin "7")
+				(pinfunction "SHIELD_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "LD1")
+				(pin "2")
+				(pinfunction "K_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "LD2")
+				(pin "2")
+				(pinfunction "K_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "LD3")
+				(pin "2")
+				(pinfunction "K_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R23")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R34")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "9")
+				(pinfunction "EP_9")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U10")
+				(pin "3")
+				(pinfunction "SDO(ADDR)_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U10")
+				(pin "4")
+				(pinfunction "CSB_4")
+				(pintype "input")
+			)
+			(node
+				(ref "U10")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U11")
+				(pin "13")
+				(pinfunction "DGND_13")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U11")
+				(pin "14")
+				(pinfunction "AGND_14")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U12")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U12")
+				(pin "8")
+				(pinfunction "S_8")
+				(pintype "input")
+			)
+			(node
+				(ref "U13")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "67")
+				(pinfunction "VSS_67")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "68")
+				(pinfunction "VSSA_68")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U7")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U9")
+				(pin "3")
+				(pinfunction "SDO(ADDR)_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U9")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "19")
+			(name "I2C1_SCL")
+			(class "Default")
+			(node
+				(ref "J11")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J15")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R36")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "13")
+				(pinfunction "I2C1_SCL/PB6_13")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "20")
+			(name "I2C1_SDA")
+			(class "Default")
+			(node
+				(ref "J11")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "J15")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R37")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "14")
+				(pinfunction "I2C1_SDA/PB7_14")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "21")
+			(name "I2C2_SCL")
+			(class "Default")
+			(node
+				(ref "R24")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "1")
+				(pinfunction "SCK/SCL_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "15")
+				(pinfunction "I2C2_SCL/PB10_15")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U9")
+				(pin "1")
+				(pinfunction "SCK/SCL_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "22")
+			(name "I2C2_SDA")
+			(class "Default")
+			(node
+				(ref "R25")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "2")
+				(pinfunction "SDI/SDA_2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "16")
+				(pinfunction "I2C2_SDA/PB11_16")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U9")
+				(pin "2")
+				(pinfunction "SDI/SDA_2")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "23")
+			(name "IMU1_CS")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "24")
+				(pinfunction "IMU1_CS/PC15_24")
+				(pintype "output")
+			)
+			(node
+				(ref "U7")
+				(pin "3")
+				(pinfunction "CS_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "24")
+			(name "IMU1_INT")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "25")
+				(pinfunction "IMU1_INT/PC4_25")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "5")
+				(pinfunction "INT1_5")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "25")
+			(name "IMU2_CS")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "33")
+				(pinfunction "IMU2_CS/PC13_33")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "3")
+				(pinfunction "CS_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "26")
+			(name "IMU2_INT")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "34")
+				(pinfunction "IMU2_INT/PC5_34")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "5")
+				(pinfunction "INT1_5")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "27")
+			(name "LED_DATA")
+			(class "Default")
+			(node
+				(ref "R39")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "20")
+				(pinfunction "LED_DATA/PA8_20")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "28")
+			(name "M1")
+			(class "Default")
+			(node
+				(ref "R26")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "54")
+				(pinfunction "M1_TIM3CH3/PB0_54")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "29")
+			(name "M2")
+			(class "Default")
+			(node
+				(ref "R27")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "55")
+				(pinfunction "M2_TIM3CH4/PB1_55")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "30")
+			(name "M3")
+			(class "Default")
+			(node
+				(ref "R28")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "56")
+				(pinfunction "M3_TIM5CH1/PA0_56")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "31")
+			(name "M4")
+			(class "Default")
+			(node
+				(ref "R29")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "57")
+				(pinfunction "M4_TIM5CH2/PA1_57")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "32")
+			(name "M5")
+			(class "Default")
+			(node
+				(ref "R30")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "58")
+				(pinfunction "M5_TIM5CH3/PA2_58")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "33")
+			(name "M6")
+			(class "Default")
+			(node
+				(ref "R31")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "59")
+				(pinfunction "M6_TIM5CH4/PA3_59")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "34")
+			(name "M7")
+			(class "Default")
+			(node
+				(ref "R32")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "60")
+				(pinfunction "M7_TIM4CH1/PD12_60")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "35")
+			(name "M8")
+			(class "Default")
+			(node
+				(ref "R33")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "61")
+				(pinfunction "M8_TIM4CH2/PD13_61")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "36")
+			(name "NRST")
+			(class "Default")
+			(node
+				(ref "SW2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "3")
+				(pinfunction "NRST_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "37")
+			(name "Net-(C5-Pad1)")
+			(class "Default")
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "38")
+			(name "Net-(C12-Pad1)")
+			(class "Default")
+			(node
+				(ref "C12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "39")
+			(name "Net-(D2-K)")
+			(class "Default")
+			(node
+				(ref "C6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "2")
+				(pinfunction "K_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "SW_8")
+				(pintype "power_out")
+			)
+		)
+		(net
+			(code "40")
+			(name "Net-(D3-K)")
+			(class "Default")
+			(node
+				(ref "C11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "2")
+				(pinfunction "K_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "L2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "BOOT_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "8")
+				(pinfunction "PH_8")
+				(pintype "power_out")
+			)
+		)
+		(net
+			(code "41")
+			(name "Net-(J2-CC1)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "CC1_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R16")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "42")
+			(name "Net-(J2-CC2)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "5")
+				(pinfunction "CC2_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R17")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "Net-(J2-D+)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "D+_2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "1")
+				(pinfunction "I/O1_1")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "44")
+			(name "Net-(J2-D-)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "D-_3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pinfunction "I/O2_3")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "45")
+			(name "Net-(J4-Pin_2)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "46")
+			(name "Net-(J5-Pin_4)")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R26")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "47")
+			(name "Net-(J5-Pin_5)")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R27")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "48")
+			(name "Net-(J5-Pin_6)")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R28")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "49")
+			(name "Net-(J5-Pin_7)")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "7")
+				(pinfunction "Pin_7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "R29")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "50")
+			(name "Net-(J6-Pin_3)")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R30")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
+			(name "Net-(J6-Pin_4)")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R31")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "52")
+			(name "Net-(J6-Pin_5)")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R32")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "53")
+			(name "Net-(J6-Pin_6)")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R33")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "54")
+			(name "Net-(J16-Pin_2)")
+			(class "Default")
+			(node
+				(ref "J16")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R38")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "7")
+				(pinfunction "CANH_7")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "55")
+			(name "Net-(J16-Pin_3)")
+			(class "Default")
+			(node
+				(ref "J16")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R38")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "6")
+				(pinfunction "CANL_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "56")
+			(name "Net-(J19-Pin_3)")
+			(class "Default")
+			(node
+				(ref "J19")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R39")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "57")
+			(name "Net-(LD1-A)")
+			(class "Default")
+			(node
+				(ref "LD1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "58")
+			(name "Net-(LD2-A)")
+			(class "Default")
+			(node
+				(ref "LD2")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R20")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "59")
+			(name "Net-(LD3-A)")
+			(class "Default")
+			(node
+				(ref "LD3")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R21")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "60")
+			(name "Net-(Q1-G)")
+			(class "Default")
+			(node
+				(ref "Q1")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "R22")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R23")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "61")
+			(name "Net-(U1-BOOT)")
+			(class "Default")
+			(node
+				(ref "C6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "BOOT_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "62")
+			(name "Net-(U1-COMP)")
+			(class "Default")
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "COMP_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "63")
+			(name "Net-(U1-EN)")
+			(class "Default")
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "EN_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "64")
+			(name "Net-(U1-FB)")
+			(class "Default")
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "FB_5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "65")
+			(name "Net-(U1-RT{slash}CLK)")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "RT/CLK_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "66")
+			(name "Net-(U2-COMP)")
+			(class "Default")
+			(node
+				(ref "R9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "6")
+				(pinfunction "COMP_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "67")
+			(name "Net-(U2-EN)")
+			(class "Default")
+			(node
+				(ref "R10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "EN_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "68")
+			(name "Net-(U2-SS)")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "SS_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "69")
+			(name "Net-(U2-VSENSE)")
+			(class "Default")
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "VSENSE_5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "70")
+			(name "Net-(U5-OSC_IN{slash}PH0)")
+			(class "Default")
+			(node
+				(ref "C23")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "1")
+				(pinfunction "OSC_IN/PH0_1")
+				(pintype "input")
+			)
+			(node
+				(ref "Y1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "71")
+			(name "Net-(U5-OSC_OUT{slash}PH1)")
+			(class "Default")
+			(node
+				(ref "C22")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "2")
+				(pinfunction "OSC_OUT/PH1_2")
+				(pintype "output")
+			)
+			(node
+				(ref "Y1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "72")
+			(name "Net-(U5-VCAP1)")
+			(class "Default")
+			(node
+				(ref "C33")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "62")
+				(pinfunction "VCAP1_62")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "73")
+			(name "Net-(U5-VCAP2)")
+			(class "Default")
+			(node
+				(ref "C34")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "63")
+				(pinfunction "VCAP2_63")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "74")
+			(name "Net-(U5-VDDA)")
+			(class "Default")
+			(node
+				(ref "FB1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "66")
+				(pinfunction "VDDA_66")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "75")
+			(name "Net-(U11-CLKIN)")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "5")
+				(pinfunction "CLKIN_5")
+				(pintype "input")
+			)
+			(node
+				(ref "Y2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "76")
+			(name "Net-(U11-CLKOUT)")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "6")
+				(pinfunction "CLKOUT_6")
+				(pintype "output")
+			)
+			(node
+				(ref "Y2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "77")
+			(name "Net-(U11-SAG)")
+			(class "Default")
+			(node
+				(ref "C49")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "9")
+				(pinfunction "SAG_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "78")
+			(name "Net-(U11-VIN)")
+			(class "Default")
+			(node
+				(ref "C48")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "7")
+				(pinfunction "VIN_7")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "79")
+			(name "Net-(U11-VOUT)")
+			(class "Default")
+			(node
+				(ref "R35")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "8")
+				(pinfunction "VOUT_8")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "80")
+			(name "OSD_CS")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "4")
+				(pinfunction "CS_4")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "29")
+				(pinfunction "OSD_CS/PB12_29")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "81")
+			(name "SD_CLK")
+			(class "Default")
+			(node
+				(ref "J18")
+				(pin "5")
+				(pinfunction "CLK_5")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "48")
+				(pinfunction "SD_CLK/PC12_48")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "82")
+			(name "SD_CMD")
+			(class "Default")
+			(node
+				(ref "J18")
+				(pin "3")
+				(pinfunction "CMD_3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "49")
+				(pinfunction "SD_CMD/PD2_49")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "83")
+			(name "SD_D0")
+			(class "Default")
+			(node
+				(ref "J18")
+				(pin "7")
+				(pinfunction "DAT0_7")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "50")
+				(pinfunction "SD_D0/PC8_50")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "84")
+			(name "SD_D1")
+			(class "Default")
+			(node
+				(ref "J18")
+				(pin "8")
+				(pinfunction "DAT1_8")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "51")
+				(pinfunction "SD_D1/PC9_51")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "85")
+			(name "SD_D2")
+			(class "Default")
+			(node
+				(ref "J18")
+				(pin "1")
+				(pinfunction "DAT2_1")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "52")
+				(pinfunction "SD_D2/PC10_52")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "86")
+			(name "SD_D3")
+			(class "Default")
+			(node
+				(ref "J18")
+				(pin "2")
+				(pinfunction "DAT3/CS_2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "53")
+				(pinfunction "SD_D3/PC11_53")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "87")
+			(name "SPI1_MISO")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "22")
+				(pinfunction "SPI1_MISO/PA6_22")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "4")
+				(pinfunction "MISO/SDO_4")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "88")
+			(name "SPI1_MOSI")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "23")
+				(pinfunction "SPI1_MOSI/PD7_23")
+				(pintype "output")
+			)
+			(node
+				(ref "U7")
+				(pin "2")
+				(pinfunction "MOSI/SDI_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "89")
+			(name "SPI1_SCK")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "21")
+				(pinfunction "SPI1_SCK/PA5_21")
+				(pintype "output")
+			)
+			(node
+				(ref "U7")
+				(pin "1")
+				(pinfunction "SCLK_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "90")
+			(name "SPI2_MISO")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "3")
+				(pinfunction "SDOUT_3")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U5")
+				(pin "27")
+				(pinfunction "SPI2_MISO/PB14_27")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "91")
+			(name "SPI2_MOSI")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "2")
+				(pinfunction "SDIN_2")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "28")
+				(pinfunction "SPI2_MOSI/PB15_28")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "92")
+			(name "SPI2_SCK")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "1")
+				(pinfunction "SCLK_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "26")
+				(pinfunction "SPI2_SCK/PB13_26")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "93")
+			(name "SPI3_MISO")
+			(class "Default")
+			(node
+				(ref "U13")
+				(pin "2")
+				(pinfunction "DO/MISO_2")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U5")
+				(pin "31")
+				(pinfunction "SPI3_MISO/PB4_31")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "4")
+				(pinfunction "MISO/SDO_4")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "94")
+			(name "SPI3_MOSI")
+			(class "Default")
+			(node
+				(ref "U13")
+				(pin "5")
+				(pinfunction "DI/MOSI_5")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "32")
+				(pinfunction "SPI3_MOSI/PB5_32")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "2")
+				(pinfunction "MOSI/SDI_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "95")
+			(name "SPI3_SCK")
+			(class "Default")
+			(node
+				(ref "U13")
+				(pin "6")
+				(pinfunction "CLK_6")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "30")
+				(pinfunction "SPI3_SCK/PB3_30")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "1")
+				(pinfunction "SCLK_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "96")
+			(name "STAT_LED")
+			(class "Default")
+			(node
+				(ref "R20")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "17")
+				(pinfunction "STAT_LED/PE3_17")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "97")
+			(name "SWCLK")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "8")
+				(pinfunction "SWCLK/PA14_8")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "98")
+			(name "SWDIO")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "7")
+				(pinfunction "SWDIO/PA13_7")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "99")
+			(name "UART1_RX")
+			(class "Default")
+			(node
+				(ref "J10")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "37")
+				(pinfunction "UART1_RX/PA10_37")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "100")
+			(name "UART1_TX")
+			(class "Default")
+			(node
+				(ref "J10")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "36")
+				(pinfunction "UART1_TX/PA9_36")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "101")
+			(name "UART2_RX")
+			(class "Default")
+			(node
+				(ref "J11")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "39")
+				(pinfunction "UART2_RX/PD6_39")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "102")
+			(name "UART2_TX")
+			(class "Default")
+			(node
+				(ref "J11")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "38")
+				(pinfunction "UART2_TX/PD5_38")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "103")
+			(name "UART3_RX")
+			(class "Default")
+			(node
+				(ref "J13")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "41")
+				(pinfunction "UART3_RX/PD9_41")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "104")
+			(name "UART3_TX")
+			(class "Default")
+			(node
+				(ref "J13")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "40")
+				(pinfunction "UART3_TX/PD8_40")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "105")
+			(name "UART4_RX")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "8")
+				(pinfunction "Pin_8_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "42")
+				(pinfunction "UART4_RX/PB8_42")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "106")
+			(name "UART4_TX")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "43")
+				(pinfunction "UART4_TX/PB9_43")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "107")
+			(name "UART6_RX")
+			(class "Default")
+			(node
+				(ref "J10")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "J12")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "45")
+				(pinfunction "UART6_RX/PC7_45")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "108")
+			(name "UART6_TX")
+			(class "Default")
+			(node
+				(ref "J12")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "44")
+				(pinfunction "UART6_TX/PC6_44")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "109")
+			(name "UART7_RX")
+			(class "Default")
+			(node
+				(ref "J14")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "47")
+				(pinfunction "UART7_RX/PE7_47")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "110")
+			(name "UART7_TX")
+			(class "Default")
+			(node
+				(ref "J14")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "46")
+				(pinfunction "UART7_TX/PE8_46")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "111")
+			(name "USB_DM")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "6")
+				(pinfunction "USB_DM/PA11_6")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "4")
+				(pinfunction "I/O2_O_4")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "112")
+			(name "USB_DP")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "5")
+				(pinfunction "USB_DP/PA12_5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "6")
+				(pinfunction "I/O1_O_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "113")
+			(name "USB_VBUS")
+			(class "Default")
+			(node
+				(ref "D5")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "VBUS_1")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U6")
+				(pin "5")
+				(pinfunction "VBUS_5")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "114")
+			(name "VTX_VOUT")
+			(class "Default")
+			(node
+				(ref "J8")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R35")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+	)
+)
