@@ -1,0 +1,2070 @@
+ERC report (2026-12-28T09:37:05, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /1. Power Supply (230VAC -> 5V -> 3.3V)/
+[label_dangling]: Label not connected
+    ; error
+    @(62.00 mm, 73.73 mm): Label 'AC_L'
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(242.30 mm, 73.73 mm): Symbol PS1 Pin 1 [AC(L), Power input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(242.30 mm, 78.81 mm): Symbol PS1 Pin 2 [AC(N), Power input, Line]
+[pin_to_pin]: Pins of type Power output and Power output are connected
+    ; error
+    @(340.00 mm, 73.73 mm): Symbol #FLG001 Hidden pin 1 [pwr, Power output, Line]
+    @(267.70 mm, 73.73 mm): Symbol PS1 Pin 4 [+VO_(5V), Power output, Line]
+[pin_to_pin]: Pins of type Power output and Power output are connected
+    ; error
+    @(340.00 mm, 102.00 mm): Symbol #FLG002 Hidden pin 1 [pwr, Power output, Line]
+    @(267.70 mm, 78.81 mm): Symbol PS1 Pin 3 [-VO_(GND), Power output, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(45.00 mm, 75.00 mm): Symbol J5 [Conn_2]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(51.35 mm, 73.73 mm): Vertical Wire, length 21.27 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(51.35 mm, 76.27 mm): Symbol J5 Pin 1 [1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(51.35 mm, 76.27 mm): Horizontal Wire, length 19.84 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(51.35 mm, 95.00 mm): Horizontal Wire, length 138.65 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(51.57 mm, 177.00 mm): Symbol #PWR004 Hidden pin 1 [+5V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(51.57 mm, 177.00 mm): Symbol #PWR004 [+5V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(51.57 mm, 182.00 mm): Vertical Wire, length 5.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(51.57 mm, 182.00 mm): Horizontal Wire, length 32.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(60.00 mm, 251.19 mm): Symbol #PWR013 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(60.00 mm, 251.19 mm): Symbol #PWR013 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(60.00 mm, 254.19 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(60.00 mm, 254.19 mm): Symbol R26 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(60.00 mm, 258.00 mm): Symbol R26 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(60.00 mm, 261.81 mm): Vertical Wire, length 3.38 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(60.00 mm, 265.19 mm): Symbol D2 Pin 2 [A, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(60.00 mm, 269.00 mm): Symbol D2 [LED]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(60.00 mm, 272.81 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(60.00 mm, 275.81 mm): Symbol #PWR014 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(60.00 mm, 275.81 mm): Symbol #PWR014 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(65.57 mm, 182.00 mm): Vertical Wire, length 10.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(65.57 mm, 192.19 mm): Symbol C11 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(65.57 mm, 196.00 mm): Symbol C11 [CP]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(65.57 mm, 199.81 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(65.57 mm, 203.81 mm): Symbol #PWR005 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(65.57 mm, 203.81 mm): Symbol #PWR005 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(71.19 mm, 73.73 mm): Symbol F1 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(71.19 mm, 76.27 mm): Vertical Wire, length 2.54 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(75.00 mm, 73.73 mm): Symbol F1 [Fuse]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(78.81 mm, 73.73 mm): Horizontal Wire, length 116.03 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(83.57 mm, 182.00 mm): Symbol U4 Pin 3 [IN, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(95.00 mm, 182.00 mm): Symbol U4 [LM1117_3V3]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(95.00 mm, 192.16 mm): Vertical Wire, length 10.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(95.00 mm, 202.16 mm): Symbol #PWR007 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(95.00 mm, 202.16 mm): Symbol #PWR007 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(106.43 mm, 179.46 mm): Horizontal Wire, length 6.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(106.43 mm, 184.54 mm): Horizontal Wire, length 6.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(110.00 mm, 73.73 mm): Vertical Wire, length 7.46 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(110.00 mm, 81.19 mm): Symbol RV1 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(110.00 mm, 85.00 mm): Symbol RV1 [MOV]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(110.00 mm, 88.81 mm): Vertical Wire, length 6.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.43 mm, 179.46 mm): Horizontal Wire, length 29.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.43 mm, 179.46 mm): Vertical Wire, length 5.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(125.00 mm, 251.19 mm): Symbol #PWR015 Hidden pin 1 [+5V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(125.00 mm, 251.19 mm): Symbol #PWR015 [+5V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(125.00 mm, 254.19 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(125.00 mm, 254.19 mm): Symbol R27 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(125.00 mm, 258.00 mm): Symbol R27 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(125.00 mm, 261.81 mm): Vertical Wire, length 3.38 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(125.00 mm, 265.19 mm): Symbol D3 Pin 2 [A, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(125.00 mm, 269.00 mm): Symbol D3 [LED]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(125.00 mm, 272.81 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(125.00 mm, 275.81 mm): Symbol #PWR016 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(125.00 mm, 275.81 mm): Symbol #PWR016 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(126.43 mm, 179.46 mm): Vertical Wire, length 12.73 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(126.43 mm, 192.19 mm): Symbol C12 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(126.43 mm, 196.00 mm): Symbol C12 [CP]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(126.43 mm, 199.81 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(126.43 mm, 203.81 mm): Symbol #PWR006 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(126.43 mm, 203.81 mm): Symbol #PWR006 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(140.00 mm, 73.73 mm): Vertical Wire, length 7.46 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(140.00 mm, 81.19 mm): Symbol C9 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(140.00 mm, 85.00 mm): Symbol C9 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(140.00 mm, 88.81 mm): Vertical Wire, length 6.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(141.43 mm, 174.46 mm): Symbol #PWR003 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(141.43 mm, 174.46 mm): Symbol #PWR003 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(141.43 mm, 179.46 mm): Vertical Wire, length 5.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(170.00 mm, 73.73 mm): Vertical Wire, length 7.46 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(170.00 mm, 81.19 mm): Symbol R44 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(170.00 mm, 85.00 mm): Symbol R44 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(170.00 mm, 88.81 mm): Vertical Wire, length 6.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(190.00 mm, 78.81 mm): Horizontal Wire, length 4.84 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(190.00 mm, 95.00 mm): Vertical Wire, length 16.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(194.84 mm, 73.73 mm): Symbol L1 Pin 1 [L_IN, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(205.00 mm, 76.27 mm): Symbol L1 [CMC]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(215.16 mm, 73.73 mm): Horizontal Wire, length 27.14 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(215.16 mm, 78.81 mm): Horizontal Wire, length 27.14 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(221.57 mm, 177.00 mm): Symbol #PWR009 Hidden pin 1 [+5V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(221.57 mm, 177.00 mm): Symbol #PWR009 [+5V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(221.57 mm, 182.00 mm): Horizontal Wire, length 32.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(221.57 mm, 182.00 mm): Vertical Wire, length 5.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(235.57 mm, 182.00 mm): Vertical Wire, length 10.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(235.57 mm, 192.19 mm): Symbol C13 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(235.57 mm, 196.00 mm): Symbol C13 [CP]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(235.57 mm, 199.81 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(235.57 mm, 203.81 mm): Symbol #PWR010 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(235.57 mm, 203.81 mm): Symbol #PWR010 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(242.30 mm, 73.73 mm): Symbol PS1 Pin 1 [AC(L), Power input, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(253.57 mm, 182.00 mm): Symbol U5 Pin 3 [IN, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(255.00 mm, 76.27 mm): Symbol PS1 [HLK20M05]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(265.00 mm, 182.00 mm): Symbol U5 [LM1117_3V3]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(265.00 mm, 192.16 mm): Vertical Wire, length 10.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(265.00 mm, 202.16 mm): Symbol #PWR012 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(265.00 mm, 202.16 mm): Symbol #PWR012 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(267.70 mm, 73.73 mm): Horizontal Wire, length 82.30 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(267.70 mm, 78.81 mm): Horizontal Wire, length 10.30 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(276.43 mm, 179.46 mm): Horizontal Wire, length 6.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(276.43 mm, 184.54 mm): Horizontal Wire, length 6.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(278.00 mm, 78.81 mm): Vertical Wire, length 23.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(278.00 mm, 102.00 mm): Horizontal Wire, length 72.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(282.43 mm, 179.46 mm): Horizontal Wire, length 29.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(282.43 mm, 179.46 mm): Vertical Wire, length 5.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(292.00 mm, 73.73 mm): Vertical Wire, length 9.96 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(292.00 mm, 83.69 mm): Symbol C10 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(292.00 mm, 87.50 mm): Symbol C10 [CP]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(292.00 mm, 91.31 mm): Vertical Wire, length 10.69 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(296.43 mm, 179.46 mm): Vertical Wire, length 12.73 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(296.43 mm, 192.19 mm): Symbol C14 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(296.43 mm, 196.00 mm): Symbol C14 [CP]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(296.43 mm, 199.81 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(296.43 mm, 203.81 mm): Symbol #PWR011 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(296.43 mm, 203.81 mm): Symbol #PWR011 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(311.43 mm, 174.46 mm): Symbol #PWR008 Hidden pin 1 [+3.3V_MK, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(311.43 mm, 174.46 mm): Symbol #PWR008 [+3.3V_MK]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(311.43 mm, 179.46 mm): Vertical Wire, length 5.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(312.00 mm, 73.73 mm): Vertical Wire, length 9.96 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(312.00 mm, 83.69 mm): Symbol C27 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(312.00 mm, 87.50 mm): Symbol C27 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(312.00 mm, 91.31 mm): Vertical Wire, length 10.69 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(330.00 mm, 73.73 mm): Vertical Wire, length 9.96 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(330.00 mm, 83.69 mm): Symbol D8 Pin 1 [K, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(330.00 mm, 87.50 mm): Symbol D8 [D_TVS]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(330.00 mm, 91.31 mm): Vertical Wire, length 10.69 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(340.00 mm, 73.73 mm): Symbol #FLG001 Hidden pin 1 [pwr, Power output, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(340.00 mm, 73.73 mm): Symbol #FLG001 [PWR_FLAG]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(340.00 mm, 102.00 mm): Symbol #FLG002 Hidden pin 1 [pwr, Power output, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(340.00 mm, 102.00 mm): Symbol #FLG002 [PWR_FLAG]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(350.00 mm, 68.73 mm): Symbol #PWR001 Hidden pin 1 [+5V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(350.00 mm, 68.73 mm): Symbol #PWR001 [+5V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(350.00 mm, 73.73 mm): Vertical Wire, length 5.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(350.00 mm, 102.00 mm): Vertical Wire, length 5.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(350.00 mm, 107.00 mm): Symbol #PWR002 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(350.00 mm, 107.00 mm): Symbol #PWR002 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(78.00 mm, 75.81 mm): Vertical Wire, length 6.38 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(78.00 mm, 82.19 mm): Symbol R7 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(78.00 mm, 86.00 mm): Symbol R7 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(78.00 mm, 89.81 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(78.00 mm, 93.81 mm): Symbol #PWR002 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(78.00 mm, 93.81 mm): Symbol #PWR002 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(83.30 mm, 65.65 mm): Symbol #PWR001 Hidden pin 1 [GND, Power input, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(83.30 mm, 65.65 mm): Vertical Wire, length 2.54 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(83.30 mm, 65.65 mm): Symbol #PWR001 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(87.30 mm, 65.65 mm): Horizontal Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(87.30 mm, 65.65 mm): Symbol W1 Pin 1 [GND, Power input, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(87.30 mm, 68.19 mm): Horizontal Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(87.30 mm, 70.73 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(87.30 mm, 73.27 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(87.30 mm, 75.81 mm): Horizontal Wire, length 12.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(100.00 mm, 72.00 mm): Symbol W1 [W5500_Lite]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.00 mm, 159.19 mm): Symbol #PWR019 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(112.00 mm, 159.19 mm): Symbol #PWR019 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.00 mm, 162.19 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.00 mm, 162.19 mm): Symbol R11 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(112.00 mm, 166.00 mm): Symbol R11 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.00 mm, 178.19 mm): Vertical Wire, length 8.38 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.70 mm, 65.65 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.70 mm, 73.27 mm): Horizontal Wire, length 22.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.70 mm, 75.81 mm): Horizontal Wire, length 22.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.70 mm, 78.35 mm): Horizontal Wire, length 6.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(118.03 mm, 188.35 mm): Symbol #PWR020 Hidden pin 1 [+3.3V_MK, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(118.03 mm, 188.35 mm): Symbol #PWR020 [+3.3V_MK]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(118.03 mm, 190.89 mm): Symbol #PWR021 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(118.03 mm, 190.89 mm): Symbol #PWR021 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(118.70 mm, 78.35 mm): Symbol #PWR004 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(118.70 mm, 78.35 mm): Symbol #PWR004 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(126.03 mm, 173.11 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(126.03 mm, 173.11 mm): Symbol MB1 Pin 1 [AN, Bidirectional, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(126.03 mm, 175.65 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(126.03 mm, 178.19 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(126.03 mm, 180.73 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(126.03 mm, 183.27 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(126.03 mm, 185.81 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(126.03 mm, 188.35 mm): Horizontal Wire, length 8.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(126.03 mm, 190.89 mm): Horizontal Wire, length 8.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(134.70 mm, 68.27 mm): Symbol #PWR003 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(134.70 mm, 68.27 mm): Symbol #PWR003 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(134.70 mm, 73.27 mm): Vertical Wire, length 2.54 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(134.70 mm, 73.27 mm): Vertical Wire, length 5.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(140.00 mm, 182.00 mm): Symbol MB1 [MikroBUS]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(150.00 mm, 81.19 mm): Symbol #PWR005 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(150.00 mm, 81.19 mm): Symbol #PWR005 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(150.00 mm, 84.19 mm): Symbol C4 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(150.00 mm, 84.19 mm): Vertical Wire, length 3.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(150.00 mm, 88.00 mm): Symbol C4 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(150.00 mm, 91.81 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(150.00 mm, 94.81 mm): Symbol #PWR006 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(150.00 mm, 94.81 mm): Symbol #PWR006 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(153.97 mm, 173.11 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(153.97 mm, 175.65 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(153.97 mm, 178.19 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(153.97 mm, 180.73 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(153.97 mm, 183.27 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(153.97 mm, 185.81 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(153.97 mm, 188.35 mm): Horizontal Wire, length 8.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(153.97 mm, 190.89 mm): Horizontal Wire, length 8.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(161.97 mm, 188.35 mm): Symbol #PWR022 Hidden pin 1 [+5V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(161.97 mm, 188.35 mm): Symbol #PWR022 [+5V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(161.97 mm, 190.89 mm): Symbol #PWR023 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(161.97 mm, 190.89 mm): Symbol #PWR023 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(162.00 mm, 81.19 mm): Symbol #PWR007 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(162.00 mm, 81.19 mm): Symbol #PWR007 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(162.00 mm, 84.19 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(162.00 mm, 84.19 mm): Symbol C5 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(162.00 mm, 88.00 mm): Symbol C5 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(162.00 mm, 91.81 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(162.00 mm, 94.81 mm): Symbol #PWR008 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(162.00 mm, 94.81 mm): Symbol #PWR008 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(174.00 mm, 81.19 mm): Symbol #PWR009 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(174.00 mm, 81.19 mm): Symbol #PWR009 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(174.00 mm, 84.19 mm): Symbol C6 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(174.00 mm, 84.19 mm): Vertical Wire, length 3.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(174.00 mm, 88.00 mm): Symbol C6 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(174.00 mm, 91.81 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(174.00 mm, 94.81 mm): Symbol #PWR010 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(174.00 mm, 94.81 mm): Symbol #PWR010 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(205.00 mm, 189.19 mm): Symbol #PWR024 Hidden pin 1 [+3.3V_MK, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(205.00 mm, 189.19 mm): Symbol #PWR024 [+3.3V_MK]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(205.00 mm, 192.19 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(205.00 mm, 192.19 mm): Symbol C23 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(205.00 mm, 196.00 mm): Symbol C23 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(205.00 mm, 199.81 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(205.00 mm, 202.81 mm): Symbol #PWR025 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(205.00 mm, 202.81 mm): Symbol #PWR025 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(218.00 mm, 189.19 mm): Symbol #PWR026 Hidden pin 1 [+3.3V_MK, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(218.00 mm, 189.19 mm): Symbol #PWR026 [+3.3V_MK]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(218.00 mm, 192.19 mm): Symbol C24 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(218.00 mm, 192.19 mm): Vertical Wire, length 3.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(218.00 mm, 196.00 mm): Symbol C24 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(218.00 mm, 199.81 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(218.00 mm, 202.81 mm): Symbol #PWR027 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(218.00 mm, 202.81 mm): Symbol #PWR027 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(232.00 mm, 189.19 mm): Symbol #PWR028 Hidden pin 1 [+5V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(232.00 mm, 189.19 mm): Symbol #PWR028 [+5V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(232.00 mm, 192.19 mm): Symbol C25 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(232.00 mm, 192.19 mm): Vertical Wire, length 3.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(232.00 mm, 196.00 mm): Symbol C25 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(232.00 mm, 199.81 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(232.00 mm, 202.81 mm): Symbol #PWR029 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(232.00 mm, 202.81 mm): Symbol #PWR029 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(245.00 mm, 189.19 mm): Symbol #PWR030 Hidden pin 1 [+5V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(245.00 mm, 189.19 mm): Symbol #PWR030 [+5V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(245.00 mm, 192.19 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(245.00 mm, 192.19 mm): Symbol C26 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(245.00 mm, 196.00 mm): Symbol C26 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(245.00 mm, 199.81 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(245.00 mm, 202.81 mm): Symbol #PWR031 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(245.00 mm, 202.81 mm): Symbol #PWR031 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(262.00 mm, 47.19 mm): Symbol #PWR011 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(262.00 mm, 47.19 mm): Symbol #PWR011 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(262.00 mm, 50.19 mm): Symbol R41 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(262.00 mm, 50.19 mm): Vertical Wire, length 3.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(262.00 mm, 54.00 mm): Symbol R41 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(262.00 mm, 66.92 mm): Vertical Wire, length 9.11 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(272.30 mm, 66.92 mm): Symbol J6 Pin 2 [CS, Input, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(272.30 mm, 66.92 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(272.30 mm, 69.46 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(272.30 mm, 72.00 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(272.30 mm, 74.54 mm): Horizontal Wire, length 12.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(285.00 mm, 72.00 mm): Symbol J6 [MicroSD]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(297.70 mm, 66.92 mm): Horizontal Wire, length 6.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(297.70 mm, 69.46 mm): Horizontal Wire, length 6.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(297.70 mm, 72.00 mm): Horizontal Wire, length 6.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(303.70 mm, 66.92 mm): Symbol #PWR012 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(303.70 mm, 66.92 mm): Symbol #PWR012 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(303.70 mm, 69.46 mm): Symbol #PWR013 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(303.70 mm, 69.46 mm): Symbol #PWR013 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(303.70 mm, 72.00 mm): Symbol #PWR014 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(303.70 mm, 72.00 mm): Symbol #PWR014 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(315.00 mm, 154.19 mm): Symbol #PWR032 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(315.00 mm, 154.19 mm): Symbol #PWR032 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(315.00 mm, 158.19 mm): Symbol R9 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(315.00 mm, 158.19 mm): Vertical Wire, length 4.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(315.00 mm, 162.00 mm): Symbol R9 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(315.00 mm, 165.81 mm): Vertical Wire, length 9.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(345.00 mm, 81.19 mm): Symbol #PWR015 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(345.00 mm, 81.19 mm): Symbol #PWR015 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(345.00 mm, 84.19 mm): Symbol C7 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(345.00 mm, 84.19 mm): Vertical Wire, length 3.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(345.00 mm, 88.00 mm): Symbol C7 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(345.00 mm, 91.81 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(345.00 mm, 94.81 mm): Symbol #PWR016 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(345.00 mm, 94.81 mm): Symbol #PWR016 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(350.00 mm, 154.19 mm): Symbol #PWR033 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(350.00 mm, 154.19 mm): Symbol #PWR033 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(350.00 mm, 158.19 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(350.00 mm, 158.19 mm): Symbol R10 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(350.00 mm, 162.00 mm): Symbol R10 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(350.00 mm, 165.81 mm): Vertical Wire, length 9.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(360.00 mm, 81.19 mm): Symbol #PWR017 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(360.00 mm, 81.19 mm): Symbol #PWR017 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(360.00 mm, 84.19 mm): Symbol C8 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(360.00 mm, 84.19 mm): Vertical Wire, length 3.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(360.00 mm, 88.00 mm): Symbol C8 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(360.00 mm, 91.81 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(360.00 mm, 94.81 mm): Symbol #PWR018 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(360.00 mm, 94.81 mm): Symbol #PWR018 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(45.00 mm, 98.49 mm): Symbol #PWR001 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(45.00 mm, 98.49 mm): Symbol #PWR001 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(45.00 mm, 103.49 mm): Vertical Wire, length 5.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(56.00 mm, 80.68 mm): Symbol #PWR002 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(56.00 mm, 80.68 mm): Symbol #PWR002 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(56.00 mm, 83.68 mm): Symbol C1 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(56.00 mm, 83.68 mm): Vertical Wire, length 3.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(56.00 mm, 87.49 mm): Symbol C1 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(56.00 mm, 103.49 mm): Vertical Wire, length 12.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(68.00 mm, 80.68 mm): Symbol #PWR003 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(68.00 mm, 80.68 mm): Symbol #PWR003 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(68.00 mm, 83.68 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(68.00 mm, 83.68 mm): Symbol C2 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(68.00 mm, 87.49 mm): Symbol C2 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(68.00 mm, 103.49 mm): Vertical Wire, length 12.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(80.00 mm, 80.68 mm): Symbol #PWR004 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(80.00 mm, 80.68 mm): Symbol #PWR004 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(80.00 mm, 83.68 mm): Symbol C15 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(80.00 mm, 83.68 mm): Vertical Wire, length 3.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(80.00 mm, 87.49 mm): Symbol C15 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(80.00 mm, 103.49 mm): Vertical Wire, length 12.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(92.00 mm, 80.68 mm): Symbol #PWR005 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(92.00 mm, 80.68 mm): Symbol #PWR005 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(92.00 mm, 83.68 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(92.00 mm, 83.68 mm): Symbol C16 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(92.00 mm, 87.49 mm): Symbol C16 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(92.00 mm, 103.49 mm): Vertical Wire, length 12.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(104.00 mm, 80.68 mm): Symbol #PWR006 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(104.00 mm, 80.68 mm): Symbol #PWR006 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(104.00 mm, 83.68 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(104.00 mm, 83.68 mm): Symbol C3 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(104.00 mm, 87.49 mm): Symbol C3 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(104.00 mm, 103.49 mm): Vertical Wire, length 12.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.22 mm, 103.49 mm): Symbol U1 Pin 2 [3V3, Power input, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.22 mm, 103.49 mm): Horizontal Wire, length 67.22 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.22 mm, 106.03 mm): Horizontal Wire, length 10.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.22 mm, 113.65 mm): Horizontal Wire, length 10.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.22 mm, 116.19 mm): Horizontal Wire, length 10.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.22 mm, 118.73 mm): Horizontal Wire, length 10.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.22 mm, 121.27 mm): Horizontal Wire, length 10.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.22 mm, 123.81 mm): Horizontal Wire, length 10.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.22 mm, 126.35 mm): Horizontal Wire, length 10.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.22 mm, 128.89 mm): Horizontal Wire, length 10.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.22 mm, 131.43 mm): Horizontal Wire, length 10.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(112.22 mm, 136.51 mm): Horizontal Wire, length 10.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(130.00 mm, 120.00 mm): Symbol U1 [ESP32_WROOM_32UE]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(130.00 mm, 141.59 mm): Vertical Wire, length 10.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(130.00 mm, 151.59 mm): Symbol #PWR007 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(130.00 mm, 151.59 mm): Symbol #PWR007 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(147.78 mm, 103.49 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(147.78 mm, 108.57 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(147.78 mm, 111.11 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(147.78 mm, 113.65 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(147.78 mm, 116.19 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(147.78 mm, 118.73 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(147.78 mm, 121.27 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(147.78 mm, 123.81 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(147.78 mm, 126.35 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(147.78 mm, 128.89 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(147.78 mm, 131.43 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(147.78 mm, 133.97 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(147.78 mm, 136.51 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(210.00 mm, 120.19 mm): Symbol #PWR008 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(210.00 mm, 120.19 mm): Symbol #PWR008 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(210.00 mm, 124.19 mm): Symbol R20 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(210.00 mm, 124.19 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(210.00 mm, 126.35 mm): Horizontal Wire, length 62.22 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(210.00 mm, 128.00 mm): Symbol R20 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(210.00 mm, 131.81 mm): Vertical Wire, length 5.46 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(224.00 mm, 128.19 mm): Symbol #PWR009 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(224.00 mm, 128.19 mm): Symbol #PWR009 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(224.00 mm, 132.19 mm): Symbol R21 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(224.00 mm, 132.19 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(224.00 mm, 133.97 mm): Horizontal Wire, length 76.22 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(224.00 mm, 136.00 mm): Symbol R21 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(224.00 mm, 139.81 mm): Vertical Wire, length 5.84 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(280.00 mm, 62.00 mm): Horizontal Wire, length 15.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(280.00 mm, 134.00 mm): Horizontal Wire, length 15.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(291.11 mm, 195.35 mm): Symbol #PWR016 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(291.11 mm, 195.35 mm): Symbol #PWR016 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(291.11 mm, 200.35 mm): Vertical Wire, length 5.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 40.19 mm): Symbol #PWR010 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(295.00 mm, 40.19 mm): Symbol #PWR010 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 44.19 mm): Symbol R19 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 44.19 mm): Vertical Wire, length 4.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(295.00 mm, 48.00 mm): Symbol R19 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 51.81 mm): Vertical Wire, length 10.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 62.00 mm): Vertical Wire, length 6.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 62.00 mm): Horizontal Wire, length 29.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 68.19 mm): Symbol C20 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(295.00 mm, 72.00 mm): Symbol C20 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 75.81 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 79.81 mm): Symbol #PWR011 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(295.00 mm, 79.81 mm): Symbol #PWR011 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 114.19 mm): Symbol #PWR013 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(295.00 mm, 114.19 mm): Symbol #PWR013 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 118.19 mm): Symbol R18 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 118.19 mm): Vertical Wire, length 4.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(295.00 mm, 122.00 mm): Symbol R18 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 125.81 mm): Vertical Wire, length 8.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 134.00 mm): Horizontal Wire, length 29.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(301.11 mm, 197.81 mm): Vertical Wire, length 5.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(301.11 mm, 202.81 mm): Symbol #PWR015 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(301.11 mm, 202.81 mm): Symbol #PWR015 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(311.11 mm, 187.65 mm): Symbol J1 Pin 1 [TX0, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(311.11 mm, 187.65 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(311.11 mm, 190.19 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(311.11 mm, 192.73 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(311.11 mm, 195.27 mm): Horizontal Wire, length 12.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(311.11 mm, 197.81 mm): Horizontal Wire, length 10.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(311.11 mm, 200.35 mm): Horizontal Wire, length 20.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(320.00 mm, 194.00 mm): Symbol J1 [Conn_6]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(324.92 mm, 62.00 mm): Symbol S2 Pin 1 [1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(324.92 mm, 134.00 mm): Symbol S1 Pin 1 [1, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(330.00 mm, 62.00 mm): Symbol S2 [SW_Push]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(330.00 mm, 134.00 mm): Symbol S1 [SW_Push]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(335.08 mm, 62.00 mm): Vertical Wire, length 8.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(335.08 mm, 70.00 mm): Symbol #PWR012 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(335.08 mm, 70.00 mm): Symbol #PWR012 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(335.08 mm, 134.00 mm): Vertical Wire, length 8.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(335.08 mm, 142.00 mm): Symbol #PWR014 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(335.08 mm, 142.00 mm): Symbol #PWR014 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(40.00 mm, 48.00 mm): Horizontal Wire, length 8.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(46.19 mm, 216.00 mm): Symbol R25 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(46.19 mm, 216.00 mm): Wire, length 17.658 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(48.00 mm, 48.00 mm): Vertical Wire, length 8.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(48.00 mm, 56.19 mm): Symbol R31 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(48.00 mm, 60.00 mm): Symbol R31 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(48.00 mm, 63.81 mm): Vertical Wire, length 4.38 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(48.00 mm, 68.19 mm): Symbol D4 Pin 2 [A, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(48.00 mm, 72.00 mm): Symbol D4 [LED]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(48.00 mm, 75.81 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(48.00 mm, 79.81 mm): Symbol #PWR015 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(48.00 mm, 79.81 mm): Symbol #PWR015 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(50.00 mm, 216.00 mm): Symbol R25 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(63.84 mm, 215.46 mm): Symbol Q4 Pin 1 [A, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(63.84 mm, 220.54 mm): Vertical Wire, length 5.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(63.84 mm, 225.54 mm): Symbol #PWR018 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(63.84 mm, 225.54 mm): Symbol #PWR018 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(64.19 mm, 62.00 mm): Horizontal Wire, length 14.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(64.19 mm, 62.00 mm): Symbol R45 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(68.00 mm, 62.00 mm): Symbol R45 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(74.00 mm, 218.00 mm): Symbol Q4 [PC817]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(78.38 mm, 62.00 mm): Symbol Q5 Pin 1 [G, Input, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(84.16 mm, 209.46 mm): Symbol #PWR019 Hidden pin 1 [+5V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(84.16 mm, 209.46 mm): Symbol #PWR019 [+5V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(84.16 mm, 215.46 mm): Vertical Wire, length 6.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(84.16 mm, 220.54 mm): Horizontal Wire, length 17.65 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(86.00 mm, 51.65 mm): Symbol #PWR016 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(86.00 mm, 51.65 mm): Symbol #PWR016 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(86.00 mm, 55.65 mm): Vertical Wire, length 4.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(86.00 mm, 62.00 mm): Symbol Q5 [BSS84]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(86.00 mm, 68.35 mm): Vertical Wire, length 5.84 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(86.00 mm, 74.19 mm): Symbol R32 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(86.00 mm, 78.00 mm): Symbol R32 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(86.00 mm, 81.81 mm): Vertical Wire, length 4.38 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(86.00 mm, 86.19 mm): Symbol D5 Pin 2 [A, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(86.00 mm, 90.00 mm): Symbol D5 [LED]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(86.00 mm, 93.81 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(86.00 mm, 97.81 mm): Symbol #PWR017 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(86.00 mm, 97.81 mm): Symbol #PWR017 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(94.19 mm, 220.54 mm): Horizontal Wire, length 22.73 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(94.19 mm, 220.54 mm): Symbol R4 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(98.00 mm, 166.19 mm): Symbol #PWR023 Hidden pin 1 [+5V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(98.00 mm, 166.19 mm): Symbol #PWR023 [+5V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(98.00 mm, 170.19 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(98.00 mm, 170.19 mm): Symbol R33 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(98.00 mm, 174.00 mm): Symbol R33 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(98.00 mm, 177.81 mm): Vertical Wire, length 4.38 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(98.00 mm, 182.19 mm): Symbol D7 Pin 2 [A, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(98.00 mm, 186.00 mm): Symbol D7 [LED]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(98.00 mm, 189.81 mm): Horizontal Wire, length 25.27 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(98.00 mm, 220.54 mm): Symbol R4 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(110.00 mm, 220.54 mm): Vertical Wire, length 8.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(110.00 mm, 228.73 mm): Symbol R22 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(110.00 mm, 232.54 mm): Symbol R22 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(110.00 mm, 236.35 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(110.00 mm, 240.35 mm): Symbol #PWR020 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(110.00 mm, 240.35 mm): Symbol #PWR020 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(116.92 mm, 220.54 mm): Symbol Q1 Pin 2 [B, Input, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(118.00 mm, 39.19 mm): Symbol #PWR003 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(118.00 mm, 39.19 mm): Symbol #PWR003 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(118.00 mm, 42.19 mm): Symbol C17 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(118.00 mm, 42.19 mm): Vertical Wire, length 3.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(118.00 mm, 46.00 mm): Symbol C17 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(118.00 mm, 49.81 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(118.00 mm, 52.81 mm): Symbol #PWR004 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(118.00 mm, 52.81 mm): Symbol #PWR004 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(119.46 mm, 162.00 mm): Symbol CR1 Pin 1 [K, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(119.46 mm, 173.46 mm): Vertical Wire, length 11.46 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(122.00 mm, 220.54 mm): Symbol Q1 [BC337]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(123.27 mm, 162.00 mm): Vertical Wire, length 16.54 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(123.27 mm, 162.00 mm): Symbol CR1 [D]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(123.27 mm, 178.54 mm): Horizontal Wire, length 17.30 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(123.27 mm, 189.81 mm): Vertical Wire, length 11.27 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(123.27 mm, 215.46 mm): Vertical Wire, length 36.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(123.27 mm, 225.62 mm): Vertical Wire, length 6.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(123.27 mm, 226.54 mm): Vertical Wire, length 48.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(123.27 mm, 231.62 mm): Symbol #PWR021 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(123.27 mm, 231.62 mm): Symbol #PWR021 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(127.08 mm, 162.00 mm): Horizontal Wire, length 3.81 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(130.00 mm, 39.19 mm): Symbol #PWR005 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(130.00 mm, 39.19 mm): Symbol #PWR005 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(130.00 mm, 42.19 mm): Symbol C18 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(130.00 mm, 42.19 mm): Vertical Wire, length 3.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(130.00 mm, 46.00 mm): Symbol C18 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(130.00 mm, 49.81 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(130.00 mm, 52.81 mm): Symbol #PWR006 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(130.00 mm, 52.81 mm): Symbol #PWR006 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(133.27 mm, 226.54 mm): Horizontal Wire, length 10.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(135.57 mm, 173.46 mm): Symbol #PWR022 Hidden pin 1 [+5V, Power input, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(135.57 mm, 173.46 mm): Horizontal Wire, length 16.11 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(135.57 mm, 173.46 mm): Symbol #PWR022 [+5V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(136.00 mm, 74.00 mm): Vertical Wire, length 12.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(136.00 mm, 86.19 mm): Symbol R2 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(136.00 mm, 90.00 mm): Symbol R2 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(136.00 mm, 93.81 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(136.00 mm, 97.81 mm): Symbol #PWR010 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(136.00 mm, 97.81 mm): Symbol #PWR010 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(138.19 mm, 66.38 mm): Symbol R16 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(138.19 mm, 66.38 mm): Horizontal Wire, length 30.38 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(138.19 mm, 81.62 mm): Symbol R17 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(138.19 mm, 81.62 mm): Horizontal Wire, length 30.38 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(140.57 mm, 173.46 mm): Horizontal Wire, length 5.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(140.57 mm, 173.46 mm): Symbol K1 Pin 1 [COIL+, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(141.92 mm, 224.00 mm): Symbol #PWR024 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(141.92 mm, 224.00 mm): Symbol #PWR024 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(142.00 mm, 39.19 mm): Symbol #PWR007 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(142.00 mm, 39.19 mm): Symbol #PWR007 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(142.00 mm, 42.19 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(142.00 mm, 42.19 mm): Symbol C19 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(142.00 mm, 46.00 mm): Symbol C19 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(142.00 mm, 49.81 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(142.00 mm, 52.81 mm): Symbol #PWR008 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(142.00 mm, 52.81 mm): Symbol #PWR008 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(142.00 mm, 66.38 mm): Symbol R16 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(142.00 mm, 81.62 mm): Symbol R17 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(146.92 mm, 224.00 mm): Symbol SW1 Pin 2 [COM, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(146.92 mm, 224.00 mm): Horizontal Wire, length 5.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(152.00 mm, 176.00 mm): Symbol K1 [ALDP105W]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(152.00 mm, 224.00 mm): Symbol SW1 [SW_SPDT]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(157.08 mm, 226.54 mm): Horizontal Wire, length 23.81 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(158.00 mm, 71.46 mm): Vertical Wire, length 5.08 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(158.00 mm, 74.00 mm): Horizontal Wire, length 33.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(160.00 mm, 49.57 mm): Symbol #PWR009 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(160.00 mm, 49.57 mm): Symbol #PWR009 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(160.00 mm, 52.57 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(160.00 mm, 52.57 mm): Symbol R15 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(160.00 mm, 56.38 mm): Symbol R15 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(160.00 mm, 66.38 mm): Vertical Wire, length 6.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(160.00 mm, 81.62 mm): Vertical Wire, length 6.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(160.00 mm, 87.81 mm): Symbol R28 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(160.00 mm, 91.62 mm): Symbol R28 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(160.00 mm, 95.43 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(160.00 mm, 98.43 mm): Symbol #PWR011 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(160.00 mm, 98.43 mm): Symbol #PWR011 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(163.43 mm, 173.46 mm): Horizontal Wire, length 12.22 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(163.43 mm, 178.54 mm): Horizontal Wire, length 12.22 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(168.57 mm, 66.38 mm): Symbol U2 Pin 1 [R, Output, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(168.57 mm, 71.46 mm): Horizontal Wire, length 10.57 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(168.57 mm, 76.54 mm): Horizontal Wire, length 10.57 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(175.65 mm, 173.46 mm): Vertical Wire, length 3.81 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(175.65 mm, 174.73 mm): Symbol J3 Pin 1 [1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(175.65 mm, 178.54 mm): Vertical Wire, length 3.81 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(180.00 mm, 52.76 mm): Symbol #PWR001 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(180.00 mm, 52.76 mm): Symbol #PWR001 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(180.00 mm, 58.76 mm): Vertical Wire, length 6.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(180.00 mm, 74.00 mm): Symbol U2 [THVD1400DR]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(180.00 mm, 89.24 mm): Vertical Wire, length 6.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(180.00 mm, 95.24 mm): Symbol #PWR002 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(180.00 mm, 95.24 mm): Symbol #PWR002 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(182.00 mm, 176.00 mm): Symbol J3 [Conn_2]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(191.43 mm, 71.46 mm): Horizontal Wire, length 23.57 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(191.43 mm, 76.54 mm): Horizontal Wire, length 23.57 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(215.00 mm, 70.19 mm): Symbol R3 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(215.00 mm, 71.46 mm): Horizontal Wire, length 28.81 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(215.00 mm, 71.46 mm): Vertical Wire, length 1.27 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(215.00 mm, 74.00 mm): Symbol R3 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(215.00 mm, 76.54 mm): Horizontal Wire, length 28.81 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(215.00 mm, 76.54 mm): Vertical Wire, length 1.27 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(233.19 mm, 216.00 mm): Symbol R24 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(233.19 mm, 216.00 mm): Wire, length 17.658 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(236.19 mm, 71.46 mm): Symbol X1 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(236.19 mm, 71.46 mm): Horizontal Wire, length 23.81 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(236.19 mm, 76.54 mm): Horizontal Wire, length 23.81 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(236.19 mm, 76.54 mm): Symbol X2 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(237.00 mm, 216.00 mm): Symbol R24 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(240.00 mm, 71.46 mm): Symbol X1 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(240.00 mm, 76.54 mm): Symbol X2 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(250.84 mm, 215.46 mm): Symbol Q3 Pin 1 [A, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(250.84 mm, 220.54 mm): Vertical Wire, length 5.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(250.84 mm, 225.54 mm): Symbol #PWR025 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(250.84 mm, 225.54 mm): Symbol #PWR025 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(260.00 mm, 71.46 mm): Vertical Wire, length 3.81 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(260.00 mm, 71.46 mm): Horizontal Wire, length 55.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(260.00 mm, 72.73 mm): Horizontal Wire, length 6.11 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(260.00 mm, 75.27 mm): Horizontal Wire, length 6.11 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(260.00 mm, 76.54 mm): Horizontal Wire, length 55.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(260.00 mm, 76.54 mm): Vertical Wire, length 3.81 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(261.00 mm, 218.00 mm): Symbol Q3 [PC817]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(266.11 mm, 72.73 mm): Symbol D1 Pin 1 [B, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(271.16 mm, 209.46 mm): Symbol #PWR026 Hidden pin 1 [+5V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(271.16 mm, 209.46 mm): Symbol #PWR026 [+5V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(271.16 mm, 215.46 mm): Vertical Wire, length 6.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(271.16 mm, 220.54 mm): Horizontal Wire, length 17.65 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(275.00 mm, 74.00 mm): Symbol D1 [SM712]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(275.00 mm, 80.35 mm): Vertical Wire, length 5.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(275.00 mm, 85.35 mm): Symbol #PWR012 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(275.00 mm, 85.35 mm): Symbol #PWR012 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(281.19 mm, 220.54 mm): Horizontal Wire, length 22.73 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(281.19 mm, 220.54 mm): Symbol R5 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(285.00 mm, 166.19 mm): Symbol #PWR030 Hidden pin 1 [+5V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(285.00 mm, 166.19 mm): Symbol #PWR030 [+5V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(285.00 mm, 170.19 mm): Symbol R6 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(285.00 mm, 170.19 mm): Vertical Wire, length 4.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(285.00 mm, 174.00 mm): Symbol R6 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(285.00 mm, 177.81 mm): Vertical Wire, length 4.38 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(285.00 mm, 182.19 mm): Symbol D6 Pin 2 [A, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(285.00 mm, 186.00 mm): Symbol D6 [LED]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(285.00 mm, 189.81 mm): Horizontal Wire, length 25.27 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(285.00 mm, 220.54 mm): Symbol R5 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 50.65 mm): Symbol #PWR013 Hidden pin 1 [+3.3V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(295.00 mm, 50.65 mm): Symbol #PWR013 [+3.3V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 53.65 mm): Symbol R1 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 53.65 mm): Vertical Wire, length 3.00 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(295.00 mm, 57.46 mm): Symbol R1 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 71.46 mm): Vertical Wire, length 10.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 76.54 mm): Vertical Wire, length 10.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 86.73 mm): Symbol R43 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(295.00 mm, 90.54 mm): Symbol R43 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 94.35 mm): Vertical Wire, length 3.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(295.00 mm, 97.35 mm): Symbol #PWR014 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(295.00 mm, 97.35 mm): Symbol #PWR014 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(297.00 mm, 220.54 mm): Vertical Wire, length 8.19 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(297.00 mm, 228.73 mm): Symbol R23 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(297.00 mm, 232.54 mm): Symbol R23 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(297.00 mm, 236.35 mm): Vertical Wire, length 4.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(297.00 mm, 240.35 mm): Symbol #PWR027 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(297.00 mm, 240.35 mm): Symbol #PWR027 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(303.92 mm, 220.54 mm): Symbol Q2 Pin 2 [B, Input, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(306.46 mm, 162.00 mm): Symbol CR2 Pin 1 [K, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(306.46 mm, 173.46 mm): Vertical Wire, length 11.46 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(309.00 mm, 220.54 mm): Symbol Q2 [BC337]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(310.27 mm, 162.00 mm): Vertical Wire, length 16.54 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(310.27 mm, 162.00 mm): Symbol CR2 [D]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(310.27 mm, 178.54 mm): Horizontal Wire, length 17.30 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(310.27 mm, 189.81 mm): Vertical Wire, length 11.27 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(310.27 mm, 215.46 mm): Vertical Wire, length 36.92 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(310.27 mm, 225.62 mm): Vertical Wire, length 6.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(310.27 mm, 226.54 mm): Vertical Wire, length 48.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(310.27 mm, 231.62 mm): Symbol #PWR028 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(310.27 mm, 231.62 mm): Symbol #PWR028 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(314.08 mm, 162.00 mm): Horizontal Wire, length 3.81 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(315.00 mm, 71.46 mm): Horizontal Wire, length 18.65 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(315.00 mm, 76.54 mm): Horizontal Wire, length 18.65 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(320.27 mm, 226.54 mm): Horizontal Wire, length 10.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(322.57 mm, 173.46 mm): Horizontal Wire, length 16.11 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(322.57 mm, 173.46 mm): Symbol #PWR029 Hidden pin 1 [+5V, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(322.57 mm, 173.46 mm): Symbol #PWR029 [+5V]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(327.57 mm, 173.46 mm): Horizontal Wire, length 5.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(327.57 mm, 173.46 mm): Symbol K2 Pin 1 [COIL+, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(328.92 mm, 224.00 mm): Symbol #PWR031 Hidden pin 1 [GND, Power input, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(328.92 mm, 224.00 mm): Symbol #PWR031 [GND]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(333.65 mm, 71.46 mm): Vertical Wire, length 1.27 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(333.65 mm, 72.73 mm): Symbol J2 Pin 1 [1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(333.65 mm, 76.54 mm): Vertical Wire, length 1.27 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(333.92 mm, 224.00 mm): Horizontal Wire, length 5.00 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(333.92 mm, 224.00 mm): Symbol SW2 Pin 2 [COM, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(339.00 mm, 176.00 mm): Symbol K2 [ALDP105W]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(339.00 mm, 224.00 mm): Symbol SW2 [SW_SPDT]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(340.00 mm, 74.00 mm): Symbol J2 [Conn_2]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(344.08 mm, 226.54 mm): Horizontal Wire, length 23.81 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(350.43 mm, 173.46 mm): Horizontal Wire, length 12.22 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(350.43 mm, 178.54 mm): Horizontal Wire, length 12.22 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(362.65 mm, 173.46 mm): Vertical Wire, length 3.81 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(362.65 mm, 174.73 mm): Symbol J4 Pin 1 [1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(362.65 mm, 178.54 mm): Vertical Wire, length 3.81 mm
+[lib_symbol_issues]: The current configuration does not include the symbol library 'IOT'
+    ; warning
+    @(369.00 mm, 176.00 mm): Symbol J4 [Conn_2]
+
+***** Sheet /3. SPI Bus & Peripherals/
+[pin_not_connected]: Pin not connected
+    ; error
+    @(112.00 mm, 169.81 mm): Symbol R11 Pin 2 [Passive, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(126.03 mm, 183.27 mm): Symbol MB1 Pin 5 [MISO, Output, Line]
+    @(112.70 mm, 65.65 mm): Symbol W1 Pin 7 [MISO, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(272.30 mm, 74.54 mm): Symbol J6 Pin 7 [MISO, Output, Line]
+    @(112.70 mm, 65.65 mm): Symbol W1 Pin 7 [MISO, Output, Line]
+
+***** Sheet /2. MCU (ESP32-WROOM-32UE-N4)/
+
+***** Sheet /4. RS-485 & Relay Drivers/
+
+***** Sheet /
+
+ ** ERC messages: 682  Errors 8  Warnings 674
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters
