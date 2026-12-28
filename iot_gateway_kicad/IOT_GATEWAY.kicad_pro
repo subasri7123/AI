@@ -1,7 +1,18 @@
 {
   "board": {
     "design_settings": {
-      "defaults": {}
+      "defaults": {},
+      "rules": {
+        "min_clearance": 0.2,
+        "min_track_width": 0.175,
+        "min_via_diameter": 0.6,
+        "min_via_annular_width": 0.15,
+        "min_through_hole_diameter": 0.3,
+        "min_copper_edge_clearance": 0.5,
+        "min_silk_clearance": 0.2,
+        "min_text_height": 1.0,
+        "min_text_thickness": 0.15
+      }
     }
   },
   "meta": {
@@ -13,11 +24,51 @@
     "legacy_lib_list": []
   },
   "sheets": [
-    ["5148eb4c-66ec-4e78-8e0a-74afb00c0153", "IOT_GATEWAY"],
-    ["762d6505-1cb5-47df-8cb3-097c828247e9", "power"],
-    ["b317d1c6-7010-4739-a564-9336b2016839", "mcu"],
-    ["9960d924-759b-4b11-af1b-45f43183b71c", "spi_bus"],
-    ["38412d31-a831-4fa4-882b-9ff3ae525833", "rs485_relay"]
+    [
+      "5148eb4c-66ec-4e78-8e0a-74afb00c0153",
+      "IOT_GATEWAY"
+    ],
+    [
+      "762d6505-1cb5-47df-8cb3-097c828247e9",
+      "power"
+    ],
+    [
+      "b317d1c6-7010-4739-a564-9336b2016839",
+      "mcu"
+    ],
+    [
+      "9960d924-759b-4b11-af1b-45f43183b71c",
+      "spi_bus"
+    ],
+    [
+      "38412d31-a831-4fa4-882b-9ff3ae525833",
+      "rs485_relay"
+    ]
   ],
-  "text_variables": {}
+  "text_variables": {},
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "name": "Power_5V_3V3",
+        "clearance": 0.25,
+        "track_width": 1.0,
+        "via_diameter": 0.8,
+        "via_drill": 0.4
+      },
+      {
+        "name": "HV_230VAC_Relay",
+        "clearance": 3.0,
+        "track_width": 2.0,
+        "via_diameter": 1.0,
+        "via_drill": 0.5
+      }
+    ]
+  }
 }
