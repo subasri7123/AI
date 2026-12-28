@@ -1,0 +1,23 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {}
+    }
+  },
+  "meta": {
+    "filename": "IOT_GATEWAY.kicad_pro",
+    "version": 1
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    ["5148eb4c-66ec-4e78-8e0a-74afb00c0153", "IOT_GATEWAY"],
+    ["762d6505-1cb5-47df-8cb3-097c828247e9", "power"],
+    ["b317d1c6-7010-4739-a564-9336b2016839", "mcu"],
+    ["9960d924-759b-4b11-af1b-45f43183b71c", "spi_bus"],
+    ["38412d31-a831-4fa4-882b-9ff3ae525833", "rs485_relay"]
+  ],
+  "text_variables": {}
+}
