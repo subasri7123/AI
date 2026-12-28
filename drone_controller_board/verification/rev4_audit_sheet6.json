@@ -1,0 +1,162 @@
+{
+  "audit_agent": "Agent-S6",
+  "sheet": {
+    "number": 6,
+    "file": "motor_esc.kicad_sch",
+    "generator_function": "build_motor_esc() (generate_drone_fc.py:1575-1621)",
+    "current_paper": "A3 (420 x 297 mm)",
+    "recommended_paper": "A4 landscape (297 x 210 mm)",
+    "paper_verdict": "Switch Sheet 6 to paper='A4' (297x210 mm) — Sheet.__init__ already accepts paper='A4'. Current content (2 connectors + 8 resistors + 3-line note) fills under 20% of A3. A4 landscape with compact side-by-side sections (128x106 mm each) and a full-width bottom notes strip (265x26 mm, clearing the A4 title block at y>=168) looks dramatically cleaner and prints at readable scale. (If uniform A3 page size is required for the combined PDF, center the two compact boxes and widen the bottom notes box to match instead of stretching sparse wires across 400 mm.)"
+  },
+  "overall_summary": {
+    "critical_defects": 1,
+    "high_defects": 2,
+    "medium_defects": 4,
+    "low_defects": 2,
+    "space_utilization": {
+      "section1_j5": "~21% (content ~113x59 mm inside 188x171 mm box)",
+      "section2_j6": "~15.5% (content ~112x42 mm inside 177x171 mm box)",
+      "notes_box": "~9% (text ~100x10 mm inside 278x42 mm box)"
+    }
+  },
+  "blocks": {
+    "J5_4IN1_ESC_8P": {
+      "symbol": "DroneLib:J_ESC8",
+      "position": [157.48, 110.49],
+      "body_bbox_mm": [147.32, 87.63, 167.64, 133.35],
+      "section_box_mm": [21.59, 24.13, 209.55, 195.58],
+      "defects": [
+        {
+          "id": "S6-J5-01",
+          "severity": "HIGH",
+          "category": "label_overlap",
+          "location": "generate_drone_fc.py:1581, motor_esc.kicad_sch:109-110",
+          "issue": "Reference 'J5' is centered at y=87.49, only 0.14 mm above the body top edge (y=87.63), so the bottom half of the 1.2 mm bold glyph overlaps the top border. Value '4IN1_ESC_8P' is at y=90.49, placed INSIDE the symbol rectangle above pin 1 (VBAT at y=92.71).",
+          "fix": "Move both properties cleanly outside above the body: ref_off=(0, -27.5) and val_off=(0, -24.5) (world y=82.99 and 85.99, leaving ~1.6 mm clearance above y=87.63), or place Reference above and Value below the body at val_off=(0, 25.0)."
+        },
+        {
+          "id": "S6-J5-02",
+          "severity": "MEDIUM",
+          "category": "wasted_space",
+          "location": "generate_drone_fc.py:1580-1599",
+          "issue": "Huge empty margins and stretched wires inside the 188x171 mm section box: 53 mm blank above +VBAT (y=29 to 81.9), 41 mm blank below GND to warning text (y=139.1 to 180.3), 33 mm left margin, 42 mm right margin, plus 41.91 mm empty wire between R26-R29 pin 2 (x=101.6) and J5 pins 4-7 (x=143.51) and 30.48 mm empty wire from M1-M4 glabels (x=63.5) to R26-R29 pin 1 (x=93.98).",
+          "fix": "Shrink section box to ~128x106 mm (e.g. x=16..144, y=22..128 on A4). Shorten horizontal runs: glabels M1-M4 at x=34, R26-R29 at x=56, J5 at x=96 (wire length R->J5 = ~22 mm, glabel->R = ~18 mm). Move warning text up to ~10-12 mm below GND (y=114-116) instead of stranding it 41 mm lower."
+        },
+        {
+          "id": "S6-J5-03",
+          "severity": "LOW",
+          "category": "metadata",
+          "location": "motor_esc.kicad_sch:111",
+          "issue": "Placed J5 instance writes an empty hidden Footprint property (overrides lib_symbol DroneLib:J_ESC8 footprint Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal in KiCad BOM/PCB workflows if not copied down).",
+          "fix": "Pass the footprint string through add_sym() or copy sym_tuple's Footprint into the placed instance property."
+        }
+      ]
+    },
+    "J6_M5_M8_AUX": {
+      "symbol": "DroneLib:J_AUX6",
+      "position": [351.79, 110.49],
+      "body_bbox_mm": [341.63, 92.71, 361.95, 128.27],
+      "section_box_mm": [226.06, 24.13, 402.59, 195.58],
+      "defects": [
+        {
+          "id": "S6-J6-01",
+          "severity": "CRITICAL",
+          "category": "wire_crossing_and_text_collision",
+          "location": "generate_drone_fc.py:1606-1614, motor_esc.kicad_sch:230-265",
+          "issue": "J6 pin 2 (GND, y=102.87) routes left to x=316.23 then straight DOWN to y=109.22 (#PWR604). This vertical GND wire crosses the horizontal M5 wire (y=107.95) at (316.23, 107.95), and the 'GND' text label (at y=112.82, height 0.92 mm) sits DIRECTLY ON TOP OF the horizontal M6 signal wire (y=113.03).",
+          "fix": "Route GND off pin 2 without descending across M5/M6: place power:GND at (316.23, 102.87) with rot=270 (pointing left, clear of M5) OR move the GND symbol to a short horizontal stub pointing left at (326, 102.87) with rot=270 (note: update pwr() label offset for rot=270 so text stays left of the symbol). Zero crossings and zero collisions."
+        },
+        {
+          "id": "S6-J6-02",
+          "severity": "HIGH",
+          "category": "label_overlap",
+          "location": "generate_drone_fc.py:1602, motor_esc.kicad_sch:208-209",
+          "issue": "Reference 'J6' at y=91.49 sits only 0.62 mm clear of the top body border (y=92.71). Value 'AUX_M5_M8' at y=94.49 sits INSIDE the top of the symbol rectangle, crowding pin 1 (+5V at y=97.79).",
+          "fix": "Move both outside above the body: ref_off=(0, -22.5) and val_off=(0, -19.5) (or place Value below the body at val_off=(0, 20.5))."
+        },
+        {
+          "id": "S6-J6-03",
+          "severity": "MEDIUM",
+          "category": "wasted_space",
+          "location": "generate_drone_fc.py:1601-1614",
+          "issue": "84.5% of the 177x171 mm section box is empty: 59 mm blank above +5V (y=29 to 87.9), 67 mm blank below J6 (y=128.3 to 195.6 — entire lower third), 24 mm left margin, 41 mm right margin, plus 41.91 mm empty wire R30-R33->J6 and 30.48 mm empty wire M5-M8->R30-R33.",
+          "fix": "Match Section 1 dimensions symmetrically on A4: box x=153..281, y=22..128 (128x106 mm), M5-M8 glabels at x=171, R30-R33 at x=193, J6 at x=233. Add a concise 1-line connector/pin-1 note below J6 (e.g. standard 2.54 mm 1x6 header) to balance visually with J5's warning line."
+        },
+        {
+          "id": "S6-J6-04",
+          "severity": "MEDIUM",
+          "category": "missing_footprint",
+          "location": "generate_drone_fc.py:618-619, 1602",
+          "issue": "DroneLib:J_AUX6 has no footprint, MPN, or supplier defined in either lib_symbols or the placed J6 instance.",
+          "fix": "Assign a concrete footprint (e.g. Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical or matching JST-SH/GH 6-pin) and MPN/Supplier metadata on J6."
+        }
+      ]
+    },
+    "DAMPING_RESISTORS_R26_R33": {
+      "symbols": ["R26", "R27", "R28", "R29", "R30", "R31", "R32", "R33"],
+      "value": "33R",
+      "rotation": 90,
+      "pitch_mm": 5.08,
+      "defects": [
+        {
+          "id": "S6-R-01",
+          "severity": "MEDIUM",
+          "category": "detached_and_tight_labels",
+          "location": "generate_drone_fc.py:1592, 1611",
+          "issue": "val_off=(8.5, -2.5) places '33R' 8.5 mm to the right of each resistor center — 4.69 mm PAST pin 2 — floating disconnected over the long horizontal wire instead of next to the 5.08 mm body. With 5.08 mm vertical pitch and body half-height 0.889 mm, ref_off=(0, -2.5) puts each resistor's label only ~1.09 mm below the previous resistor's body, and R26's ref (y=105.45) sits only ~2 mm below the UART4_RX wire (y=102.87).",
+          "fix": "Place Reference and Value compactly side-by-side just above each body, centered on the component (e.g. ref_off=(-2.4, -1.75), val_off=(2.4, -1.75), font size 0.95-1.0 mm) OR increase pin pitch slightly / drop a small 1.27 mm vertical stagger if larger fonts are kept. Ensure clear gap below UART4_RX (J5 pin 3) and R26."
+        },
+        {
+          "id": "S6-R-02",
+          "severity": "LOW",
+          "category": "metadata",
+          "location": "motor_esc.kicad_sch:144,157,170,183,246,259,272,285",
+          "issue": "Placed resistor instances have empty hidden Footprint property even though DroneLib:R specifies Resistor_SMD:R_0603_1608Metric.",
+          "fix": "Copy the library symbol's Footprint property into placed instances in add_sym()."
+        }
+      ]
+    },
+    "NOTES_BOX_ESC_PROTOCOLS": {
+      "section_box_mm": [21.59, 208.28, 299.72, 250.19],
+      "text_origin": [27.94, 219.71],
+      "defects": [
+        {
+          "id": "S6-NOTE-01",
+          "severity": "MEDIUM",
+          "category": "box_framing_and_wasted_space",
+          "location": "generate_drone_fc.py:1616-1620",
+          "issue": "Box is 278.13x41.91 mm for 3 lines of 1.1 mm text (~100x10 mm -> ~91% empty). Its right edge stops arbitrarily at x=299.72 instead of aligning with Section 2's right edge (x=402.59), leaving a 102.87 mm orphan gap on the right. There is also ~21 mm blank height below the third line.",
+          "fix": "On A4 landscape, frame the notes box full-width aligned with both sections: x=16..281, y=136..162 (265x26 mm, cleanly above A4 title block at y>=168), tightening body text to y=144 (8 mm below title). Optionally add a compact 2-column layout (protocols/damping on left, timer/pin mapping table on right) so the width looks intentional."
+        }
+      ]
+    }
+  },
+  "proposed_a4_layout": {
+    "paper": "A4",
+    "size_mm": [297, 210],
+    "section1_j5_box": [16, 22, 144, 128],
+    "section1_coords": {
+      "m1_m4_glabels_x": 34,
+      "r26_r29_x": 56,
+      "r_label_offsets": {"ref_off": [-2.4, -1.75], "val_off": [2.4, -1.75]},
+      "j5_center": [96, 72],
+      "j5_label_offsets": {"ref_off": [0, -27.5], "val_off": [0, -24.5]},
+      "vbat_pwr": [76, 48],
+      "gnd_pwr": [76, 96],
+      "warning_text": [22, 114]
+    },
+    "section2_j6_box": [153, 22, 281, 128],
+    "section2_coords": {
+      "m5_m8_glabels_x": 171,
+      "r30_r33_x": 193,
+      "r_label_offsets": {"ref_off": [-2.4, -1.75], "val_off": [2.4, -1.75]},
+      "j6_center": [233, 72],
+      "j6_label_offsets": {"ref_off": [0, -22.5], "val_off": [0, -19.5]},
+      "5v_pwr": [213, 53],
+      "gnd_pwr": {"xy": [213, 64.38], "rot": 270, "note": "Horizontal left-pointing GND stub eliminates crossing M5 and overlapping M6"},
+      "aux_note_text": [159, 114]
+    },
+    "notes_box": [16, 136, 281, 162],
+    "notes_text_origin": [22, 144]
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "sheet": 7,
+  "file": "video_osd.kicad_sch",
+  "function": "build_video_osd()",
+  "source_lines": "1628-1810",
+  "paper": "A3 (420 x 297 mm)",
+  "summary": {
+    "status": "NEEDS_FIX",
+    "critical_bugs": 2,
+    "major_defects": 6,
+    "minor_defects": 5,
+    "headline": "Critical Q3 PMOS S/D wire short + 2 diagonal wires in PIT switch; severe under-utilization in Sections 2 (25.0%) and 3 (23.1%); 4 label-on-wire collisions and 1 label-to-label crowding defect; excessive horizontal wire runs (42-47 mm) and serpentine Y2 crystal routing (~88 mm)."
+  },
+  "section_metrics": [
+    {
+      "section": "1. DUAL-CAMERA ANALOG SWITCH (CAM_SW = PE11)",
+      "bounds_mm": [15, 16, 200, 126],
+      "size_mm": [185.0, 110.0],
+      "content_bounds_mm": [27.9, 41.9, 179.1, 98.2],
+      "fill_ratio_pct": 41.8,
+      "margins_mm": {"left": 12.9, "right": 20.9, "top": 25.9, "bottom": 27.8},
+      "target_size_mm": [140, 80]
+    },
+    {
+      "section": "2. ANALOG OSD — AT7456E (HTSSOP-28-EP, SPI2, 27 MHz)",
+      "bounds_mm": [15, 136, 232, 282],
+      "size_mm": [217.0, 146.0],
+      "content_bounds_mm": [62.2, 181.6, 200.3, 239.0],
+      "fill_ratio_pct": 25.0,
+      "margins_mm": {"left": 47.2, "right": 31.7, "top": 45.6, "bottom": 43.0},
+      "target_size_mm": [165, 100]
+    },
+    {
+      "section": "3. GPIO VTX PIT SWITCH (+9V -> +9V_VTX, PE10)",
+      "bounds_mm": [216, 16, 402, 126],
+      "size_mm": [186.0, 110.0],
+      "content_bounds_mm": [227.3, 53.3, 327.7, 100.3],
+      "fill_ratio_pct": 23.1,
+      "margins_mm": {"left": 11.3, "right": 74.3, "top": 37.3, "bottom": 25.7},
+      "target_size_mm": [135, 80],
+      "note": "Content bbox excludes #PWR716 (+9V_VTX) at x=361.95; even including it, right margin is 40.0 mm."
+    },
+    {
+      "section": "4. DJI O3/O4 HD VTX & ANALOG VTX PADS",
+      "bounds_mm": [242, 136, 402, 248],
+      "size_mm": [160.0, 112.0],
+      "content_bounds_mm": [248.0, 158.8, 374.7, 233.7],
+      "fill_ratio_pct": 52.9,
+      "margins_mm": {"left": 6.0, "right": 27.3, "top": 22.8, "bottom": 14.3},
+      "target_size_mm": [160, 100]
+    }
+  ],
+  "blocks": {
+    "J7_J20": {
+      "components": ["J7", "J20"],
+      "source_lines": "1640-1660",
+      "defects": [
+        {
+          "id": "S7-J7J20-1",
+          "severity": "major",
+          "type": "wasted_gap",
+          "location": "J7(38.1,49.53), J20(38.1,90.17) -> U14(128.27,72.39)",
+          "detail": "63.5 mm horizontal empty gap between J7/J20 pin tips (x=52.1) and U14 pin tips (x=115.6); two 41.91 mm horizontal wires cross pure whitespace.",
+          "fix": "Shift J7/J20 right to x=62 (or pull U14 left to x=100) to reduce J7/J20-to-U14 horizontal span to ~25-30 mm."
+        },
+        {
+          "id": "S7-J7J20-2",
+          "severity": "minor",
+          "type": "wasted_gap",
+          "location": "J7 body y=[41.9,57.1], J20 body y=[82.5,97.8]",
+          "detail": "25.4 mm vertical gap between J7 bottom and J20 top leaves 26-28 mm top/bottom dead margins inside Section 1.",
+          "fix": "Tighten vertical spacing to ~30 mm pitch (e.g., y=52 and y=82) and shrink Section 1 height to match."
+        }
+      ]
+    },
+    "U14_dual_cam_switch": {
+      "components": ["U14", "C45"],
+      "source_lines": "1653-1673",
+      "defects": [
+        {
+          "id": "S7-U14-1",
+          "severity": "major",
+          "type": "label_on_wire",
+          "location": "U14 ref@(128.27,58.39) vs wire (128.27,60.96)->(128.27,54.61)",
+          "detail": "Reference text 'U14' (ref_off=(0,-14)) sits directly on top of the vertical V+ (pin 5) supply wire.",
+          "fix": "Move ref_off to (-10, -10) and val_off to (-10, -7) (or offset both to x=-8..+8 clear of pin 5 at x=0) so neither touches the V+ wire."
+        },
+        {
+          "id": "S7-U14-2",
+          "severity": "minor",
+          "type": "misplaced_label",
+          "location": "U14 val@(137.27,61.39)",
+          "detail": "Value 'TS5A3159' (val_off=(9,-11)) floats asymmetrically far right of the U14 body.",
+          "fix": "Pair 'TS5A3159' directly beneath 'U14' at the same X offset (e.g., ref_off=(-8,-10), val_off=(-8,-7) or right-side clear of pin 5)."
+        },
+        {
+          "id": "S7-U14-3",
+          "severity": "minor",
+          "type": "wasted_gap",
+          "location": "U14 pin 4 (140.97,72.39)->(171.45,72.39); C45 (156.21,55.88)",
+          "detail": "30.48 mm bare output wire to CAM_VIN; C45 decoupling cap sits 27.94 mm away from U14 pin 5 (V+) with a separate +5V symbol instead of tightly decoupling pin 5.",
+          "fix": "Move C45 adjacent to U14 V+ (e.g., dx=+12 mm from U14) and shorten CAM_VIN stub to 12-16 mm."
+        }
+      ]
+    },
+    "U11_AT7456E": {
+      "components": ["U11", "R45", "Y2", "C48", "R34", "R35"],
+      "source_lines": "1676-1733",
+      "defects": [
+        {
+          "id": "S7-U11-1",
+          "severity": "major",
+          "type": "misplaced_label",
+          "location": "U11 ref@(94.11,161.74), val@(94.11,164.74) vs body top y=185.4",
+          "detail": "U11 ref/val (ref_off=(-24,-44), val_off=(-24,-41)) float 23.7 mm above the IC body top and 24 mm left of center in empty space, 11 mm above #PWR709.",
+          "fix": "Place ref/val close to body top-left outside the power rail bus, e.g. ref_off=(-22,-23), val_off=(-22,-20), or centered under the title strip above ov_y."
+        },
+        {
+          "id": "S7-U11-2",
+          "severity": "major",
+          "type": "label_overlap",
+          "location": "#PWR711(+5V)@(72.39,207.32) vs GL:OSD_CS@(78.74,205.74)",
+          "detail": "R45 RESET# pull-up +5V label at (72.39, 207.32) crowds/overlaps the OSD_CS global label anchored at (78.74, 205.74).",
+          "fix": "Shorten OSD_CS/SPI2 label stub slightly or route R45 vertically as a pull-up from RESET# (19) straight up/down, or move R45 +5V left to x=62 / below y=214."
+        },
+        {
+          "id": "S7-U11-3",
+          "severity": "major",
+          "type": "wasted_gap",
+          "location": "Y2(66.04,237.49), loop (91.44,220.98)->(91.44,247.65)->(52.07,247.65)->(52.07,237.49)",
+          "detail": "Crystal Y2 uses an overly wide ~88 mm serpentine loop, inflating Section 2 margins (L=47.2 mm, R=31.7 mm, T=45.6 mm, B=43.0 mm; only 25.0% fill ratio).",
+          "fix": "Place Y2 directly beside CLKIN(5)/XFB(6) (rot=90, x~90, y~218.4 or horizontal at x=80, y=226) to cut wire length by ~65 mm, then shrink Section 2 to ~165x100 mm."
+        },
+        {
+          "id": "S7-U11-4",
+          "severity": "minor",
+          "type": "cramped_labels",
+          "location": "C48 val@(157.48,201.62) vs R35 ref@(162.56,199.70)",
+          "detail": "C48 (y=198.12) and R35 (y=203.20) are staggered only 5.08 mm apart vertically with their labels sandwiched between the two parallel horizontal video traces.",
+          "fix": "Offset C48 value above (or R35 ref/val below at y=206.7/209.5) or shift R35 right by +8 mm to eliminate vertical crowding."
+        },
+        {
+          "id": "S7-U11-5",
+          "severity": "minor",
+          "type": "wasted_gap",
+          "location": "C48->CAM_VIN (30.48 mm), R35->VTX_VOUT (25.40 mm), note@(20.32,270.51)",
+          "detail": "Excessive trailing horizontal stubs on VIN/VOUT and bottom note sits 31.5 mm below Y2 in dead space.",
+          "fix": "Shorten CAM_VIN/VTX_VOUT stubs to ~12-15 mm and pull bottom note up to ~10 mm below the GND bus/Y2."
+        }
+      ]
+    },
+    "Q2_Q3_VTX_PIT_switch": {
+      "components": ["R40", "Q2", "R41", "Q3", "R42"],
+      "source_lines": "1736-1765",
+      "defects": [
+        {
+          "id": "S7-Q3-1",
+          "severity": "critical",
+          "type": "electrical_short_from_rotation",
+          "location": "Q3(322.58,54.61, rot=90): S(pin 2)@(327.66,53.34), D(pin 3)@(317.50,53.34)",
+          "detail": "With PMOS Q3 rotated 90 deg CCW, S(pin 2) is on the RIGHT (327.66) and D(pin 3) is on the LEFT (317.50). Wires (316.23,53.34)->(327.66,53.34) and (317.50,53.34)->(361.95,53.34) overlap across the Q3 body and SHORT +9V directly to +9V_VTX.",
+          "fix": "Mirror/orient Q3 so S(pin 2) faces LEFT (input +9V) and D(pin 3) faces RIGHT (output +9V_VTX) (or swap wiring sides using rot=270/mirror), then verify zero wire overlap between S and D."
+        },
+        {
+          "id": "S7-Q3-2",
+          "severity": "critical",
+          "type": "diagonal_wires",
+          "location": "(316.23,53.34)->(292.10,54.61) and (299.72,54.61)->(322.58,59.69)",
+          "detail": "Two non-orthogonal (diagonal) wires connect R42 to +9V and Q3 gate due to Y mismatch (R42 y=54.61 vs Q3 S y=53.34 and G y=59.69).",
+          "fix": "Orient R42 vertically between the +9V rail (top) and Q3 gate node (bottom) using strictly orthogonal horizontal/vertical Manhattan segments."
+        },
+        {
+          "id": "S7-Q3-3",
+          "severity": "major",
+          "type": "label_on_wire",
+          "location": "Q3 val 'AO3401A'@(322.58,62.61) vs wire (322.58,72.39)->(322.58,59.69)",
+          "detail": "Value label 'AO3401A' (val_off=(0,8)) sits directly on top of the vertical gate-pull wire from Q2 drain.",
+          "fix": "Place Q3 ref/val above the MOSFET body (e.g., ref_off=(0,-9), val_off=(0,-6)) clear of the gate wire below."
+        },
+        {
+          "id": "S7-Q2Q3-4",
+          "severity": "major",
+          "type": "wasted_gap",
+          "location": "Q2->Q3 wire (275.59,72.39)->(322.58,72.39) = 46.99 mm; Q3->+9V_VTX = 44.45 mm",
+          "detail": "Section 3 fill ratio is only 23.1% with 40.0 mm dead right margin (74.3 mm from Q3 body) and 37.3 mm dead top margin.",
+          "fix": "Bring Q2 and Q3 closer horizontally (~20 mm apart) and shorten +9V_VTX output stub to ~18 mm; tighten Section 3 bounds to match."
+        }
+      ]
+    },
+    "J10_DJI_O3_O4": {
+      "components": ["J10"],
+      "source_lines": "1769-1785",
+      "defects": [
+        {
+          "id": "S7-J10-1",
+          "severity": "major",
+          "type": "label_crowding",
+          "location": "#PWR718(GND)@(314.96,171.45), val@(314.96,175.05) between UART1_RX(172.72) and UART6_RX(176.53)",
+          "detail": "GND power symbol for J10 pin 2 sits inside the UART global-label fanout lane; its 'GND' text is wedged tightly between the UART1_RX and UART6_RX horizontal wires.",
+          "fix": "Move J10 GND symbol left/out of the UART lane or route pin 2 GND down/up clear of pins 3-5, or widen stub length for UART1_TX/RX/UART6_RX to separate the GND symbol cleanly."
+        }
+      ]
+    },
+    "J8_J9": {
+      "components": ["J8", "J9"],
+      "source_lines": "1787-1809",
+      "defects": [
+        {
+          "id": "S7-J9-1",
+          "severity": "major",
+          "type": "label_on_wire",
+          "location": "#PWR724(+9V_VTX) val@(340.36,227.64) vs pin-3 wire (340.36,227.33)->(350.52,227.33)",
+          "detail": "+9V_VTX value text directly overlaps the horizontal pin-3 wire and vertical stub wire at (340.36, 227.33).",
+          "fix": "Rotate or place #PWR724 pointing DOWN below y=234 (at y=236) so the text sits cleanly below the pin-3 wire, or route pin 3 slightly lower before placing the power symbol."
+        },
+        {
+          "id": "S7-J8-1",
+          "severity": "minor",
+          "type": "tight_margin_and_crowding",
+          "location": "J8 GL:VTX_VOUT/UART7_TX start@(256.54) est left edge 248.0 vs Section 4 border x=242",
+          "detail": "Only 6.0 mm left margin inside Section 4 (tightest on sheet), and #PWR721(GND) at (265.43,228.60) drops right beside the UART7_TX horizontal wire (y=229.87).",
+          "fix": "Shift J8 right by +8 mm (to x~296) and route pin-2 GND away from the UART7_TX trace (e.g., stub left-and-up or slightly shorter GND drop)."
+        },
+        {
+          "id": "S7-J8J9-2",
+          "severity": "minor",
+          "type": "wasted_gap",
+          "location": "Section 4 bottom y=248 vs Section 2 bottom y=282; dead band above J8/J9 y=184..213",
+          "detail": "34 mm empty bottom-right corner below Section 4 and mismatched gutter widths (10 mm between Sec 2 & 4 vs 16 mm between Sec 1 & 3).",
+          "fix": "Align section gutters uniformly (e.g., 10-12 mm) and align bottom edges or reclaim the lower-right area cleanly when compacting Sections 1-4."
+        }
+      ]
+    }
+  },
+  "priority_fix_order": [
+    "1. Fix Q3 PMOS rotation/orientation so S(pin 2) connects ONLY to +9V and D(pin 3) ONLY to +9V_VTX (eliminates live S-D short).",
+    "2. Reroute R42 vertically with strictly orthogonal wires (eliminates both diagonal wires in Section 3).",
+    "3. Fix all 4 label-on-wire / overlap defects: U14 ref, Q3 val, #PWR724 (+9V_VTX), and #PWR711 (+5V) vs OSD_CS.",
+    "4. Move U11 ref/val close to IC body top and compact Y2 crystal loop beside CLKIN(5)/XFB(6).",
+    "5. Clean J10 pin-2 GND clearance from UART1_RX/UART6_RX lane and shift J8 right for >=12 mm left margin.",
+    "6. Tighten section boxes and wire lengths across Sections 1-4 to bring fill ratio into industrial 50-65% target with uniform gutters."
+  ]
+}

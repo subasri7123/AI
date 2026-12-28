@@ -1,0 +1,173 @@
+{
+  "sheet": "DRONE_FC.kicad_sch",
+  "sheet_number": 1,
+  "paper": "A3 (420.0 x 297.0 mm)",
+  "frame_bounds_mm": {
+    "outer_border": [10.0, 10.0, 409.99, 287.0],
+    "inner_border": [12.0, 12.0, 407.99, 285.0],
+    "kicad_title_block": [299.99, 253.0, 407.99, 285.0]
+  },
+  "overall_assessment": "Good color hierarchy and readable block structure, but has 3 critical geometric/collision defects (title grazing top frame at 0.18 mm, legend border grazing title block at 0.27 mm, USB/SWD diagonal arrow crossing +3V3 arrow at (117.36, 110.49)), unrotated arrowheads on all 4 diagonal arrows, 6 empty (text \"\") artifacts, 14 inconsistent font sizes, and substantial wasted whitespace at the bottom and right of the legend.",
+  "defects": [
+    {
+      "id": "S1-01",
+      "severity": "critical",
+      "category": "margin_collision",
+      "element": "Sheet 1 main title text",
+      "location_mm": { "text_at": [15.24, 12.7], "rendered_bbox": [16.20, 12.18, 215.66, 16.14], "inner_frame_top": 12.0 },
+      "issue": "Top of bold title text renders at y=12.18 mm, only 0.18 mm from the inner sheet frame border (y=12.0 mm). Practically collides with the frame in print/PDF.",
+      "fix": "Move title to (15.24, 15.24) with size=2.4 bold, subtitle to (15.24, 20.32) with size=1.15, and push diagram outer box top from y=26.67 to y=27.94 (or 26.67 with 2.5 mm top clearance above inner border)."
+    },
+    {
+      "id": "S1-02",
+      "severity": "critical",
+      "category": "margin_collision",
+      "element": "Legend dashed box vs KiCad title block",
+      "location_mm": { "legend_box": [15.24, 228.6, 299.72, 260.35], "title_block": [299.99, 253.0, 407.99, 285.0] },
+      "issue": "Legend box right wall (x=299.72) sits only 0.27 mm from the KiCad title block left wall (x=299.99) and extends 7.35 mm below the title block top edge (y=253.0), visually colliding with the title block.",
+      "fix": "Resize legend box to (15.24, 231.14) -> (292.1, 279.4) or (15.24, 229.87) -> (292.1, 259.08) keeping >=7.9 mm gap to the title block left wall (x=299.99). If filling the bottom strip (y=260..285), keep right edge <=292.1 mm and bottom edge <=281.94 mm."
+    },
+    {
+      "id": "S1-03",
+      "severity": "critical",
+      "category": "arrow_crossing",
+      "element": "USB_D± / SWD diagonal arrow crossing +3V3 power arrow",
+      "location_mm": {
+        "usb_arrow": [[82.55, 135.89], [129.54, 101.60]],
+        "pwr_3v3_arrow": [[82.55, 110.49], [129.54, 110.49]],
+        "intersection": [117.36, 110.49]
+      },
+      "issue": "Diagonal arrow from USB-C & SWD directly intersects the horizontal +3V3 (MCU) / +3V3_SNS arrow at (117.36, 110.49). In addition, its arrowhead is hardcoded horizontal instead of rotated -36.1 deg.",
+      "fix": "Convert to orthogonal Manhattan routing: exit USB-C & SWD right at (82.55, 135.89), route horizontally to x=116.84, turn vertically up into INDICATORS? Better: swap USB-C/SWD entry or route into MCU bottom edge at (144.78, 118.11) via (82.55, 135.89) -> (119.38, 135.89) -> (119.38, 121.92) -> (144.78, 121.92) -> (144.78, 118.11) (zero crossing with +3V3!). Alternatively, route +3V3 horizontally at y=104.14 and enter USB/SWD directly into MCU bottom-left at (129.54, 113.03) with a clean vertical leg at x=106.68."
+    },
+    {
+      "id": "S1-04",
+      "severity": "high",
+      "category": "arrow_geometry",
+      "element": "Sheet.line() arrowhead orientation (4 diagonal arrows)",
+      "location_mm": {
+        "usb_swd_angle_deg": -36.1,
+        "sensors_angle_deg": -12.4,
+        "motors_angle_deg": 7.0,
+        "comms_angle_deg": 21.3
+      },
+      "issue": "Sheet.line() (generate_drone_fc.py lines 470-483) only creates axis-aligned arrowheads (abs(dx) >= abs(dy) -> horizontal), so all 4 diagonal arrows on Sheet 1 have crooked, unrotated arrowheads.",
+      "fix": "Replace diagonal arrows with orthogonal Manhattan (L/Z-shaped) polylines via a helper polyline_arrow(), AND update Sheet.line() to compute arrowhead wings using angle = math.atan2(dy, dx) rotated by +-28 deg so any future diagonal line renders properly."
+    },
+    {
+      "id": "S1-05",
+      "severity": "high",
+      "category": "architecture_accuracy",
+      "element": "Power arrow labels from Left Column to MCU",
+      "location_mm": {
+        "bucks_to_mcu_arrow": [[82.55, 81.28], [129.54, 81.28]],
+        "ldo_to_mcu_arrow": [[82.55, 110.49], [129.54, 110.49]]
+      },
+      "issue": "Arrow labeled '+5V -> Periph / +9V -> VTX PIT' terminates at the MCU box (STM32H743), implying +9V goes to the MCU. Similarly '+3V3 (MCU) / +3V3_SNS' terminates only at the MCU box, though +3V3_SNS feeds the Sensors block on the right.",
+      "fix": "Relabel bucks->MCU arrow to '+5V (SYS)' (and add a clean dashed amber rail note or top bus bar to Video '+9V_VTX' and Comms/ESC '+5V'), and relabel LDO->MCU arrow to '+3V3 (MCU)' (noting '+3V3_SNS -> Sensors' along a dedicated thin teal dashed line or inside the SENSORS card subtitle)."
+    },
+    {
+      "id": "S1-06",
+      "severity": "high",
+      "category": "junk_nodes",
+      "element": "6 empty (text \"\") nodes inside Legend swatch cards",
+      "location_mm": {
+        "lines_in_sch": [128, 131, 134, 137, 140, 143],
+        "y_coord": 243.84
+      },
+      "issue": "build_root() calls block_card(..., body=\"\"), and block_card() unconditionally emits an empty (text \"\") s-expression for all 6 legend swatches.",
+      "fix": "Guard body emission in Sheet.block_card() with `if body:` and either populate concise 1-line descriptions inside each swatch (e.g. '2S-6S, Bucks, LDOs', 'STM32H743 Core/IO', etc.) or shrink swatch height and vertically center the single label."
+    },
+    {
+      "id": "S1-07",
+      "severity": "medium",
+      "category": "alignment_and_gaps",
+      "element": "Asymmetric diagram column margins & gaps",
+      "location_mm": {
+        "frame_to_diagram_left": 3.24,
+        "frame_to_diagram_right": 2.86,
+        "diagram_pad_left": 6.35,
+        "diagram_pad_right": 7.62,
+        "gap_col1_to_mcu": 46.99,
+        "gap_mcu_to_col3": 52.07,
+        "sheet_row1_right": 403.86,
+        "power_budget_right": 405.13
+      },
+      "issue": "Noticeable asymmetries: Col1->MCU gap is 46.99 mm vs MCU->Col3 gap 52.07 mm (5.08 mm delta). Sheet row 1 right edge (403.86) is 1.27 mm short of Power Budget box right edge (405.13). Left column top (39.37), MCU top (49.53), and right column top (35.56) are staggered unevenly; diagram box right margin (2.86 mm) is tighter than left (3.24 mm).",
+      "fix": "Align outer container edges cleanly on x=15.24..403.86 (symmetrical 3.24 mm / 4.13 mm margin inside frame, or x=15.24..404.76 centered inside 12..408). Standardize column gaps to equal 49.53 mm (or 48.26 mm) left and right, align Power Budget right edge with Sheet 5 (x=403.86), and align column top edges neatly at y=38.10 mm (leaving 6.35 mm clearance under the diagram header)."
+    },
+    {
+      "id": "S1-08",
+      "severity": "medium",
+      "category": "wasted_space",
+      "element": "Bottom & right whitespace in Legend zone",
+      "location_mm": {
+        "legend_box": [15.24, 228.6, 299.72, 260.35],
+        "dead_bottom_strip_y": [260.35, 285.0],
+        "dead_legend_right_x": [267.97, 299.72],
+        "gap_row2_to_legend": 7.62
+      },
+      "issue": "24.65 mm tall empty strip spans across the bottom of the sheet (y=260.35..285.0, x=15.24..299.72), plus 31.75 mm empty gap inside the right end of the Legend box, and a 24.4 x 100 mm empty region above the title block (y=228.6..253.0, x=305..405). Legend swatch spacing is also uneven (6.35 mm for gaps 0-4, then 8.89 mm for gap 4-5).",
+      "fix": "Use even swatch pitch (e.g., 7 swatches including COL_CON 'Indicators/Misc', width=35.56 mm, gap=3.81 mm across x=19.05..290.83) OR expand the diagram/sheet cards vertically by ~12-15 mm to consume dead bottom height, and place a compact 'DESIGN SPECS / KEY INTERFACES / REV NOTES' card in the empty space above the title block (x=312.42..403.86, y=227.33..248.92)."
+    },
+    {
+      "id": "S1-09",
+      "severity": "medium",
+      "category": "arrow_labels_and_legend",
+      "element": "Arrow label clearances, missing label, and missing COL_CON legend entry",
+      "location_mm": {
+        "missing_label_arrow": [[181.61, 118.11], [181.61, 125.73]],
+        "tight_labels": [
+          { "text": "+5V → Periph / +9V → VTX PIT", "at": [83.82, 76.2], "box_edge_x": 82.55, "clearance_mm": 1.27 },
+          { "text": "SPI2 + UART1 + PE10/11", "at": [233.68, 76.2], "box_edge_x": 232.41, "clearance_mm": 1.27 },
+          { "text": "CAN1/SD/UART2,3,6,7", "at": [233.68, 125.73], "box_edge_x": 232.41, "clearance_mm": 1.27, "note": "shares exact y=125.73 with INDICATORS & BUZZER box top edge" }
+        ]
+      },
+      "issue": "Three arrow labels sit only 1.27 mm from box edges, and 'CAN1/SD/UART2,3,6,7' sits flush along the top y=125.73 of the Indicators box. The vertical arrow from MCU to INDICATORS & BUZZER has no signal label and is offset 0.635 mm from box center (181.61 vs 180.98). COL_CON (Slate) is used for INDICATORS & BUZZER but omitted from the color legend.",
+      "fix": "Center arrow labels horizontally in each gap with >=4 mm box clearance, move vertical MCU->Indicators arrow to exact center x=180.98 and add label 'GPIO / TIM / PWM', and add a 7th swatch 'Indicators/Misc' (COL_CON) to the legend."
+    },
+    {
+      "id": "S1-10",
+      "severity": "medium",
+      "category": "typography",
+      "element": "Fragmented font size scale",
+      "issue": "Sheet 1 uses 14 distinct font sizes (0.9, 0.92, 0.95, 0.98, 1.02, 1.05, 1.08, 1.22, 1.35, 1.38, 1.45, 1.55, 1.7, 2.6 mm), creating subtle visual inconsistency across section headers (1.45 vs 1.55 vs 1.7), body text (0.98 vs 1.02 vs 1.05 vs 1.08), and arrow labels (0.9 vs 0.92 vs 0.95).",
+      "fix": "Consolidate to a 6-step industrial typographic scale: Page Title=2.4 bold, Subtitle=1.15, Section Header=1.55 bold, Card/Sheet Title=1.35 bold, Card Body/Sheetfile=1.05, Arrow Labels=0.95 bold."
+    },
+    {
+      "id": "S1-11",
+      "severity": "low",
+      "category": "consistency",
+      "element": "Revision string & color semantics",
+      "issue": "Title block, main header, and legend status still read 'REV 3.0' while preparing Rev 4 improvements. Also 'MOTORS / ESC (DShot)' and Sheet 6 reuse COL_PWR (Amber) which legend labels only as 'Power/Reg'.",
+      "fix": "Bump revision strings to 'Rev 4.0' when applying fixes (or keep synced with title_block rev), and update legend swatch label from 'Power/Reg' to 'Power / ESC'."
+    }
+  ],
+  "recommended_rev4_layout_grid_mm": {
+    "usable_x": [15.24, 403.86],
+    "header_band": { "title_at": [15.24, 15.24], "subtitle_at": [15.24, 20.32] },
+    "diagram_section": { "box": [15.24, 26.67, 403.86, 151.13] },
+    "diagram_columns": {
+      "left_power": [21.59, 85.09],
+      "gap_left": 45.72,
+      "center_mcu": [130.81, 232.41],
+      "gap_right": 45.72,
+      "right_periph": [278.13, 397.51]
+    },
+    "sheet_cards": {
+      "header_at": [15.24, 156.21],
+      "row1_y": [162.56, 190.50],
+      "row2_y": [198.12, 226.06],
+      "col_widths": 91.44,
+      "col_gap": 7.62,
+      "col_x_starts": [15.24, 114.30, 213.36, 312.42],
+      "power_budget_box": [312.42, 198.12, 403.86, 226.06]
+    },
+    "bottom_band": {
+      "legend_box": [15.24, 232.41, 292.10, 279.40],
+      "design_notes_box_above_titleblock": [312.42, 232.41, 403.86, 248.92],
+      "titleblock_clearance_left_mm": 7.89,
+      "titleblock_clearance_top_mm": 4.08
+    }
+  }
+}

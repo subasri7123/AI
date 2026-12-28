@@ -1,0 +1,189 @@
+{
+  "sheet": 5,
+  "file": "sensors.kicad_sch",
+  "source_function": "build_sensors() in generate_drone_fc.py:1454-1568",
+  "paper": "A3 (420 x 297 mm)",
+  "auditor": "Agent-S5 (Sensors Sheet Auditor)",
+  "electrical_erc_errors": 0,
+  "summary": "All 4 sensor blocks have severe internal ref/val-vs-power-wire collisions above the IC body, oversized A3 section boxes with ~22-31 mm top/bottom and ~34-43 mm left empty margins, overly long 17.78-29.21 mm stubs, and two upside-down (rot=180) +3V3_SNS power symbols. Critically, mandatory populated I2C2 pull-ups R24/R25 are placed inside the crimson BMM150 [DNP] box with misoriented angle=0 labels on vertical bottom stubs.",
+  "blocks": {
+    "U7_IMU1": {
+      "ref": "U7",
+      "part": "ICM-42688-P (SPI1, LGA-14)",
+      "caps": ["C36 (100nF)", "C37 (1uF)"],
+      "section_box_mm": {"x1": 16.51, "y1": 20.32, "x2": 199.39, "y2": 129.54, "w": 182.88, "h": 109.22},
+      "ic_at_mm": [104.14, 77.47],
+      "defects": [
+        {
+          "id": "S5-U7-01",
+          "severity": "HIGH",
+          "category": "label_wire_collision",
+          "lines": "1466-1474",
+          "detail": "U7 Reference (104.14, 56.47) sits directly on the vertical +3V3_SNS stub wire (104.14, 58.42 -> 54.61) and Value (104.14, 59.47) crosses both vertical VDD/VDDIO pin wires (x=101.60/106.68, y=58.42 -> 63.50).",
+          "fix": "Move Reference/Value off the center power bus to the top-right corner of the body (e.g., ref_off=(15.24, -12.7), val_off=(15.24, -9.5) with left justify) or right beside the body above right pins, leaving center x=cx clear for +3V3_SNS."
+        },
+        {
+          "id": "S5-U7-02",
+          "severity": "MEDIUM",
+          "category": "wasted_wide_gaps",
+          "lines": "1464-1488",
+          "detail": "Left empty margin ~37.34 mm (before SPI1_* glabel text). Top empty margin 30.79 mm (y=20.32 to +3V3_SNS text at 51.11). Bottom empty margin 26.50 mm (GND text at 103.04 to y=129.54). SPI1/INT1 horizontal wire stubs are 17.78 mm long; C36/C37 vertical stubs are 10.16 mm each side (total cap column 27.94 mm tall).",
+          "fix": "Shorten horizontal glabel stubs from 18 mm to 6.35-7.62 mm. Shift U7 left to cx~68-76 mm inside a compact box (~130 x 72 mm), place C36/C37 at dx=38.1, 48.26 mm (10.16 mm pitch) with 5.08 mm vertical stubs, and tighten box top/bottom padding to 6-8 mm."
+        },
+        {
+          "id": "S5-U7-03",
+          "severity": "LOW",
+          "category": "grid_snapping_drift",
+          "lines": "1465-1489",
+          "detail": "Non-grid input coordinates (x0=16, cx=x0+88, dx=56/74, stub=8/18) snap inconsistently: U7 footnote lands at x=21.59 (5.08 mm from box edge) vs U8 at 222.25 (6.35 mm), and C36-C37 pitch is 17.78 mm vs C38-C39 pitch 19.05 mm.",
+          "fix": "Use exact 1.27 mm / 2.54 mm grid multiples for all section bounds, IC centers, cap dx offsets, and wire stubs."
+        }
+      ]
+    },
+    "U8_IMU2": {
+      "ref": "U8",
+      "part": "ICM-42688-P (SPI3, LGA-14)",
+      "caps": ["C38 (100nF)", "C39 (1uF)"],
+      "section_box_mm": {"x1": 215.90, "y1": 20.32, "x2": 402.59, "y2": 129.54, "w": 186.69, "h": 109.22},
+      "ic_at_mm": [303.53, 77.47],
+      "defects": [
+        {
+          "id": "S5-U8-01",
+          "severity": "HIGH",
+          "category": "label_wire_collision",
+          "lines": "1466-1474",
+          "detail": "Same collision as U7: Reference (303.53, 56.47) sits on the vertical +3V3_SNS stub (y=58.42 -> 54.61) and Value (303.53, 59.47) crosses both VDD/VDDIO vertical pin wires.",
+          "fix": "Apply the same off-center ref_off/val_off fix as U7."
+        },
+        {
+          "id": "S5-U8-02",
+          "severity": "MEDIUM",
+          "category": "wasted_wide_gaps_and_asymmetry",
+          "lines": "1461-1488",
+          "detail": "Box width is 186.69 mm (+3.81 mm wider than U7 box at 182.88 mm). C38-C39 spacing is 19.05 mm (+1.27 mm wider than C36-C37 at 17.78 mm) due to snap drift from x0=216. Same 37.34 mm left, 30.79 mm top, and 26.50 mm bottom dead margins.",
+          "fix": "Make Box 2 identical in width to Box 1 using 1.27/2.54 mm grid-aligned constants, shorten glabel stubs to 6.35-7.62 mm, and set C38/C39 spacing equal to C36/C37 (10.16 mm compact pitch)."
+        }
+      ]
+    },
+    "U9_BMP388": {
+      "ref": "U9",
+      "part": "BMP388 (I2C2, ADDR 0x76, LGA-10)",
+      "caps": ["C40 (100nF)", "C41 (100nF)"],
+      "section_box_mm": {"x1": 16.51, "y1": 146.05, "x2": 199.39, "y2": 254.00, "w": 182.88, "h": 107.95},
+      "ic_at_mm": [104.14, 199.39],
+      "defects": [
+        {
+          "id": "S5-U9-01",
+          "severity": "HIGH",
+          "category": "label_wire_collision",
+          "lines": "1493-1501",
+          "detail": "Reference (104.14, 178.39) sits on the +3V3_SNS top bus/stub (y=177.80 -> 173.99) and Value (104.14, 181.39) crosses VDD/VDDIO vertical pin wires (y=177.80 -> 182.88).",
+          "fix": "Move Reference/Value clear of the center power bus (e.g., ref_off=(15.24, -15.24), val_off=(15.24, -12.06) left-justified)."
+        },
+        {
+          "id": "S5-U9-02",
+          "severity": "HIGH",
+          "category": "rotation_and_long_wire",
+          "lines": "1516-1518",
+          "detail": "Pin 6 CSB(I2C) routes 27.94 mm left (x=87.63 -> 59.69, under the I2C2_SCL/SDA labels), then 8.89 mm down to an upside-down +3V3_SNS power symbol (rot=180 at 59.69, 215.90). Standard schematic convention keeps power rails upright pointing UP.",
+          "fix": "Route CSB(I2C) either with a short 6.35 mm left stub going UP to an upright +3V3_SNS (rot=0) in free space left of I2C2 labels (or pull directly up past pin 2 on a dedicated rail stub) with no rot=180 arrow."
+        },
+        {
+          "id": "S5-U9-03",
+          "severity": "MEDIUM",
+          "category": "wasted_wide_gaps",
+          "lines": "1492-1525",
+          "detail": "Empty gap between U9 right NC pin 7 (x=120.65) and C40 (x=160.02) is 39.37 mm. Left empty margin is ~43.18 mm (before CSB stub) / ~37.34 mm (before I2C2 labels). Top margin 24.44 mm, bottom margin 25.61 mm. I2C2 stubs are 17.78 mm long; SDO(0x76) pin 5 extends 12 mm left then 8 mm down to GND.",
+          "fix": "Shorten I2C2 stubs to 6.35-7.62 mm, tighten SDO(0x76) GND drop to 5.08 mm x 5.08 mm, bring C40/C41 closer (15-20 mm right of U9 NC pin, 10.16 mm pitch), and reduce box height/width to fit tightly."
+        }
+      ]
+    },
+    "U10_BMM150_DNP": {
+      "ref": "U10",
+      "part": "BMM150 [DNP] (I2C2, 0x10, WLCSP-12)",
+      "caps": [],
+      "section_box_mm": {"x1": 215.90, "y1": 146.05, "x2": 402.59, "y2": 254.00, "w": 186.69, "h": 107.95},
+      "ic_at_mm": [295.91, 199.39],
+      "defects": [
+        {
+          "id": "S5-U10-01",
+          "severity": "HIGH",
+          "category": "label_wire_collision",
+          "lines": "1529-1537",
+          "detail": "Reference (295.91, 174.39) sits right on the +3V3_SNS top bus/stub (y=175.26 -> 171.45) and Value (295.91, 177.39) crosses VDD/VDDIO vertical pin wires (y=175.26 -> 180.34).",
+          "fix": "Move Reference/Value off the center power bus (e.g., ref_off=(15.24, -17.78), val_off=(15.24, -14.60) left-justified)."
+        },
+        {
+          "id": "S5-U10-02",
+          "severity": "HIGH",
+          "category": "rotation_and_long_wire",
+          "lines": "1555-1557",
+          "detail": "Pin A1 PS(I2C) runs 29.21 mm left (longest wire on the entire sheet, x=279.40 -> 250.19) underneath I2C2_SCL/SDA labels and two GND drops, then drops 6.35 mm down to an upside-down +3V3_SNS power symbol (rot=180 at 250.19, 215.90).",
+          "fix": "Shorten stub and route UP to a standard upright +3V3_SNS (rot=0), clear of the GND stubs and I2C2 labels."
+        },
+        {
+          "id": "S5-U10-03",
+          "severity": "MEDIUM",
+          "category": "cluttered_strap_wiring",
+          "lines": "1549-1554",
+          "detail": "SDO(0x10) pin C1 (12 mm left, 8 mm down to #PWR523 GND at 267.97, 207.01) and CSB pin A5 (20 mm left, 10 mm down to #PWR524 GND at 259.08, 214.63) use two separate staggered GND arrows near the I2C2_SDA label.",
+          "fix": "Tie C1 (SDO) and A5 (CSB) together onto a single vertical GND bus (e.g., 5.08 mm left of pins) with one junction and one GND symbol."
+        },
+        {
+          "id": "S5-U10-04",
+          "severity": "MEDIUM",
+          "category": "wasted_wide_gaps",
+          "lines": "1528-1567",
+          "detail": "39.37 mm empty gap between U10 NC pins (x=312.42) and R24 (x=351.79); 34.29 mm left margin; 21.90 mm top margin; 23.07 mm bottom margin. Box is +3.81 mm wider than Box 3.",
+          "fix": "Compact U10 into its own tighter DNP box matching Box 3 width/height, with 6.35-7.62 mm I2C2 stubs."
+        },
+        {
+          "id": "S5-U10-05",
+          "severity": "LOW",
+          "category": "missing_optional_decoupling",
+          "lines": "1528-1560",
+          "detail": "No optional 100nF [DNP] bypass capacitor shown for BMM150 VDD/VDDIO.",
+          "fix": "Add a single optional 100nF [DNP] cap next to U10 (or explicitly note in text to add 100nF if populating U10)."
+        }
+      ]
+    },
+    "I2C2_PULLUPS": {
+      "refs": ["R24 (4.7k)", "R25 (4.7k)"],
+      "section_currently_inside": "4. MAGNETOMETER — BMM150 [DNP]",
+      "positions_mm": {"R24": [351.79, 195.58], "R25": [378.46, 195.58]},
+      "defects": [
+        {
+          "id": "S5-PU-01",
+          "severity": "HIGH",
+          "category": "misplaced_in_dnp_section",
+          "lines": "1561-1567",
+          "detail": "R24 and R25 (dnp=no) are mandatory I2C2 pull-ups required by populated U9 (BMP388), yet they are placed inside the crimson '4. MAGNETOMETER — BMM150 [DNP]' section box. Reviewers/assemblers may mistakenly mark them DNP along with U10, breaking the barometer.",
+          "fix": "Move R24 and R25 OUT of the crimson BMM150 [DNP] box into either Section 3 (BMP388 / I2C2 bus) or a small dedicated teal 'I2C2 BUS PULL-UPS (REQUIRED)' sub-box."
+        },
+        {
+          "id": "S5-PU-02",
+          "severity": "MEDIUM",
+          "category": "label_rotation_issue",
+          "lines": "1565-1566",
+          "detail": "Global labels I2C2_SCL (351.79, 208.28) and I2C2_SDA (378.46, 208.28) sit on the ends of vertical downward wires but use angle=0 (pointing RIGHT horizontally), causing I2C2_SCL to jut toward R25 and I2C2_SDA to jut toward the right section border (x=402.59).",
+          "fix": "Use angle=270 for vertical downward labels (or add a short 3.81 mm horizontal elbow stub before an angle=0 label)."
+        },
+        {
+          "id": "S5-PU-03",
+          "severity": "LOW",
+          "category": "wasted_wide_gaps",
+          "lines": "1561-1566",
+          "detail": "R24 and R25 are spaced 26.67 mm apart horizontally with 10.16 mm top wire to +3V3_SNS and 8.89 mm bottom wire to glabel.",
+          "fix": "Compact R24/R25 spacing to 12.7-15.24 mm (with angle=270 labels, or side-by-side staggered horizontal elbows) and shorten vertical stubs to 5.08 mm."
+        }
+      ]
+    }
+  },
+  "sheet_level_recommendations": [
+    "Fix all four IC ref/val collisions (U7, U8, U9, U10) by moving Reference/Value off the center +3V3_SNS bus.",
+    "Eliminate both rot=180 upside-down +3V3_SNS power symbols (U9 pin 6 CSB, U10 pin A1 PS) and their 27.94/29.21 mm runs under signal labels.",
+    "Move mandatory populated R24/R25 I2C2 pull-ups out of the crimson BMM150 [DNP] box into a populated teal section (e.g., alongside U9 BMP388 or a dedicated I2C2 pull-ups sub-box) and fix label angle=0 -> angle=270 (or add horizontal elbow).",
+    "Combine U10 strap grounds (C1 SDO + A5 CSB) onto a single GND bus.",
+    "Re-grid the entire sheet onto exact 1.27/2.54 mm coordinates so left/right columns have identical widths (eliminating the +3.81 mm asymmetry and C36-C37 vs C38-C39 snap drift), shorten 17.78 mm glabel stubs to 6.35-7.62 mm, and tighten internal margins from ~25-43 mm down to ~6-10 mm (allowing either a much cleaner balanced A3 layout with room for a compact Sensors Design Notes / I2C Address Table block at bottom, or ~35-40% tighter section footprints)."
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "sheet": 8,
+  "file": "ports_comm.kicad_sch",
+  "function": "build_ports_comm()",
+  "source": "generate_drone_fc.py:1817-1976",
+  "paper": "A3 (420x297mm, inner border 10..410 x 10..287mm, default title block ~300..410 x 253..287mm)",
+  "auditor": "Agent-S8 (Ports/CAN/Blackbox Sheet Auditor)",
+  "summary": {
+    "status": "FAIL_NEEDS_COMPACTION_AND_COLLISION_FIXES",
+    "critical_defects": 6,
+    "major_defects": 5,
+    "minor_defects": 4,
+    "top_issues": [
+      "J12 GND wire/symbol (#PWR804) crosses UART6_TX and UART6_RX wires",
+      "J19 GND wire/symbol (#PWR825) crosses R39/LED_DATA wire and collides with R39 ref/val labels",
+      "LED_DATA global label at (157.48, 264.16) overflows outside Section 6 left border (x=148.59)",
+      "U13 /WP and /HOLD +3V3 power wires cross SPI3_MISO wire and /WP wire; +3V3 (#PWR820) sits 0.32mm from U13 ref text",
+      "J18 +3V3 wire (#PWR817) and U12 +5V/+3V3 wires (#PWR811/#PWR812) run directly through ref/value labels",
+      "Section 4 has a 109.22mm empty horizontal gap between U12 and J16 (R38 floating in middle) with pin-reversal stubs; Sections 1 & 2 have <22% area fill"
+    ]
+  },
+  "title_block_clearance": {
+    "title_block_est_bbox_mm": [300.0, 253.0, 410.0, 287.0],
+    "section_3_bottom_y_mm": 281.94,
+    "section_3_bottom_margin_to_border_mm": 5.06,
+    "section_6_bbox_mm": [148.59, 233.68, 298.45, 281.94],
+    "section_6_clearance_to_title_block_left_mm": 1.55,
+    "section_6_bottom_margin_to_border_mm": 5.06,
+    "defect": "Section 6 right edge (x=298.45) is only ~1.55mm from the default KiCad A3 title block left edge (~x=300mm), and leaves a 104mm wide unused strip above the title block (x=298.45..402.59, y=223.52..253mm).",
+    "fix": "Pull Section 6 right edge left to <=292mm (giving >=8mm clearance to title block) OR place Section 6 compactly in the middle row/column and reserve bottom-right exclusively for title block + revision notes."
+  },
+  "blocks": [
+    {
+      "id": "J11",
+      "section": "1. GPS + EXT. COMPASS (JST-GH 6P)",
+      "section_bbox_mm": [17.78, 20.32, 134.62, 107.95],
+      "fill_metrics": {"width_mm": 116.84, "height_mm": 87.63, "fill_x_pct": 49.6, "fill_y_pct": 43.4, "area_fill_pct": 21.5},
+      "severity": "major",
+      "defects": [
+        "Wasted space: 116.84x87.63mm box encloses a single 6-pin connector (~58x38mm active span), leaving huge padding (L=23.2, R=35.6, T=29.7, B=20.0mm).",
+        "No ESD/decoupling note or ferrite/cap; visually sparse for industrial density.",
+        "Minor: #PWR801 (+5V) wire goes left 12mm while UART labels go left 22mm, visually clean but unbalanced to the right."
+      ],
+      "fixes": [
+        "Shrink Section 1 height to ~58-62mm (e.g., y=20..80mm) and width to ~95-100mm (or keep col width ~110mm and pack J11 + J12 + J13 cleanly with tighter vertical pitch).",
+        "Shift J11 center slightly right only if needed for label clearance; e.g., pin stubs 15mm instead of 22mm to tighten horizontal span."
+      ]
+    },
+    {
+      "id": "J12",
+      "section": "2. RC RECEIVER (ELRS / CRSF)",
+      "section_bbox_mm": [17.78, 115.57, 134.62, 180.34],
+      "fill_metrics": {"width_mm": 116.84, "height_mm": 64.77, "fill_x_pct": 49.6, "fill_y_pct": 37.1, "area_fill_pct": 18.4},
+      "severity": "critical",
+      "defects": [
+        "WIRE/SYMBOL COLLISION: Pin 2 (GND, 73.66, 148.59) drops down at x=63.5 to #PWR804 (63.5, 154.94, triangle down to y=157.48, text at y=158.54). Pin 3 (UART6_TX) wire at y=152.4 crosses the vertical GND wire at x=63.5, and Pin 4 (UART6_RX) wire at y=156.21 slices straight through the GND symbol triangle!",
+        "Wasted space: 18.4% area fill (116.84x64.77mm box for a 4-pin connector; padding L=23.2, R=35.6, T=20.4, B=20.3mm)."
+      ],
+      "fixes": [
+        "Route J12 pin 2 GND cleanly AWAY from pins 3/4: either run pin 2 wire right/up or route left past the label column? Best: flip pin order in J_RC4 or route pin 2 left to x=68.58, down/up? Since pin 1 is +5V (144.78) and pin 2 is GND (148.59), route pin 2 GND horizontally left to x=64.77 with a small vertical drop (rot=270 or rot=90 GND symbol on the left, OR place GND at x=68.58 pointing LEFT/UP away from pins 3/4, OR reorder J_RC4 pins to [+5V, TX, RX, GND] matching J_UART4/J_I2C4 so GND drops straight down below pin 4 with zero crossings!).",
+        "Shrink Section 2 height from 64.77mm to ~44-48mm after fixing J12."
+      ]
+    },
+    {
+      "id": "J13",
+      "section": "3. TELEMETRY & I2C1 EXPANSION",
+      "section_bbox_mm": [17.78, 190.50, 134.62, 281.94],
+      "fill_metrics": {"width_mm": 116.84, "height_mm": 91.44, "fill_x_pct": 89.0, "fill_y_pct": 74.4, "area_fill_pct": 66.2},
+      "severity": "minor",
+      "defects": [
+        "Good compactness and zero wire collisions on J13 (+5V up, TX/RX left, GND down).",
+        "Minor wasted right-hand space beside J13 (x=78.74..134.62 = 55.9mm empty above R36/R37)."
+      ],
+      "fixes": [
+        "Either pair J13 horizontally with J15/J14 or move R36/R37 pull-ups slightly up/tighter and reduce Section 3 height/width to eliminate the empty right-hand pocket next to J13."
+      ]
+    },
+    {
+      "id": "J15",
+      "section": "3. TELEMETRY & I2C1 EXPANSION",
+      "section_bbox_mm": [17.78, 190.50, 134.62, 281.94],
+      "components": ["J15", "R36 (4.7k)", "R37 (4.7k)"],
+      "severity": "minor",
+      "defects": [
+        "TIGHT LABEL CLEARANCE: R37 global label 'I2C1_SDA' at (118.11, 261.62) angle=0 (left-justified) extends right to ~x=130.1mm, leaving only ~4.5mm to Section 3 right border (x=134.62).",
+        "R36 global label 'I2C1_SCL' at (101.6, 261.62) angle=0 extends right to ~x=113.6mm, only ~4.5mm from R37's vertical wire at x=118.11.",
+        "Redundant visual separation: J15 sits at x=68.58 (left-side glabels) while R36/R37 pull-ups sit at x=101.6/118.11 with duplicate glabels instead of directly tapping the I2C1 lines."
+      ],
+      "fixes": [
+        "Rotate R36/R37 global labels or place them pointing DOWN (angle=270) at y=261.62, OR route R36/R37 directly down onto J15's SCL/SDA wires with clean junctions (eliminating duplicate glabels and widening border margin to >10mm)."
+      ]
+    },
+    {
+      "id": "U12/J16",
+      "section": "4. DroneCAN — TJA1051T/3/1J (Robu.in)",
+      "section_bbox_mm": [148.59, 20.32, 402.59, 119.38],
+      "components": ["U12 (TJA1051)", "R38 (120R)", "J16 (DRONECAN_4P)"],
+      "fill_metrics": {"width_mm": 254.0, "height_mm": 99.06, "fill_x_pct": 76.8, "fill_y_pct": 52.5, "area_fill_pct": 40.3},
+      "severity": "critical",
+      "defects": [
+        "HUGE WASTED GAP: 109.22mm empty horizontal span between U12 right pins (x=234.95) and J16 left pins (x=344.17), with only R38 floating alone at x=289.56 inside a 254mm wide box.",
+        "R38 PIN-REVERSAL STUB OVERLAP: u12 CANH/CANL bus pitch is 5.08mm (y=69.85, 74.93), while R38 pin-to-pin span is 7.62mm (y=68.58..76.20). Thus R38's pins overshoot 1.27mm ABOVE CANH and 1.27mm BELOW CANL, with stub wires reversing back into junctions at (289.56, 69.85) and (289.56, 74.93).",
+        "U12 LABEL/WIRE COLLISION: 'U12' (y=53.39) and 'TJA1051T/3/1J' (y=56.39) sit directly between/across the vertical +5V (x=215.9, y=50.8..58.42) and +3V3 (x=220.98, y=50.8..58.42) power wires.",
+        "TIGHT POWER LABELS: #PWR811 (+5V, x=215.9) and #PWR812 (+3V3, x=220.98) are only 5.08mm apart horizontally.",
+        "J16 pin 2 (CAN_H, y=71.12) has a 1.27mm vertical jog from u12 pin 7 (y=69.85) right at the connector pin."
+      ],
+      "fixes": [
+        "Compact Section 4 width from 254mm to ~150-165mm (move J16 left from x=358 to ~x=285-295, R38 to ~x=255-260), reducing the U12-to-J16 wire span from 109mm to ~35-45mm.",
+        "Fix R38 termination cleanly: either widen the CANH/CANL vertical bus spacing in the middle section (jog CANH up 2.54mm and CANL down 2.54mm so vertical gap is 10.16mm > R38's 7.62mm) OR jog R38 out cleanly using horizontal taps so there are zero pin reversals.",
+        "Move U12 ref/val labels to the top-right or right of power pins (e.g., ref_off=(10, -19), val_off=(10, -16)) or inside/left of symbol, clearing both x=215.9 and x=220.98 power wires.",
+        "Fan out U12 pin 3 (+5V) left by 2.54-5.08mm and pin 5 (+3V3) right by 2.54-5.08mm so the power labels have >=10mm spacing.",
+        "Add a 2.54mm or clean mid-route vertical jog on CAN_H away from J16 pin 2."
+      ]
+    },
+    {
+      "id": "J18",
+      "section": "5. BLACKBOX — microSD (SDMMC1) & W25Q128 [DNP]",
+      "section_bbox_mm": [148.59, 129.54, 402.59, 223.52],
+      "fill_metrics": {"width_mm": 254.0, "height_mm": 93.98, "fill_x_pct": 78.0, "fill_y_pct": 69.2, "area_fill_pct": 53.9},
+      "severity": "major",
+      "defects": [
+        "TEXT/WIRE COLLISION: J18 pin 4 (+3V3) wire runs vertically along x=218.44 from y=156.21 up to #PWR817 at y=149.86, slicing straight through BOTH 'J18' (218.44, 154.8) and 'MicroSD_SDMMC1' (218.44, 157.8) labels!"
+      ],
+      "fixes": [
+        "Offset J18 ref/val labels clear of x=218.44 (e.g., ref_off=(-12, -22), val_off=(-12, -19) or right side ref_off=(12, -22), val_off=(12, -19)), or place ref/val centered inside/below-right of the box body."
+      ]
+    },
+    {
+      "id": "U13",
+      "section": "5. BLACKBOX — microSD (SDMMC1) & W25Q128 [DNP]",
+      "section_bbox_mm": [148.59, 129.54, 402.59, 223.52],
+      "severity": "critical",
+      "defects": [
+        "WIRE/WIRE & TEXT/WIRE COLLISIONS on right side of U13:",
+        "  (a) Pin 3 (/WP, y=177.8) wire runs right to x=354.33 and UP to #PWR822 (+3V3, y=171.45), crossing directly over Pin 2 (SPI3_MISO) horizontal wire at (354.33, 172.72).",
+        "  (b) Pin 7 (/HOLD, y=182.88) wire runs right to x=354.33 and UP to #PWR823 (+3V3, y=176.53), crossing directly over Pin 3's horizontal wire at (354.33, 177.8), AND #PWR823's '+3V3' text at (354.33, 173.03) collides with the SPI3_MISO wire at y=172.72!",
+        "LABEL COLLISION: #PWR820 (+3V3 on pin 8 VCC) origin is at (327.66, 157.48) — only 0.32mm above U13's ref label 'U13' at (327.66, 157.8), and its wire runs straight through 'U13' and 'W25Q128 [DNP]' (y=160.8)!",
+        "Wasted gap between J18 (right body ~x=231.14) and U13 left glabels (x=293.37) is ~62mm (minus label text ~10mm -> ~52mm empty gap)."
+      ],
+      "fixes": [
+        "Tie U13 pins 3 (/WP) and 7 (/HOLD) together on a single vertical bus at x=349.25 (with a junction on pin 3) and run ONE wire down/up to a single +3V3 symbol BELOW or RIGHT of SPI3_MISO (e.g., tie to a single +3V3 at x=355.6, y=180.34 or drop below y=185.42? Better: use a local 4.7k or direct bus to a +3V3 placed at x=350.52, y=167.64 ONLY if SPI3_MISO is routed above, OR simply tie pin 3 & pin 7 right by 6mm and route down-right clear of pin 2 — zero crossings!). Even cleaner: move SPI3_MISO to a short horizontal stub going right to glabel at x=356, while tying pins 3 & 7 together at x=348 -> down to y=190 -> right to a single +3V3 symbol at (354, 186) pointing up (or rot=90 pointing right at y=180.34, clear of y=172.72).",
+        "Offset U13 ref/val labels clear of x=327.66 (e.g., ref_off=(10, -21), val_off=(10, -18)).",
+        "Shift U13 left by ~20-25mm (to x=300..305) to tighten Section 5 and match compacted Section 4 width."
+      ]
+    },
+    {
+      "id": "J19",
+      "section": "6. WS2812B LED STRIP & SPARE UART7",
+      "section_bbox_mm": [148.59, 233.68, 298.45, 281.94],
+      "components": ["J19 (WS2812B_LED)", "R39 (330R)"],
+      "fill_metrics": {"width_mm": 149.86, "height_mm": 48.26, "fill_x_pct": 89.1, "fill_y_pct": 62.2, "area_fill_pct": 55.4},
+      "severity": "critical",
+      "defects": [
+        "LABEL OVERFLOW: Global label 'LED_DATA' at (157.48, 264.16) angle=180 (right-justified) extends left to ~x=145.5mm, overflowing ~3.1mm OUTSIDE Section 6's left border (x=148.59mm)!",
+        "WIRE/WIRE & SYMBOL/LABEL COLLISION: J19 pin 2 (GND, 190.5, 260.35) runs left to x=180.34 and drops down to #PWR825 (180.34, 265.43, triangle to y=267.97, text at y=269.03). That vertical GND wire crosses directly over R39's pin 2 / LED_DATA horizontal wire at (180.34, 264.16)! Furthermore, R39's ref text 'R39' at (177.8, 260.66) sits on the GND wire (y=260.35), and R39's value text '330R' at (177.8, 267.66) collides with #PWR825's GND triangle (180.34, 265.43..267.97)!"
+      ],
+      "fixes": [
+        "Shift J19 right by ~10-12mm (from x=204.47 to ~x=215.9) and R39 right by ~10-12mm (to ~x=189.23) so 'LED_DATA' glabel sits at x~169mm, staying comfortably >=8mm inside Section 6's left border (x=148.59).",
+        "Eliminate the J19 GND / R39 crossing: either reorder J_LED3 pins to [+5V, DIN, GND] so GND drops straight down below pin 3 with ZERO crossings, OR route J19 pin 2 GND right/around R39 (or place R39 further left of x=180.34? Wait: shifting R39 left of pin 2 drop puts the GND wire over the R39->J19 wire instead — reordering J_LED3 to [+5V, DIN, GND] or routing pin 2 GND down at x=186.69 with R39 further left? Still crosses pin 3 horizontal wire! So reordering J_LED3 symbol pins to [+5V, DIN, GND] is the cleanest industrial fix)."
+      ]
+    },
+    {
+      "id": "J14",
+      "section": "6. WS2812B LED STRIP & SPARE UART7",
+      "section_bbox_mm": [148.59, 233.68, 298.45, 281.94],
+      "severity": "minor",
+      "defects": [
+        "J14 wiring itself is clean (+5V up, TX/RX left, GND down — zero collisions).",
+        "However, Section 6 right edge (298.45mm) crowds the default A3 title block (~300mm), leaving only ~1.55mm clearance; shifting J19/R39 right requires rebalancing J14 spacing inside Section 6 (or shrinking J14 stub from 18mm to 14mm)."
+      ],
+      "fixes": [
+        "Keep J19 (x=210..215) + J14 (x=270..274) with 14mm label stubs on J14, OR widen the gap by compacting Section 6 layout vertically (stack J19/R39? No, horizontal is fine with 12-14mm stubs) so Section 6 right edge lands at <=292mm (>=8mm clear of title block)."
+      ]
+    }
+  ],
+  "recommended_grid_repack": {
+    "goal": "Zero wire/symbol/label collisions, zero border overflows, >=8mm title block clearance, tighter industrial compactness (60-75% area fill).",
+    "column_left_x_mm": [18, 128],
+    "column_right_x_mm": [140, 396],
+    "notes": [
+      "Left column (w=110mm): Stack S1 (J11, h~62mm), S2 (J12, h~48mm, reordered pins [+5V, TX, RX, GND]), S3 (J13 + J15 + inline R36/R37 pull-ups, h~90mm) — or tighten to leave space for a revision/notes box.",
+      "Right column upper: S4 DroneCAN (U12 + R38 + J16) compacted to w~155-170mm (h~76mm), leaving space beside it for S6 (J19/R39 + J14) or a clean ESD/TVS/CAN-notes block.",
+      "Right column lower: S5 Blackbox (J18 + U13) compacted with fixed U13 /WP+/HOLD tie-off and clear ref/val offsets, keeping bottom-right [300..410, 253..287] 100% clear of the title block."
+    ]
+  }
+}

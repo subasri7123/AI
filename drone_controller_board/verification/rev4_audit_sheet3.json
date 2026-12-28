@@ -1,0 +1,176 @@
+{
+  "sheet": "mcu_core.kicad_sch",
+  "sheet_number": 3,
+  "function": "build_mcu_core(lib, total)",
+  "source_file": "/home/antigravity/subasri7123/AI/drone_controller_board/generate_drone_fc.py",
+  "source_lines": "1207-1402",
+  "audit_date": "2026-12-28",
+  "erc_baseline": {
+    "errors": 0,
+    "warnings": 315,
+    "note": "No ERC errors reported, but collinear wire overlaps create real schematic shorts masked by KiCad/generator geometry."
+  },
+  "summary": {
+    "total_sections": 5,
+    "critical_electrical_defects": 2,
+    "label_and_collision_defects": 3,
+    "routing_and_crossing_defects": 4,
+    "layout_compactness_defects": 5,
+    "overall_verdict": "FAIL — 2 critical accidental shorts (Y1 OSC_IN/OSC_OUT, USB-C CC1/GND/SHIELD), 1 diagonal wire, 4 non-endpoint crossings, 2 overlapping labels (#PWR334/#PWR337 and #PWR323/R16), and severe whitespace waste in Section 2 (10.9% utilization) and Section 4 (31.8% utilization)."
+  },
+  "section_metrics": [
+    {
+      "section": "1. U5A power/clk/boot & decoupling",
+      "box_mm": [15.24, 16.51, 204.47, 146.05],
+      "box_size_mm": [189.23, 129.54],
+      "content_bbox_mm": [27.94, 57.15, 167.64, 138.43],
+      "margins_L_R_T_B_mm": [12.7, 36.8, 40.6, 7.6],
+      "area_utilization_pct": 46.3
+    },
+    {
+      "section": "2. U5B ctrl",
+      "box_mm": [214.63, 16.51, 402.59, 146.05],
+      "box_size_mm": [187.96, 129.54],
+      "content_bbox_mm": [257.4, 69.85, 361.8, 95.25],
+      "margins_L_R_T_B_mm": [42.7, 40.8, 53.3, 50.8],
+      "area_utilization_pct": 10.9
+    },
+    {
+      "section": "3. USB-C & USBLC6",
+      "box_mm": [15.24, 156.21, 156.21, 250.19],
+      "box_size_mm": [140.97, 93.98],
+      "content_bbox_mm": [38.1, 173.99, 138.2, 228.6],
+      "margins_L_R_T_B_mm": [22.9, 18.0, 17.8, 21.6],
+      "area_utilization_pct": 41.3
+    },
+    {
+      "section": "4. SWD/BOOT0/NRST",
+      "box_mm": [166.37, 156.21, 285.75, 250.19],
+      "box_size_mm": [119.38, 93.98],
+      "content_bbox_mm": [187.96, 181.61, 273.2, 223.52],
+      "margins_L_R_T_B_mm": [21.6, 12.6, 25.4, 26.7],
+      "area_utilization_pct": 31.8
+    },
+    {
+      "section": "5. LEDs & Buzzer",
+      "box_mm": [295.91, 156.21, 402.59, 250.19],
+      "box_size_mm": [106.68, 93.98],
+      "content_bbox_mm": [304.7, 176.53, 383.54, 242.57],
+      "margins_L_R_T_B_mm": [8.8, 19.0, 20.3, 7.6],
+      "area_utilization_pct": 51.9
+    }
+  ],
+  "defects": [
+    {
+      "id": "S3-01",
+      "severity": "CRITICAL",
+      "block": "U5A power/clk/boot (Y1 crystal)",
+      "category": "electrical_short_collinear_overlap",
+      "lines": "1247-1255",
+      "coords_mm": "y=76.20, x=[72.39..77.47]",
+      "description": "OSC_IN (pin 12, y=76.20) runs left to x=72.39 and OSC_OUT (pin 13, y=81.28) jogs up to the SAME y=76.20 from x=77.47 to x=38.10. Overlapping horizontal segments short PH0/OSC_IN and PH1/OSC_OUT together across Y1.",
+      "extra": "Also two redundant collinear overlaps on y=62.23 ([58.42,72.39] vs [58.42,83.82] and [38.10,50.80] vs [27.94,50.80]).",
+      "fix": "Route OSC_IN directly from u5a['12']=(96.52,76.20) left to x=68.58, up to y1['2']. Route OSC_OUT from u5a['13']=(96.52,81.28) left along a separate lower rail y=81.28 to x=38.10 (below C22/Y1), then up to y1['1']. Place C22/C23 cleanly below Y1['1'] and Y1['2'] (or offset Y1 to y=68.58, centered horizontally) so zero wires overlap."
+    },
+    {
+      "id": "S3-02",
+      "severity": "CRITICAL",
+      "block": "USB-C & USBLC6 (J2, R16, R17)",
+      "category": "electrical_short_collinear_overlap",
+      "lines": "1317-1328",
+      "coords_mm": "x=59.69, y=[198.12..214.63]",
+      "description": "J2 pin 4 (CC1, y=198.12) drops vertically down x=59.69 to R16['1'] (y=214.63), directly colliding with J2 pin 6 (GND, y=205.74) and pin 7 (SHIELD, y=209.55) tied to GND at (59.69,213.36). This shorts CC1 directly to GND, bypassing 5.1k resistor R16. Additionally, J2['5'] (CC2, y=201.93) crosses x=59.69 on its way to R17 at x=76.20.",
+      "fix": "Move J2 GND/SHIELD vertical tie close to J2 at x=57.15 (j2['6'][0]+5.08) with GND symbol at y=213.36 or rotated sideways to the right. Shift CC1 pulldown R16 right to x=68.58 (and R17 to x=81.28), or drop CC1 down x=66.04 and CC2 down x=76.20 below GND/SHIELD with clean orthogonal taps and zero overlap."
+    },
+    {
+      "id": "S3-03",
+      "severity": "HIGH",
+      "block": "USB-C & USBLC6 (J2 -> U6)",
+      "category": "diagonal_wire",
+      "lines": "1330-1333",
+      "coords_mm": "(52.07, 190.50) -> (90.17, 189.23), length=38.12mm",
+      "description": "USB D+ wire between J2 pin 2 (y=190.50) and U6 pin 1 (y=189.23) is diagonal because J2 (at y=198.12, pitch 3.81) and U6 (at y=191.77, pitch 5.08) are misaligned by 1.27mm. Long 38.12mm gap also wastes horizontal space.",
+      "fix": "Align U6 center y to 193.04 (so U6['1'] y=190.50 matches J2['2'] y=190.50) and add a short orthogonal jog for D- (or use 3.81mm pitch on USBLC6 to match USB_C). Also pull U6 closer to J2 (e.g. x=92..96 instead of 104.14)."
+    },
+    {
+      "id": "S3-04",
+      "severity": "HIGH",
+      "block": "USB-C & USBLC6 (#PWR323 vs R16)",
+      "category": "label_overlap_inside_body",
+      "lines": "1321-1324",
+      "coords_mm": "#PWR323 GND val_at=(59.69, 216.96) vs R16 at=(59.69, 218.44)",
+      "description": "#PWR323 (GND) value text sits directly inside R16 symbol body because both share x=59.69.",
+      "fix": "Resolved automatically by S3-02 fix (separate GND/SHIELD x from R16 x by at least 8.89-10.16mm)."
+    },
+    {
+      "id": "S3-05",
+      "severity": "MEDIUM",
+      "block": "LEDs & Buzzer (#PWR334 vs #PWR337)",
+      "category": "label_overlap",
+      "lines": "1373-1382, 1396-1399",
+      "coords_mm": "#PWR334 GND val_at=(361.95, 201.72) overlaps #PWR337 +5V val_at=(363.22, 202.24)",
+      "description": "LD3 GND label (y=201.72) collides with J4 +5V power label (y=202.24) because both are horizontally adjacent around x=362-363mm.",
+      "fix": "Tighten LD2/LD3 row pitch from 15.24mm to 12.7mm (e.g. y=174.0 and y=186.7) or shift J4 down by 5.08mm (y=219.7) and route +5V from j4['1'] straight up with a 3.81mm stub. This opens >=7mm clearance between LD3 GND and J4 +5V."
+    },
+    {
+      "id": "S3-06",
+      "severity": "MEDIUM",
+      "block": "U5A power/clk/boot (C23 & C33)",
+      "category": "wire_crossings",
+      "lines": "1261-1265, 1273-1277, 1289-1291",
+      "coords_mm": "(83.82, 76.20), (83.82, 81.28), (151.13, 91.44)",
+      "description": "C23 GND vertical drop at x=83.82 crosses both PH0 (y=76.20) and PH1 (y=81.28). On the right side, C33 (VCAP1) GND drop at x=151.13 crosses the VREF+ horizontal wire (y=91.44).",
+      "fix": "Move C22/C23 above or symmetrically beside Y1 so their GND drops never cross OSC_IN/OSC_OUT. On the right side of U5A, put VCAP1 (pin 48) and VCAP2 (pin 73) caps stacked cleanly below/beside their pins with VREF+ (pin 20) tapping upward BEFORE x=151.13 (e.g. at x=144.78) so no cap GND wire crosses VREF+."
+    },
+    {
+      "id": "S3-07",
+      "severity": "MEDIUM",
+      "block": "U5A power/clk/boot (symbol labels & FB1)",
+      "category": "label_placement_and_headroom",
+      "lines": "1218, 1228-1235",
+      "coords_mm": "U5A ref_at=(92.11, 49.82), val_at=(92.11, 52.82); content starts y=57.15 vs box top y=16.51",
+      "description": "U5A reference/value are offset (-26, -34)/(-26, -31) — far left and far above the symbol center (118.11, 83.82). Section 1 has 40.6mm empty top margin and 36.8mm empty right margin. Also #FLG301 PWR_FLAG on VDDA is tightly wedged at (127.00, 64.77) just 2.54mm above pin 21.",
+      "fix": "Center U5A ref/val slightly above the VDD rail or inside the top edge of the box (e.g. ref_off=(0, -31), val_off=(0, -28)) and shift U5A up by ~15-18mm to cut the 40.6mm top dead zone. Offset PWR_FLAG onto the FB1 branch stub or clearly left/right of VDDA pin 21 with >=3.81mm clearance."
+    },
+    {
+      "id": "S3-08",
+      "severity": "HIGH",
+      "block": "U5A decoupling bank (C24-C29)",
+      "category": "wasted_wide_gap",
+      "lines": "1293-1299",
+      "coords_mm": "x=[28, 48, 68, 88, 108, 128], y=128.27 (pitch=20.32mm)",
+      "description": "6 decoupling capacitors span 100mm horizontally using 20.32mm pitch, with redundant individual +3V3 and GND power symbols per cap (12 power symbols) and wide dead space to the right (x=135..204 is empty).",
+      "fix": "Compact decoupling bank pitch to 12.7mm (e.g. x=30, 42.7, 55.4, 68.1, 80.8, 93.5 — total 63.5mm) using a shared horizontal +3V3 bus bar above and shared GND bus bar below (1 +3V3 and 1 GND symbol), moving the bank closer beneath U5A."
+    },
+    {
+      "id": "S3-09",
+      "severity": "HIGH",
+      "block": "U5B ctrl",
+      "category": "wasted_wide_gap_severe",
+      "lines": "1301-1310",
+      "coords_mm": "box=[214.6, 16.5, 402.6, 146.1] (188x129.5mm) vs content=[257.4, 69.8, 361.8, 95.2] (104.4x25.4mm)",
+      "description": "Worst compactness on the sheet: only 10.9% area utilization. Margins are L=42.7, R=40.8, T=53.3, B=50.8mm of empty canvas around a 12-pin box.",
+      "fix": "Shrink Section 2 dramatically — e.g. to ~128x58mm — and use the freed upper-right quadrant to co-locate Section 5 (LEDs/Buzzer) or Section 4 (SWD/BOOT0/NRST), making the whole sheet denser and visually balanced (industrial schematic style). Optionally widen U5B slightly or reduce pin stub lengths from 16mm to 10.16mm."
+    },
+    {
+      "id": "S3-10",
+      "severity": "MEDIUM",
+      "block": "SWD/BOOT0/NRST (J3, SW1, SW2, R15)",
+      "category": "wasted_wide_gap",
+      "lines": "1343-1370",
+      "coords_mm": "box=[166.4, 156.2, 285.8, 250.2] (119.4x94.0mm); SW1 y=184.15, SW2 y=223.52 (39.4mm gap)",
+      "description": "Only 31.8% area utilization. Large 25-27mm top/bottom margins, 21.6mm left margin, and a 39.4mm vertical gap between SW1 (BOOT0) and SW2 (NRST).",
+      "fix": "Tighten J3 stub lengths to 10.16mm, place SW1 at y=180 and SW2 at y=208 (28mm pitch, leaving room for R15 pull-down), and shrink the section box by ~20mm in both width and height."
+    },
+    {
+      "id": "S3-11",
+      "severity": "LOW",
+      "block": "Symbol sizing (library definitions)",
+      "category": "symbol_sizing",
+      "lines": "613-614, 661-673, 676-711",
+      "coords_mm": "N/A",
+      "description": "MCU_CTRL width=40.64mm is noticeably wider than MCU_PWR width=35.56mm despite having shorter vertical height (6 pins/side vs 4 pins/side + 6 top/bot). J_BUZZ (16.51mm) and USB_C (19.05mm) are clean, but USBLC6 (20.32mm, pitch 5.08mm) mismatches USB_C pitch (3.81mm), causing S3-03.",
+      "fix": "Set USBLC6 pitch=3.81mm (or align U6['1'] y to J2['2'] y with a clean stub). Keep MCU_PWR/MCU_CTRL box widths consistent or tighten MCU_CTRL width to 38.1mm."
+    }
+  ]
+}

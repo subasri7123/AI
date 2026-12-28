@@ -1,0 +1,203 @@
+{
+  "sheet": "power.kicad_sch",
+  "sheet_number": 2,
+  "title": "DRONE FC — Power Supply, Protection & Sensing",
+  "source_function": "build_power() (generate_drone_fc.py lines 970-1200)",
+  "auditor": "Agent-S2",
+  "date": "2026-12-28",
+  "summary": {
+    "total_defects": 18,
+    "critical": 4,
+    "major": 7,
+    "minor": 7,
+    "top_blockers": [
+      "CRITICAL ELECTRICAL + ROUTING SHORT: In draw_tps54360() for BOTH U1 (5V) and U2 (9V), R1/R43 (100k EN pull-up) is placed at yc-12 across the VIN wire (y=55.88 / 175.26), shorting R1/R43 pin 1 to pin 2 and shorting U1.3/U2.3 (EN, 8.4V abs max) directly to +VBAT (up to 25.2V/30V) in DRONE_FC.net, plus creating two diagonal wires.",
+      "CRITICAL LABEL COLLISION: In Section 5, global labels ADC_VBAT (x=62.23, y=251.46, ang=0) and ESC_CURR (x=82.55, y=251.46, ang=180) collide nose-to-nose in the 20.32mm gap.",
+      "CRITICAL BORDER OVERFLOW: In Section 5, global label ADC_CURR (x=111.76, y=251.46, ang=0) protrudes outside the Section 5 right border (x=130).",
+      "MAJOR COMPACTNESS / WASTED WIDTH: U1 and U2 each span x=140..402 (262mm, 62% of A3 width) x 114mm height with 34-38mm internal dead gaps and a large empty zone below Section 3 (x=130..298, y=250..287)."
+    ]
+  },
+  "blocks": {
+    "J1_TVS": {
+      "section_box_mm": { "x": [15, 130], "y": [16, 96], "width": 115, "height": 80 },
+      "lines": "981-1015",
+      "defects": [
+        {
+          "id": "S2-J1-01",
+          "severity": "minor",
+          "category": "wire_routing_cleanliness",
+          "issue": "J1 pins exit to +VBAT/GND at y=36/74 while D1, C1, C2 connect at y=40/72 (2-4mm vertical mismatch), using 4 redundant +VBAT symbols instead of a single clean horizontal +VBAT bus bar.",
+          "fix": "Add a continuous horizontal +VBAT rail at y=36 from x=56 to x=112 with a single +VBAT symbol and PWR_FLAG; align D1/C1/C2 top connections to y=36 and bottom GND stubs cleanly at y=72."
+        },
+        {
+          "id": "S2-J1-02",
+          "severity": "minor",
+          "category": "wasted_gap",
+          "issue": "Excessive vertical padding above PWR_FLAG (y=16..36, 20mm) and below the SMBJ30A note (y=84..96, 12mm).",
+          "fix": "Compact section height to y=16..84 (height 68mm) and tighten horizontal spacing of D1/C1/C2 to 15mm pitch (e.g., x=76, 91, 106), reducing box width to x=15..120."
+        },
+        {
+          "id": "S2-J1-03",
+          "severity": "minor",
+          "category": "misplaced_label",
+          "issue": "D1 (SMBJ30A) has rot=90 so ref/val text renders vertically beside the TVS diode body, visually cramped against C1.",
+          "fix": "Keep D1/SMBJ30A text horizontal (rotation 0) offset to the right of the body, or widen pitch slightly with horizontal labels."
+        }
+      ]
+    },
+    "U1_5V_BUCK": {
+      "section_box_mm": { "x": [140, 402], "y": [16, 130], "width": 262, "height": 114 },
+      "lines": "1018-1110",
+      "defects": [
+        {
+          "id": "S2-U1-01",
+          "severity": "critical",
+          "category": "wire_routing_and_electrical_short",
+          "issue": "R1 (100k EN/UVLO pull-up) is placed at (198.12, 52.07) so pin 2 snaps to (198.12, 55.88)—directly on the horizontal VIN wire (u['2'] at y=55.88). The vertical wire from (198.12, 55.88) to R1.1 (198.12, 48.26) shorts R1 pin 1 to pin 2, connects R2.1 to +VBAT, and shorts U1.3 (EN, 8.4V abs max) directly to +VBAT (verified in DRONE_FC.net). A diagonal wire also exists from (198.12, 55.88) to (231.14, 60.96).",
+          "fix": "Move R1 strictly BELOW the VIN bus line (e.g., R1 center at y=yc-2 so R1.1 is strictly below u['2'][1] via a stub down from the VIN junction), move R2 below R1 so the divider midpoint aligns horizontally with U1.3 (EN, y=yc-2.54) or routes with strictly orthogonal Manhattan segments. Confirm in DRONE_FC.net that +VBAT no longer contains R1.2, R2.1, or U1.3 and zero diagonal wires remain."
+        },
+        {
+          "id": "S2-U1-02",
+          "severity": "major",
+          "category": "wire_routing_cleanliness",
+          "issue": "Feedback trace from U1.5 (FB) drops vertically at x=316 between D2 (x=290) and C7 (x=331.47) and runs horizontally at y=yc+40 (104mm), passing ~4mm directly beneath/grazing the GND symbols of C7 and C8 (y=yc+36 = 100mm).",
+          "fix": "Add clear vertical separation (>=10mm) below C7/C8 GND symbols or route the FB trace down from U1.5 along a clean bottom channel well below GND labels (and ensure R5/R6 divider GND sits on the same baseline or cleanly below without colliding with formula text)."
+        },
+        {
+          "id": "S2-U1-03",
+          "severity": "major",
+          "category": "misplaced_label",
+          "issue": "L1 (rot=90) ref/val text ('L1' / '10uH/5A') at ref_off=(0,-4.5), val_off=(0,4.5) renders vertically/rotated right across the inductor body and horizontal SW/VOUT wire.",
+          "fix": "Force horizontal (angle 0) text for L1 ref above the coils (y-4.5) and value below the coils (y+4.5)."
+        },
+        {
+          "id": "S2-U1-04",
+          "severity": "major",
+          "category": "wasted_gap",
+          "issue": "Section is 262mm wide x 114mm tall with large empty internal gaps: C3 (x=162.6) to R1/R2 (x=198.1) = 35.5mm; R1/R2 (x=198.1) to U1 body (x~231) = 33mm; C8 (x=348.0) to R5/R6 (x=382.3) = 34.3mm; right margin x=382..402 = 20mm; top empty band y=16..42 = 26mm.",
+          "fix": "Compact draw_tps54360() horizontally to ~195-210mm total width (18mm pitch between C_in/EN/RT/COMP, 20mm right of C_out to FB divider) and vertically to ~92-98mm height by pulling yc up to y_top+38."
+        },
+        {
+          "id": "S2-U1-05",
+          "severity": "minor",
+          "category": "misplaced_label",
+          "issue": "R6 (10k 1%) GND symbol ends at y=yc+55 (119mm), nearly flush with the formula baseline at y=121mm.",
+          "fix": "Raise R5/R6 vertically (move R5 closer to VOUT rail, reduce vertical span between R5 and R6 to ~16-18mm) so R6's GND clears the formula text by >=8mm."
+        }
+      ]
+    },
+    "U2_9V_BUCK": {
+      "section_box_mm": { "x": [140, 402], "y": [136, 250], "width": 262, "height": 114 },
+      "lines": "1018-1116",
+      "defects": [
+        {
+          "id": "S2-U2-01",
+          "severity": "critical",
+          "category": "wire_routing_and_electrical_short",
+          "issue": "Identical defect to U1 via shared draw_tps54360(): R43 (100k) at (198.12, 171.45) snaps pin 2 onto the VIN wire (y=175.26), shorting R43.1-R43.2, R44.1, and U2.3 (EN, 8.4V abs max) directly to +VBAT (verified in DRONE_FC.net). Diagonal wire from (198.12, 175.26) to (231.14, 181.61).",
+          "fix": "Automatically fixed by correcting draw_tps54360() per S2-U1-01; verify U2.3, R43.2, and R44.1 form a dedicated EN_9V net."
+        },
+        {
+          "id": "S2-U2-02",
+          "severity": "major",
+          "category": "wire_routing_cleanliness",
+          "issue": "Identical FB trace crowding below C13/C15 GND symbols (y=yc+40=224mm vs GND at 220mm).",
+          "fix": "Automatically fixed by correcting draw_tps54360() per S2-U1-02."
+        },
+        {
+          "id": "S2-U2-03",
+          "severity": "major",
+          "category": "misplaced_label",
+          "issue": "L2 (rot=90) ref/val text ('L2' / '15uH/3A') overlaps inductor body/wire; D3 ('SS36') text is rotated vertically.",
+          "fix": "Automatically fixed by forcing horizontal text rotation (angle 0) in draw_tps54360() per S2-U1-03 and S2-J1-03."
+        },
+        {
+          "id": "S2-U2-04",
+          "severity": "major",
+          "category": "wasted_gap",
+          "issue": "Same 262x114mm footprint with 33-35mm dead gaps inside box; section bottom (y=250) sits only ~5mm above the A3 Title Block (y~255).",
+          "fix": "Compacting draw_tps54360() vertically to ~92-98mm height shifts U2 bottom up to y~218-224mm, giving generous >=30mm breathing room above the Title Block."
+        }
+      ]
+    },
+    "D4_D5_OR": {
+      "section_box_mm": { "x": [15, 130], "y": [106, 148], "width": 115, "height": 42 },
+      "lines": "1118-1135",
+      "defects": [
+        {
+          "id": "S2-OR-01",
+          "severity": "minor",
+          "category": "wasted_gap",
+          "issue": "Diode-OR stage ends at x=82, leaving 48mm of empty horizontal space inside the right side of Section 4 (x=82..130).",
+          "fix": "Center the D4/D5 OR-ing pair cleanly across the box width, or pair it side-by-side with the PWR_GRN LED indicator / tighten section width."
+        },
+        {
+          "id": "S2-OR-02",
+          "severity": "minor",
+          "category": "wire_routing_cleanliness",
+          "issue": "PWR_FLAG at (82, 134, rot=180) hangs downward directly above U3's Reference label at (68, 150.5), crowding the transition from OR-ing to U3.",
+          "fix": "Place PWR_FLAG horizontally to the right of the +5V junction (e.g., at x=94, y=124) with +5V pointing upward at x=82, keeping vertical clearance above U3 clear."
+        }
+      ]
+    },
+    "U3_U4_LDOS": {
+      "section_box_mm": { "x": [15, 130], "y": [148, 226], "width": 115, "height": 78 },
+      "lines": "1136-1171",
+      "defects": [
+        {
+          "id": "S2-LDO-01",
+          "severity": "minor",
+          "category": "misplaced_label",
+          "issue": "LD1 (rot=270) ref/val text ('LD1' / 'PWR_GRN') renders vertically tight against R11/LD1 branch and close to the right section border (x=130).",
+          "fix": "Keep LD1 ref/val text horizontal (angle 0) placed cleanly to the right with >=6mm clearance to the section border (or expand section width slightly to 125mm if kept stacked)."
+        },
+        {
+          "id": "S2-LDO-02",
+          "severity": "minor",
+          "category": "wasted_gap",
+          "issue": "U4 row ends at x=95 (leaving x=95..130 empty because only U3 has the LED branch).",
+          "fix": "Optional compact note inside U4 right margin (e.g., 'Dedicated low-noise rail for IMUs/Baro') or tighten right border once LD1 text is horizontal."
+        }
+      ]
+    },
+    "ADC_DIVIDERS": {
+      "section_box_mm": { "x": [15, 130], "y": [234, 282], "width": 115, "height": 48 },
+      "lines": "1172-1200",
+      "defects": [
+        {
+          "id": "S2-ADC-01",
+          "severity": "critical",
+          "category": "overlapping_labels",
+          "issue": "Global output label ADC_VBAT at (62.23, 251.46, ang=0) and global input label ESC_CURR at (82.55, 251.46, ang=180) collide/touch head-to-head in the 20.32mm gap between them.",
+          "fix": "Stack the two ADC filter circuits vertically into two rows (Row 1: VBAT divider -> ADC_VBAT; Row 2: ESC_CURR -> R14/C21 -> ADC_CURR), OR widen the section box (e.g., into the unused bottom dead zone x=140..290) with >=20mm gap between label flag tips."
+        },
+        {
+          "id": "S2-ADC-02",
+          "severity": "critical",
+          "category": "border_overflow",
+          "issue": "Global output label ADC_CURR at (111.76, 251.46, ang=0) extends right across and outside Section 5's right border (x=130).",
+          "fix": "Same fix as S2-ADC-01: stack both filters vertically inside x=15..130 (leaving >=15mm right clearance inside the border) OR relocate Section 5 horizontally into the empty bottom-center region (x=140..290, y=236..282)."
+        }
+      ]
+    }
+  },
+  "sheet_layout_recommendation": {
+    "current_dead_zones": [
+      "x=130..298, y=250..287 (large unused bottom-center rectangle next to Section 5)",
+      "Internal 33-38mm horizontal dead gaps inside both U1 and U2 TPS54360 sections"
+    ],
+    "proposed_compact_layout_mm": {
+      "col_1_left": {
+        "x": [15, 130],
+        "section_1_j1_tvs": { "y": [16, 84] },
+        "section_4_or_ldos": { "y": [92, 212] },
+        "section_5_adc_stacked_or_moved": { "y": [220, 282], "note": "Or move horizontally to x=140..290, y=232..282 once U2 is compacted." }
+      },
+      "col_2_right": {
+        "x": [140, 390],
+        "section_2_u1_5v_buck": { "y": [16, 114], "note": "Fix R1/R2 EN/UVLO short first; compact internal pitch." },
+        "section_3_u2_9v_buck": { "y": [122, 220], "note": "Same fix; leaves >=35mm clear above Title Block." }
+      }
+    }
+  }
+}

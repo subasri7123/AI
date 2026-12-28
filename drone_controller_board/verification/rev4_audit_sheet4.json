@@ -1,0 +1,165 @@
+{
+  "sheet": "mcu_io.kicad_sch",
+  "sheet_number": 4,
+  "title": "DRONE FC — STM32H743 Buses, UARTs & Motor Timers",
+  "paper": "A3 (420 x 297 mm; usable border area ~10..410 x 10..287 mm; title block bottom-right ~Y>253 mm)",
+  "function": "build_mcu_io() in generate_drone_fc.py (lines 1409-1447); symbols MCU_BUS (lines 712-744), MCU_IO (lines 745-770)",
+  "overall_verdict": "FAIL — excessive empty whitespace inside all three section boxes (only 22-24% content fill in U5C/U5D), U5C value text collides with symbol top border, inconsistent global_label shapes and UART4 pin ordering, and unaligned incomplete peripheral notes block.",
+  "blocks": {
+    "section_1_u5c_buses": {
+      "box_mm": { "x1": 17.78, "y1": 20.32, "x2": 199.39, "y2": 223.52, "w": 181.61, "h": 203.20 },
+      "symbol_body_mm": { "cx": 107.95, "cy": 124.46, "x1": 87.63, "y1": 83.82, "x2": 128.27, "y2": 165.10, "w": 40.64, "h": 81.28 },
+      "content_bounds_est_mm": { "x1": 54.84, "y1": 79.82, "x2": 160.04, "y2": 165.10, "w": 105.20, "h": 85.28 },
+      "fill_ratio_area_est": 0.243,
+      "gaps_mm": {
+        "top_title_to_ref": 55.46,
+        "top_box_to_sym_body": 63.50,
+        "bottom_sym_body_to_box": 58.42,
+        "left_box_to_outer_glabel_est": 37.06,
+        "right_outer_glabel_to_box_est": 39.35
+      },
+      "ref_val_clearance_mm": {
+        "ref_y": 80.46,
+        "val_y": 83.46,
+        "sym_top_y": 83.82,
+        "val_to_border_gap": 0.36,
+        "status": "COLLISION — with 1.27 mm default font (0.635 mm half-height), 'STM32H743VIT6' overlaps top box stroke by ~0.28 mm"
+      },
+      "pin_readability": {
+        "left_pins": 15,
+        "right_pins": 12,
+        "pitch_mm": 5.08,
+        "internal_font_mm": 0.95,
+        "max_left_name": "PB14 / SPI2_MISO (16 chars)",
+        "max_right_name": "PB10 / I2C2_SCL (15 chars)",
+        "min_internal_text_gap_est_mm": 17.0,
+        "vertical_alignment": "STAGGERED — right pins (y=27.94..-27.94) are shifted 2.54 mm half-pitch relative to left pins (y=35.56..-35.56) because 12 vs 15 pins are both vertically centered."
+      }
+    },
+    "section_2_u5d_uart_tim": {
+      "box_mm": { "x1": 218.44, "y1": 20.32, "x2": 402.59, "y2": 194.31, "w": 184.15, "h": 173.99 },
+      "symbol_body_mm": { "cx": 309.88, "cy": 110.49, "x1": 289.56, "y1": 77.47, "x2": 330.20, "y2": 143.51, "w": 40.64, "h": 66.04 },
+      "content_bounds_est_mm": { "x1": 257.79, "y1": 71.85, "x2": 355.81, "y2": 143.51, "w": 98.02, "h": 71.66 },
+      "fill_ratio_area_est": 0.219,
+      "gaps_mm": {
+        "top_title_to_ref": 47.49,
+        "top_box_to_sym_body": 57.15,
+        "bottom_sym_body_to_box": 50.80,
+        "bottom_lowest_glabel_to_box": 55.88,
+        "left_box_to_outer_glabel_est": 39.35,
+        "right_outer_glabel_to_box_est": 46.78
+      },
+      "ref_val_clearance_mm": {
+        "ref_y": 72.49,
+        "val_y": 75.49,
+        "sym_top_y": 77.47,
+        "val_to_border_gap": 1.98,
+        "status": "TIGHT — clears border, but below recommended >=3.0 mm clearance"
+      },
+      "pin_readability": {
+        "left_pins": 12,
+        "right_pins": 8,
+        "pitch_mm": 5.08,
+        "internal_font_mm": 0.95,
+        "max_left_name": "PA10 / UART1_RX (15 chars)",
+        "max_right_name": "PD12 / M7_TIM4CH1 (17 chars)",
+        "min_internal_text_gap_est_mm": 16.9,
+        "vertical_alignment": "ALIGNED — left and right pins share the same 5.08 mm grid (17.78..-17.78)."
+      }
+    },
+    "section_3_peripheral_table": {
+      "box_mm": { "x1": 218.44, "y1": 201.93, "x2": 402.59, "y2": 246.38, "w": 184.15, "h": 44.45 },
+      "text_anchor_mm": { "x": 223.52, "y": 212.09, "size_mm": 1.08, "lines": 5 },
+      "gaps_mm": {
+        "top_title_to_text": 6.5,
+        "bottom_text_to_box_est": 23.88
+      },
+      "format_issues": [
+        "Freeform bulleted text with manual spaces instead of a real gridded/columnar table.",
+        "Missing SDMMC1 (PC8..PC12, PD2 -> Blackbox microSD).",
+        "Missing M1-M8 timer/channel mappings (TIM3_CH3/4, TIM5_CH1..4, TIM4_CH1/2).",
+        "Missing BMM150 I2C address (0x10) while BMP388 lists (0x76).",
+        "Leaves ~54% of box height (23.88 mm) empty at the bottom."
+      ]
+    }
+  },
+  "defects": [
+    {
+      "id": "S4-01",
+      "severity": "HIGH",
+      "block": "U5C (Section 1)",
+      "type": "box_hugging_collision",
+      "location": "build_mcu_io() line 1415: val_off=(0, -41)",
+      "detail": "U5C Value 'STM32H743VIT6' is placed at y=83.46 mm while U5C top rectangle edge is at y=83.82 mm (0.36 mm gap). Default 1.27 mm font overlaps the top stroke by ~0.28 mm.",
+      "fix": "Shift ref_off=(0, -47.625) and val_off=(0, -43.815) (or place centered inside top/bottom clear space, or raise val >=3.0 mm above sym_top_y)."
+    },
+    {
+      "id": "S4-02",
+      "severity": "HIGH",
+      "block": "U5C (Section 1)",
+      "type": "huge_empty_gap",
+      "location": "build_mcu_io() lines 1414-1415",
+      "detail": "Section 1 box is 181.61 x 203.20 mm, leaving 63.50 mm empty above U5C body, 58.42 mm empty below U5C body, 37.06 mm left margin, and 39.35 mm right margin (~24% fill).",
+      "fix": "Compact top-row layout: place U5C in X=[18, 200], Y=[18, 134] (h=116 mm, -43% height) with cy=80.01, ref_off=(0,-47), val_off=(0,-43.5). Optionally add bus group annotations (SPI1/IMU1, SPI2/OSD, SPI3/IMU2+Flash, I2C1, I2C2, CAN1, SDMMC1) inside the side margins so horizontal space is purposeful."
+    },
+    {
+      "id": "S4-03",
+      "severity": "HIGH",
+      "block": "U5D (Section 2)",
+      "type": "huge_empty_gap",
+      "location": "build_mcu_io() lines 1428-1429",
+      "detail": "Section 2 box is 184.15 x 173.99 mm, leaving 57.15 mm empty above U5D body, 50.80 mm empty below U5D body, 39.35 mm left margin, and 46.78 mm right margin (~22% fill).",
+      "fix": "Align Section 2 bottom edge with Section 1: X=[210, 402], Y=[18, 134] (h=116 mm, -33% height) with cy=80.01, ref_off=(0,-39), val_off=(0,-35.5). Add concise peripheral callouts next to UART1-7 (e.g. DJI O3/O4, GPS, Telem, ESC TLM, RC RX, Spare) and M1-M8 timer labels in the side margins."
+    },
+    {
+      "id": "S4-04",
+      "severity": "MEDIUM",
+      "block": "Peripheral Table (Section 3)",
+      "type": "layout_and_completeness",
+      "location": "build_mcu_io() lines 1440-1446",
+      "detail": "Unaligned 5-line space-padded bullet list in a 184.15 x 44.45 mm box leaves ~23.88 mm dead space at the bottom and omits SDMMC1, M1-M8 timer mappings, and BMM150 address (0x10). Meanwhile the entire lower-left area below U5C (Y=223.5..297) is completely wasted.",
+      "fix": "Convert Section 3 into a full-width structured table spanning X=[18, 402], Y=[144, 240] (or compact X=[18, 290], Y=[144, 238] clear of the A3 title block) with drawn gridlines and columns: Peripheral | Pins | AF | Device / Notes covering SPI1-3, I2C1-2 (with BMP388 0x76 & BMM150 0x10), FDCAN1, SDMMC1, UART1-7, and M1-M8 timers (TIM3/4/5)."
+    },
+    {
+      "id": "S4-05",
+      "severity": "MEDIUM",
+      "block": "U5C & U5D global_label shapes",
+      "type": "label_direction_consistency",
+      "location": "build_mcu_io() lines 1421, 1426, 1434, 1438",
+      "detail": "All 27 U5C glabels and all 12 U5D UART glabels use shape='bidirectional', even for unidirectional nets whose symbol pins are explicitly output/input (e.g., SPIx_SCK, SPIx_MOSI, IMU1_CS, IMU2_CS, OSD_CS, FLASH_CS, CAN1_TX, SD_CLK, UARTx_TX are outputs; SPIx_MISO, IMUx_INT, CAN1_RX, UARTx_RX are inputs).",
+      "fix": "Drive glabel shape from the symbol pin electrical type (output -> 'output', input -> 'input', bidirectional -> 'bidirectional') so ERC intent and signal flow are immediately readable."
+    },
+    {
+      "id": "S4-06",
+      "severity": "LOW",
+      "block": "U5C symbol pin alignment",
+      "type": "visual_polish",
+      "location": "lib['DroneLib:MCU_BUS'] lines 712-744",
+      "detail": "Right-side pins (12) are vertically staggered by 2.54 mm half-pitch relative to left-side pins (15).",
+      "fix": "Top-align both sides of MCU_BUS on the same 5.08 mm grid (starting at y=+35.56) or insert blank grid gaps between bus groups (SPI1/SPI2/SPI3 and I2C1/I2C2/CAN1/SDMMC1) for instant visual scanability."
+    },
+    {
+      "id": "S4-07",
+      "severity": "LOW",
+      "block": "U5D pin ordering",
+      "type": "consistency",
+      "location": "lib['DroneLib:MCU_IO'] lines 754-755",
+      "detail": "UART4 pins are ordered RX then TX (PB8/UART4_RX, PB9/UART4_TX), whereas UART1, UART2, UART3, UART6, and UART7 are all ordered TX then RX.",
+      "fix": "Reorder UART4 to TX then RX (PB9/UART4_TX, PB8/UART4_RX) to match every other UART pair on U5D."
+    },
+    {
+      "id": "S4-08",
+      "severity": "LOW",
+      "block": "U5D ref/val clearance",
+      "type": "box_hugging",
+      "location": "build_mcu_io() line 1429: val_off=(0, -35)",
+      "detail": "U5D Value 'STM32H743VIT6' sits 1.98 mm above top border (y=75.49 vs 77.47). Tight compared to industrial >=3.0 mm clearance.",
+      "fix": "Shift U5D ref_off=(0, -39.5) and val_off=(0, -36.5) so Value clears top edge by >=3.4 mm."
+    }
+  ],
+  "recommended_sheet_layout_a3": {
+    "section_1_u5c": { "x1": 18, "y1": 18, "x2": 200, "y2": 136, "u5c_at": [108, 82], "ref_off": [0, -47], "val_off": [0, -43.5] },
+    "section_2_u5d": { "x1": 212, "y1": 18, "x2": 402, "y2": 136, "u5d_at": [308, 82], "ref_off": [0, -39.5], "val_off": [0, -36.5] },
+    "section_3_peripheral_table": { "x1": 18, "y1": 146, "x2": 402, "y2": 240, "format": "Full-width gridded table (SPI1-3, I2C1-2, FDCAN1, SDMMC1, UART1-7, M1-M8 TIMx) clear of title block (Y>253)" }
+  }
+}
