@@ -613,10 +613,10 @@ def build_library():
     lib["DroneLib:J_SWD"] = make_named_conn("DroneLib:J_SWD", "SWD_HDR", ["+3V3", "SWDIO", "SWCLK", "GND"], side='R')
     lib["DroneLib:J_BUZZ"] = make_named_conn("DroneLib:J_BUZZ", "BUZZER_5V", ["BZ+", "BZ-"], side='L', width=16.51)
     lib["DroneLib:J_ESC8"] = make_named_conn("DroneLib:J_ESC8", "4IN1_ESC_8P",
-                                             ["VBAT", "CURR", "TLM", "M1", "M2", "M3", "M4", "GND"], side='L', width=21.59,
+                                             ["VBAT", "CURR", "TLM", "M1", "M2", "M3", "M4", "GND"], side='L', width=21.59, pitch=5.08,
                                              footprint="Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal")
     lib["DroneLib:J_AUX6"] = make_named_conn("DroneLib:J_AUX6", "AUX_M5_M8",
-                                             ["+5V", "GND", "M5", "M6", "M7", "M8"], side='L')
+                                             ["+5V", "GND", "M5", "M6", "M7", "M8"], side='L', pitch=5.08)
     lib["DroneLib:J_CAM"] = make_named_conn("DroneLib:J_CAM", "ANALOG_CAM", ["PWR", "GND", "VIDEO"], side='R')
     lib["DroneLib:J_VTXA"] = make_named_conn("DroneLib:J_VTXA", "ANALOG_VTX", ["PWR", "GND", "VIDEO", "SA/TRAMP"], side='L', width=22.86)
     lib["DroneLib:J_SEL3"] = make_named_conn("DroneLib:J_SEL3", "CAM_PWR_SEL", ["+5V", "COM", "+9V_VTX"], side='L', width=20.32)
@@ -1018,7 +1018,7 @@ def build_power(lib, total):
     def draw_tps54360(y_top, ref, out_rail, r_top_ref, r_top_val, r_bot_ref, r_bot_val,
                       l_ref, l_val, d_ref, c_in_ref, c_rt_ref, c_comp_ref, c_boot_ref,
                       c_out_refs, r_en_refs, r_comp_ref, title, formula, out_cap_val="22uF/16V"):
-        s.section(title, 140, y_top, 402, y_top + 112, COL_PWR)
+        s.section(title, 140, y_top, 402, y_top + 114, COL_PWR)
         yc = y_top + 48
         u = s.add_sym("DroneLib:TPS54360", ref, "TPS54360DDAR", 248, yc, ref_off=(0, -16), val_off=(0, -13),
                       mpn="TPS54360DDAR", supplier="LionCircuits")
@@ -1052,10 +1052,10 @@ def build_power(lib, total):
         rc = s.add_sym("DroneLib:R", r_comp_ref, "15k", 226, yc + 24, ref_off=(-5, -2), val_off=(-5, 2))
         s.wire(u["6"][0], u["6"][1], 226, u["6"][1])
         s.wire(226, u["6"][1], rc["1"][0], rc["1"][1])
-        cc = s.add_sym("DroneLib:C", c_comp_ref, "2.2nF", 226, yc + 38, ref_off=(-5, -2), val_off=(-5, 2))
+        cc = s.add_sym("DroneLib:C", c_comp_ref, "2.2nF", 226, yc + 35, ref_off=(-5, -2), val_off=(-5, 2))
         s.wire(rc["2"][0], rc["2"][1], cc["1"][0], cc["1"][1])
-        s.wire(cc["2"][0], cc["2"][1], 226, yc + 50)
-        s.pwr("GND", 226, yc + 50)
+        s.wire(cc["2"][0], cc["2"][1], 226, yc + 44)
+        s.pwr("GND", 226, yc + 44)
 
         for gp in ["7", "9"]:
             s.wire(u[gp][0], u[gp][1], u[gp][0], yc + 30)
@@ -1102,7 +1102,7 @@ def build_power(lib, total):
         s.wire(382, yc + 40, rb["1"][0], rb["1"][1])
         s.wire(rb["2"][0], rb["2"][1], 382, yc + 55)
         s.pwr("GND", 382, yc + 55)
-        s.text(formula, 146, y_top + 102, size=1.08, bold=True, color=COL_PWR[0])
+        s.text(formula, 146, y_top + 105, size=1.02, bold=True, color=COL_PWR[0])
 
     draw_tps54360(16, "U1", "+5V_BUCK", "R5", "52.3k 1%", "R6", "10k 1%",
                   "L1", "10uH/5A", "D2", "C3", "R3", "C5", "C6", ["C7", "C8"], ("R1", "R2"), "R4",
@@ -1215,21 +1215,33 @@ def build_mcu_core(lib, total):
     ])
 
     s.section("1. STM32H743VIT6 — UNIT A (REAL LQFP-100 POWER, CLOCK & BOOT)", 15, 16, 204, 146, COL_MCU)
-    u5a = s.add_sym("DroneLib:MCU_PWR", "U5A", "STM32H743VIT6", 118, 84, ref_off=(0, -30), val_off=(0, -27),
+    u5a = s.add_sym("DroneLib:MCU_PWR", "U5A", "STM32H743VIT6", 118, 84, ref_off=(-26, -34), val_off=(-26, -31),
                     mpn="STM32H743VIT6", supplier="LionCircuits / Robu.in")
+    vdd_y = u5a["11"][1] - 5.08
     for p in ["11", "27", "50", "75", "100"]:
-        s.pwr("+3V3", u5a[p][0], u5a[p][1] - 6)
-        s.wire(u5a[p][0], u5a[p][1], u5a[p][0], u5a[p][1] - 6)
-    fb1 = s.add_sym("DroneLib:FB", "FB1", "600R", u5a["21"][0], u5a["21"][1] - 7.62, ref_off=(6, -2), val_off=(6.5, 2))
-    s.wire(u5a["21"][0], u5a["21"][1], fb1["2"][0], fb1["2"][1])
+        s.wire(u5a[p][0], u5a[p][1], u5a[p][0], vdd_y)
+    s.wire(u5a["11"][0], vdd_y, u5a["100"][0], vdd_y)
+    for p in ["27", "50", "75"]:
+        s.junction(u5a[p][0], vdd_y)
+    s.wire(u5a["11"][0], vdd_y, u5a["11"][0], vdd_y - 3.81)
+    s.pwr("+3V3", u5a["11"][0], vdd_y - 3.81)
+    fb1 = s.add_sym("DroneLib:FB", "FB1", "600R", u5a["21"][0] + 7.62, u5a["21"][1] - 6.35, rot=90, ref_off=(0, -3.5), val_off=(0, 3.5))
+    s.wire(u5a["21"][0], u5a["21"][1], u5a["21"][0], u5a["21"][1] - 6.35)
+    s.wire(u5a["21"][0], u5a["21"][1] - 6.35, fb1["1"][0], fb1["1"][1])
     s.pwr_flag(u5a["21"][0], u5a["21"][1] - 2.54)
     s.junction(u5a["21"][0], u5a["21"][1] - 2.54)
-    s.pwr("+3V3", fb1["1"][0], fb1["1"][1] - 5)
-    s.wire(fb1["1"][0], fb1["1"][1], fb1["1"][0], fb1["1"][1] - 5)
+    s.wire(fb1["2"][0], fb1["2"][1], fb1["2"][0] + 5.08, fb1["2"][1])
+    s.pwr("+3V3", fb1["2"][0] + 5.08, fb1["2"][1] - 3.81)
+    s.wire(fb1["2"][0] + 5.08, fb1["2"][1], fb1["2"][0] + 5.08, fb1["2"][1] - 3.81)
 
+    vss_y = u5a["10"][1] + 5.08
     for p in ["10", "26", "49", "74", "99", "19"]:
-        s.wire(u5a[p][0], u5a[p][1], u5a[p][0], u5a[p][1] + 6)
-        s.pwr("GND", u5a[p][0], u5a[p][1] + 6)
+        s.wire(u5a[p][0], u5a[p][1], u5a[p][0], vss_y)
+    s.wire(u5a["10"][0], vss_y, u5a["19"][0], vss_y)
+    for p in ["26", "49", "74", "99"]:
+        s.junction(u5a[p][0], vss_y)
+    s.wire(u5a["50"][0], vss_y, u5a["50"][0], vss_y + 3.81)
+    s.pwr("GND", u5a["50"][0], vss_y + 3.81)
 
     # 8MHz Crystal on PH0 (12) / PH1 (13)
     y1 = s.add_sym("DroneLib:Crystal", "Y1", "8MHz", 55, 62, ref_off=(0, -4), val_off=(0, 4))
@@ -1453,9 +1465,13 @@ def build_sensors(lib, total):
         cx = x0 + 88
         u = s.add_sym("DroneLib:ICM42688P", uref, "ICM-42688-P", cx, 78, ref_off=(0, -21), val_off=(0, -18),
                       mpn="ICM-42688-P", supplier="LionCircuits / Robu.in")
-        for pn in ["8", "5"]:
-            s.pwr("+3V3_SNS", u[pn][0], u[pn][1] - 8)
-            s.wire(u[pn][0], u[pn][1], u[pn][0], u[pn][1] - 8)
+        iv_y = u["8"][1] - 5.08
+        s.wire(u["8"][0], u["8"][1], u["8"][0], iv_y)
+        s.wire(u["5"][0], u["5"][1], u["5"][0], iv_y)
+        s.wire(u["8"][0], iv_y, u["5"][0], iv_y)
+        s.wire(cx, iv_y, cx, iv_y - 3.81)
+        s.junction(cx, iv_y)
+        s.pwr("+3V3_SNS", cx, iv_y - 3.81)
         s.wire(u["6"][0], u["6"][1], u["6"][0], u["6"][1] + 8)
         s.pwr("GND", u["6"][0], u["6"][1] + 8)
         for pn, net, side in [("13", f"{bus}_SCK", "L"), ("14", f"{bus}_MOSI", "L"), ("12", cs_n, "L"),
@@ -1476,12 +1492,20 @@ def build_sensors(lib, total):
     s.section("3. BAROMETER — BMP388 (I2C2, ADDR 0x76, LGA-10)", 16, 146, 200, 254, COL_SNS)
     u9 = s.add_sym("DroneLib:BMP388", "U9", "BMP388", 104, 200, ref_off=(0, -21), val_off=(0, -18),
                    mpn="BMP388", supplier="Robu.in / DigiKey")
-    for pn in ["10", "1"]:
-        s.pwr("+3V3_SNS", u9[pn][0], u9[pn][1] - 8)
-        s.wire(u9[pn][0], u9[pn][1], u9[pn][0], u9[pn][1] - 8)
+    bv_y = u9["10"][1] - 5.08
+    s.wire(u9["10"][0], u9["10"][1], u9["10"][0], bv_y)
+    s.wire(u9["1"][0], u9["1"][1], u9["1"][0], bv_y)
+    s.wire(u9["10"][0], bv_y, u9["1"][0], bv_y)
+    s.wire(104, bv_y, 104, bv_y - 3.81)
+    s.junction(104, bv_y)
+    s.pwr("+3V3_SNS", 104, bv_y - 3.81)
+    bg_y = u9["3"][1] + 5.08
     for pn in ["3", "8", "9"]:
-        s.wire(u9[pn][0], u9[pn][1], u9[pn][0], u9[pn][1] + 8)
-        s.pwr("GND", u9[pn][0], u9[pn][1] + 8)
+        s.wire(u9[pn][0], u9[pn][1], u9[pn][0], bg_y)
+    s.wire(u9["3"][0], bg_y, u9["9"][0], bg_y)
+    s.junction(u9["8"][0], bg_y)
+    s.wire(u9["8"][0], bg_y, u9["8"][0], bg_y + 3.81)
+    s.pwr("GND", u9["8"][0], bg_y + 3.81)
     s.wire(u9["2"][0], u9["2"][1], u9["2"][0] - 18, u9["2"][1])
     s.glabel("I2C2_SCL", u9["2"][0] - 18, u9["2"][1], 180, "input")
     s.wire(u9["4"][0], u9["4"][1], u9["4"][0] - 18, u9["4"][1])
@@ -1489,9 +1513,9 @@ def build_sensors(lib, total):
     s.wire(u9["5"][0], u9["5"][1], u9["5"][0] - 12, u9["5"][1])
     s.pwr("GND", u9["5"][0] - 12, u9["5"][1] + 8)
     s.wire(u9["5"][0] - 12, u9["5"][1], u9["5"][0] - 12, u9["5"][1] + 8)
-    s.wire(u9["6"][0], u9["6"][1], u9["6"][0] - 20, u9["6"][1])
-    s.pwr("+3V3_SNS", u9["6"][0] - 20, u9["6"][1] - 8)
-    s.wire(u9["6"][0] - 20, u9["6"][1], u9["6"][0] - 20, u9["6"][1] - 8)
+    s.wire(u9["6"][0], u9["6"][1], u9["6"][0] - 27.94, u9["6"][1])
+    s.wire(u9["6"][0] - 27.94, u9["6"][1], u9["6"][0] - 27.94, u9["6"][1] + 8.89)
+    s.pwr("+3V3_SNS", u9["6"][0] - 27.94, u9["6"][1] + 8.89, rot=180)
     s.no_connect(u9["7"][0], u9["7"][1])
     for cx, cref in [(160, "C40"), (178, "C41")]:
         cc = s.add_sym("DroneLib:C", cref, "100nF", cx, 200, ref_off=(4, -2), val_off=(4, 2))
@@ -1504,12 +1528,20 @@ def build_sensors(lib, total):
     s.section("4. MAGNETOMETER — BMM150 [DNP] (I2C2, 0x10, WLCSP-12)", 216, 146, 402, 254, COL_DNP)
     u10 = s.add_sym("DroneLib:BMM150", "U10", "BMM150 [DNP]", 296, 200, ref_off=(0, -25), val_off=(0, -22),
                     mpn="BMM150", supplier="Robu.in / Mouser", dnp=True)
-    for pn in ["E5", "B2"]:
-        s.pwr("+3V3_SNS", u10[pn][0], u10[pn][1] - 8)
-        s.wire(u10[pn][0], u10[pn][1], u10[pn][0], u10[pn][1] - 8)
+    mv_y = u10["E5"][1] - 5.08
+    s.wire(u10["E5"][0], u10["E5"][1], u10["E5"][0], mv_y)
+    s.wire(u10["B2"][0], u10["B2"][1], u10["B2"][0], mv_y)
+    s.wire(u10["E5"][0], mv_y, u10["B2"][0], mv_y)
+    s.wire(296, mv_y, 296, mv_y - 3.81)
+    s.junction(296, mv_y)
+    s.pwr("+3V3_SNS", 296, mv_y - 3.81)
+    mg_y = u10["C5"][1] + 5.08
     for pn in ["C5", "E1", "E3"]:
-        s.wire(u10[pn][0], u10[pn][1], u10[pn][0], u10[pn][1] + 8)
-        s.pwr("GND", u10[pn][0], u10[pn][1] + 8)
+        s.wire(u10[pn][0], u10[pn][1], u10[pn][0], mg_y)
+    s.wire(u10["C5"][0], mg_y, u10["E3"][0], mg_y)
+    s.junction(u10["E1"][0], mg_y)
+    s.wire(u10["E1"][0], mg_y, u10["E1"][0], mg_y + 3.81)
+    s.pwr("GND", u10["E1"][0], mg_y + 3.81)
     s.wire(u10["A3"][0], u10["A3"][1], u10["A3"][0] - 18, u10["A3"][1])
     s.glabel("I2C2_SCL", u10["A3"][0] - 18, u10["A3"][1], 180, "input")
     s.wire(u10["B4"][0], u10["B4"][1], u10["B4"][0] - 18, u10["B4"][1])
@@ -1520,9 +1552,9 @@ def build_sensors(lib, total):
     s.wire(u10["A5"][0], u10["A5"][1], u10["A5"][0] - 20, u10["A5"][1])
     s.pwr("GND", u10["A5"][0] - 20, u10["A5"][1] + 10)
     s.wire(u10["A5"][0] - 20, u10["A5"][1], u10["A5"][0] - 20, u10["A5"][1] + 10)
-    s.wire(u10["A1"][0], u10["A1"][1], u10["A1"][0] - 28, u10["A1"][1])
-    s.pwr("+3V3_SNS", u10["A1"][0] - 28, u10["A1"][1] - 8)
-    s.wire(u10["A1"][0] - 28, u10["A1"][1], u10["A1"][0] - 28, u10["A1"][1] - 8)
+    s.wire(u10["A1"][0], u10["A1"][1], u10["A1"][0] - 29.21, u10["A1"][1])
+    s.wire(u10["A1"][0] - 29.21, u10["A1"][1], u10["A1"][0] - 29.21, u10["A1"][1] + 6.35)
+    s.pwr("+3V3_SNS", u10["A1"][0] - 29.21, u10["A1"][1] + 6.35, rot=180)
     s.no_connect(u10["D2"][0], u10["D2"][1])
     s.no_connect(u10["D4"][0], u10["D4"][1])
 
@@ -1642,14 +1674,24 @@ def build_video_osd(lib, total):
 
     # 2. AT7456E (Real HTSSOP-28-EP pins, Y2 on CLKIN 5 / XFB 6, RESET# PU, SAG tied to VOUT!)
     s.section("2. ANALOG OSD — AT7456E (HTSSOP-28-EP, SPI2, 27 MHz)", 15, 136, 232, 282, COL_VID)
-    u11 = s.add_sym("DroneLib:AT7456E", "U11", "AT7456E", 118, 206, ref_off=(0, -37), val_off=(0, -34),
+    u11 = s.add_sym("DroneLib:AT7456E", "U11", "AT7456E", 118, 206, ref_off=(-24, -44), val_off=(-24, -41),
                     mpn="AT7456E", supplier="DigiKey / Mouser / LCSC")
+    ov_y = u11["3"][1] - 5.08
     for pn in ["3", "21", "24"]:
-        s.pwr("+5V", u11[pn][0], u11[pn][1] - 6)
-        s.wire(u11[pn][0], u11[pn][1], u11[pn][0], u11[pn][1] - 6)
+        s.wire(u11[pn][0], u11[pn][1], u11[pn][0], ov_y)
+    s.wire(u11["3"][0], ov_y, u11["24"][0], ov_y)
+    s.junction(u11["21"][0], ov_y)
+    s.wire(u11["21"][0], ov_y, u11["21"][0], ov_y - 3.81)
+    s.pwr("+5V", u11["21"][0], ov_y - 3.81)
+
+    og_y = u11["4"][1] + 5.08
     for pn in ["4", "20", "23", "29"]:
-        s.wire(u11[pn][0], u11[pn][1], u11[pn][0], u11[pn][1] + 6)
-        s.pwr("GND", u11[pn][0], u11[pn][1] + 6)
+        s.wire(u11[pn][0], u11[pn][1], u11[pn][0], og_y)
+    s.wire(u11["4"][0], og_y, u11["29"][0], og_y)
+    s.junction(u11["20"][0], og_y)
+    s.junction(u11["23"][0], og_y)
+    s.wire(u11["20"][0], og_y, u11["20"][0], og_y + 3.81)
+    s.pwr("GND", u11["20"][0], og_y + 3.81)
     for pn, net in [("10", "SPI2_SCK"), ("9", "SPI2_MOSI"), ("11", "SPI2_MISO"), ("8", "OSD_CS")]:
         px, py = u11[pn]
         s.wire(px, py, px - 22, py)
@@ -1758,10 +1800,10 @@ def build_video_osd(lib, total):
     s.pwr("+5V", j9["1"][0] - 10, j9["1"][1] - 4)
     s.wire(j9["1"][0] - 10, j9["1"][1] - 4, j9["1"][0] - 10, j9["1"][1])
     s.wire(j9["1"][0] - 10, j9["1"][1], j9["1"][0], j9["1"][1])
-    s.pwr("CAM_PWR", j9["2"][0] - 12.7, j9["2"][1])
-    s.wire(j9["2"][0] - 12.7, j9["2"][1], j9["2"][0], j9["2"][1])
-    s.pwr_flag(j9["2"][0] - 7.62, j9["2"][1])
-    s.junction(j9["2"][0] - 7.62, j9["2"][1])
+    s.pwr("CAM_PWR", j9["2"][0] - 20.32, j9["2"][1])
+    s.wire(j9["2"][0] - 20.32, j9["2"][1], j9["2"][0], j9["2"][1])
+    s.pwr_flag(j9["2"][0] - 10.16, j9["2"][1])
+    s.junction(j9["2"][0] - 10.16, j9["2"][1])
     s.pwr("+9V_VTX", j9["3"][0] - 10, j9["3"][1] + 4)
     s.wire(j9["3"][0] - 10, j9["3"][1] + 4, j9["3"][0] - 10, j9["3"][1])
     s.wire(j9["3"][0] - 10, j9["3"][1], j9["3"][0], j9["3"][1])
