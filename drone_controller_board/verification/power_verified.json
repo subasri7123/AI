@@ -1,0 +1,269 @@
+{
+  "audit_metadata": {
+    "sheet": "Sheet 2 — power.kicad_sch",
+    "generator_script": "drone_controller_board/generate_drone_fc.py (build_power, lines 795-1095)",
+    "system_input": "2S-6S LiPo (7.4V nominal min / 6.0V discharged 2S to 25.2V full 6S)",
+    "audit_date": "2026-12-28",
+    "auditor": "Agent-Power"
+  },
+  "components": {
+    "TPS54360DDAR": {
+      "ref_des": "U1",
+      "manufacturer": "Texas Instruments",
+      "datasheet": "SLVSBB4 (TPS54360 4.5V to 60V Input, 3.5A Step-Down DC-DC Converter with Eco-mode)",
+      "package": "HSOIC-8 with PowerPAD (TI DDA, 4.89mm x 3.90mm)",
+      "kicad_footprint_current": "Package_SO:HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.4x3.2mm",
+      "pin_map_verified": {
+        "1": {"name": "BOOT", "type": "O", "function": "Bootstrap capacitor (100nF) to SW", "schematic_match": true},
+        "2": {"name": "VIN", "type": "I", "function": "Input supply voltage (4.5V to 60V)", "schematic_match": true},
+        "3": {"name": "EN", "type": "I", "function": "Enable / adjustable UVLO (1.2V typ threshold, float to enable, internal pullup current source)", "schematic_match": true},
+        "4": {"name": "RT/CLK", "type": "I", "function": "Timing resistor to GND sets fsw (or external PLL clock sync)", "schematic_match": true},
+        "5": {"name": "FB", "type": "I", "function": "Feedback inverting input (Vref = 0.8V ±1%)", "schematic_match": true},
+        "6": {"name": "COMP", "type": "O", "function": "Error amplifier output / compensation network to GND", "schematic_match": true},
+        "7": {"name": "GND", "type": "G", "function": "Ground return (connect directly to PowerPAD)", "schematic_match": true},
+        "8": {"name": "SW", "type": "I/O", "function": "High-side MOSFET source / switching node", "schematic_match": true},
+        "9": {"name": "EP (PowerPAD)", "type": "G", "function": "Exposed thermal pad; MUST connect electrically to GND with thermal vias", "schematic_match": true}
+      },
+      "electrical_ratings": {
+        "vin_recommended_min_V": 4.5,
+        "vin_recommended_max_V": 60.0,
+        "vin_abs_max_V": 65.0,
+        "en_abs_max_V": 8.4,
+        "boot_to_sw_abs_max_V": 8.0,
+        "boot_abs_max_V": 73.0,
+        "sw_abs_max_min_V": -0.6,
+        "sw_abs_max_V": 65.0,
+        "fb_comp_abs_max_V": 3.0,
+        "rt_clk_abs_max_V": 3.6,
+        "iout_max_A": 3.5,
+        "vref_min_V": 0.792,
+        "vref_typ_V": 0.800,
+        "vref_max_V": 0.808,
+        "en_threshold_min_V": 1.1,
+        "en_threshold_typ_V": 1.2,
+        "en_threshold_max_V": 1.3,
+        "internal_uvlo_V": 4.3,
+        "internal_soft_start_ms": 2.1,
+        "rds_on_typ_mOhm": 92,
+        "rds_on_max_mOhm": 190
+      },
+      "application_circuit_5V_3p5A": {
+        "equations": {
+          "vout": "Vout = Vref * (1 + Rtop / Rbot) = 0.8 * (1 + 52.3k / 10k) = 4.984V",
+          "fsw_from_RT": "fSW(kHz) = 92417 * RT(kOhm)^(-0.991) -> RT=162k gives 597.2 kHz",
+          "RT_from_fsw": "RT(kOhm) = 101756 * fSW(kHz)^(-1.008) -> fsw=600kHz gives 161.13 kOhm (E96: 162k)",
+          "en_voltage_at_6S": "V_EN(25.2V) = 25.2 * 22k / (100k + 22k) = 4.54V (safe, < 8.4V abs max)",
+          "en_uvlo_nominal_vin": "V_start_approx = 1.2V * (100k + 22k) / 22k = 6.65V (note: internal EN pullup/hysteresis currents shift exact start/stop slightly; verify against SLVSBB4 Equations 1-2)",
+          "inductor_ripple_6S": "dI_L = Vout*(1 - Vout/Vin) / (L*fsw) = 5*(1 - 5/25.2) / (10e-6 * 597.2e3) = 0.67A (~19% of 3.5A load)"
+        },
+        "verified_values": {
+          "C_IN": "10uF/50V X7R ceramic (C3) — recommend adding parallel 100nF/50V ceramic right at VIN-GND",
+          "R_EN_TOP": "100k 1% (R1)",
+          "R_EN_BOT": "22k 1% (R2)",
+          "R_RT": "162k 1% (R3) -> 597.2 kHz",
+          "C_BOOT": "100nF/16V X7R ceramic (C6) between BOOT (1) and SW (8)",
+          "D_CATCH": "SS36 (60V, 3A Schottky, D2) — cathode to SW (8), anode to GND",
+          "L_OUT": "10uH, Isat >= 4.5A-5.0A shielded (current C_L=L1 labeled 10uH/4A is borderline near 3.5A + 0.34A half-ripple = 3.84A peak)",
+          "C_OUT": "2x 22uF/16V X5R/X7R ceramic (C7, C8) = 44uF nominal (check DC bias derating)",
+          "R_FB_TOP": "52.3k 1% (R5)",
+          "R_FB_BOT": "10.0k 1% (R6)",
+          "R_COMP": "15k (R4)",
+          "C_COMP_ZERO": "2.2nF (C5)",
+          "C_COMP_POLE": "MISSING on schematic — TI recommends small high-frequency pole cap (~33pF-100pF) in parallel with Rcomp+Czero from COMP to GND for switching noise immunity"
+        }
+      },
+      "status": "PASS_WITH_MINOR_RECOMMENDATIONS"
+    },
+    "TPS54231DRG4": {
+      "ref_des": "U2",
+      "manufacturer": "Texas Instruments",
+      "datasheet": "SLUS851D (TPS54231 2A, 28V Input Step-Down DC-DC Converter with Eco-mode)",
+      "package": "SOIC-8 (TI D, 4.90mm x 3.90mm)",
+      "kicad_footprint_current": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "pin_map_verified": {
+        "1": {"name": "BOOT", "type": "O", "function": "0.1uF bootstrap cap to PH", "schematic_match": true},
+        "2": {"name": "VIN", "type": "I", "function": "Input supply voltage (3.5V to 28V)", "schematic_match": true},
+        "3": {"name": "EN", "type": "I", "function": "Enable / UVLO (pull <1.25V to disable, float to enable)", "schematic_match": true},
+        "4": {"name": "SS", "type": "I", "function": "Slow-start capacitor to GND", "schematic_match": true},
+        "5": {"name": "VSENSE", "type": "I", "function": "Feedback inverting node (Vref = 0.8V typ)", "schematic_match": true},
+        "6": {"name": "COMP", "type": "O", "function": "Error amplifier output / compensation to GND", "schematic_match": true},
+        "7": {"name": "GND", "type": "G", "function": "Ground pin", "schematic_match": true},
+        "8": {"name": "PH", "type": "O", "function": "High-side MOSFET source / switch node", "schematic_match": true}
+      },
+      "electrical_ratings": {
+        "vin_recommended_min_V": 3.5,
+        "vin_recommended_max_V": 28.0,
+        "iout_max_A": 2.0,
+        "vref_typ_V": 0.800,
+        "fsw_fixed_typ_kHz": 570,
+        "en_disable_threshold_V": 1.25,
+        "internal_soft_start": "External capacitor on pin 4 (SS)",
+        "ss_equation": "TSS(ms) = CSS(nF) * Vref(V) / ISS(uA); Vref = 0.8V",
+        "catch_diode_req": "VRRM > VIN(MAX) + 0.5V"
+      },
+      "application_circuit_9V_2A": {
+        "equations": {
+          "vout": "Vout = Vref * (1 + Rtop / Rbot) = 0.8 * (1 + 102k / 10k) = 8.960V",
+          "inductor_ripple_6S": "dI_L = 9*(1 - 9/25.2) / (15e-6 * 570e3) = 0.68A (~34% of 2A load)"
+        },
+        "verified_values": {
+          "C_IN": "10uF/50V X7R ceramic (C9) — add 100nF/50V bypass",
+          "R_EN_TOP": "100k (R10) connected directly from +VBAT to EN with NO bottom UVLO divider resistor — WARNING: verify EN pin voltage margin vs datasheet rev D max EN rating; add bottom UVLO resistor (e.g., 22k) to keep V_EN <= 4.54V at 25.2V",
+          "C_SS": "10nF (C10) from SS (4) to GND",
+          "C_BOOT": "100nF/16V X7R ceramic (C11) between BOOT (1) and PH (8)",
+          "D_CATCH": "SS34 (40V, 3A, D3) — recommend upgrading to SS36 (60V, 3A) for margin on 6S LiPo + ringing",
+          "L_OUT": "15uH/2.5A shielded (L2) — adequate for 2A load (Ipk = 2.34A, recommend Isat >= 3.0A)",
+          "C_OUT": "22uF/16V (C13) — 16V rating on 9V rail loses significant capacitance under DC bias; upgrade to 2x 22uF/25V X5R/X7R",
+          "R_FB_TOP": "102k 1% (R7)",
+          "R_FB_BOT": "10.0k 1% (R8)",
+          "R_COMP": "22k (R9)",
+          "C_COMP_ZERO": "2.2nF (C12)",
+          "C_COMP_POLE": "MISSING — add small pole cap (e.g. 47pF-100pF) in parallel with R9+C12"
+        }
+      },
+      "status": "CRITICAL_FAIL_FOR_6S_LIPO",
+      "critical_issue": "TPS54231DRG4 VIN recommended max is 28V. On a 6S LiPo (25.2V full charge), margin is only 2.8V, and the board's SMBJ30A TVS does not even begin breakdown until 33.3V and clamps up to 48.4V. ESC regenerative braking or hot-plug spikes WILL destroy U2. Replace U2 with a 60V-rated buck such as TPS54360DDAR (same family/pinout style) or TPS54260DGQR."
+    },
+    "AP2112K-3.3TRG1": {
+      "ref_des": "U3 (+3V3 digital), U4 (+3V3_SNS low-noise)",
+      "manufacturer": "Diodes Incorporated",
+      "datasheet": "DS39724 (AP2112 600mA CMOS LDO Regulator with Enable)",
+      "package": "SOT-23-5",
+      "kicad_footprint_current": "Package_TO_SOT_SMD:SOT-23-5",
+      "pin_map_verified": {
+        "1": {"name": "VIN", "type": "power_in", "function": "Input supply (2.5V to 6.0V recommended, 6.5V abs max)", "schematic_match": true},
+        "2": {"name": "GND", "type": "power_in", "function": "Ground", "schematic_match": true},
+        "3": {"name": "EN", "type": "input", "function": "Chip Enable, Active High (H >= 1.5V on, L <= 0.4V off, internal 3.0M pull-down)", "schematic_match": true},
+        "4": {"name": "NC", "type": "no_connect", "function": "No connection (omitted on schematic symbol — acceptable, note as NC)", "schematic_match": true},
+        "5": {"name": "VOUT", "type": "power_out", "function": "Regulated 3.3V output (±1.5% accuracy)", "schematic_match": true}
+      },
+      "electrical_ratings": {
+        "vin_recommended_min_V": 2.5,
+        "vin_recommended_max_V": 6.0,
+        "vin_abs_max_V": 6.5,
+        "vout_nom_V": 3.3,
+        "vout_accuracy_pct": 1.5,
+        "iout_min_guaranteed_mA": 600,
+        "dropout_typ_mV_at_600mA": 250,
+        "dropout_max_mV_at_600mA": 400,
+        "quiescent_typ_uA": 55,
+        "en_high_min_V": 1.5,
+        "en_low_max_V": 0.4,
+        "en_pulldown_MOhm": 3.0,
+        "auto_discharge_Ohm": 60,
+        "psrr_dB_at_1kHz": 65,
+        "noise_uV_rms": 50,
+        "theta_ja_C_per_W_sot23_5": 184,
+        "min_stable_cap_uF": 1.0
+      },
+      "application_circuit": {
+        "C_IN_recommended": "1.0uF to 10uF ceramic X5R/X7R close to VIN-GND — MISSING on BOTH U3 and U4!",
+        "C_OUT_current": "10uF (C14 on U3, C17 on U4) — stable (datasheet min 1.0uF ceramic)"
+      },
+      "status": "PASS_WITH_MISSING_INPUT_CAPS"
+    },
+    "SMBJ30A": {
+      "ref_des": "D1",
+      "type": "Unidirectional TVS Diode",
+      "package_official": "DO-214AA (SMB)",
+      "kicad_footprint_current": "Diode_SMD:D_SMA (WRONG — D_SMA is DO-214AC, SMBJ requires Diode_SMD:D_SMB / DO-214AA!)",
+      "ratings": {
+        "VRWM_standoff_V": 30.0,
+        "VBR_min_V": 33.3,
+        "VBR_max_V": 36.8,
+        "VC_max_clamping_V_at_IPP": 48.4,
+        "PPPM_W_10_1000us": 600,
+        "IPP_max_A_approx": 12.4
+      },
+      "orientation_check": "Pin 2 (K) -> +VBAT, Pin 1 (A) -> GND (CORRECT: reverse-biased at 25.2V, clamps positive transients)",
+      "compatibility": {
+        "6S_LiPo_25p2V": "PASS (standoff 30V > 25.2V full 6S)",
+        "U1_TPS54360_60V": "PASS (clamping 48.4V < 60V operating / 65V abs max)",
+        "U2_TPS54231_28V": "FAIL (clamping 48.4V >> 28V operating!)"
+      }
+    },
+    "Schottky_Diodes": {
+      "SS14": {
+        "ref_des_used": "D4 (+5V_BUCK OR), D5 (USB_VBUS OR)",
+        "package_official": "DO-214AC (SMA)",
+        "kicad_footprint_current": "Diode_SMD:D_SMA (MATCH)",
+        "VRRM_V": 40,
+        "IF_AV_A": 1.0,
+        "IFSM_A": 40,
+        "VF_typ_V": "0.3-0.5V (0.5V max @ 1A)",
+        "audit_result": "CRITICAL: D4 (SS14, 1.0A) is on the output of a 3.5A +5V buck feeding all FC peripherals + both 3.3V LDOs. Undersized — upgrade D4 (and D5 for consistency) to SS34 (3A, 40V) or SS36 (3A, 60V) or SS54 (5A, 40V), OR replace with an ideal-diode controller to avoid ~0.4-0.5V drop."
+      },
+      "SS34": {
+        "ref_des_used": "D3 (TPS54231 catch diode)",
+        "package_official": "DO-214AB (SMC) (Vishay; some vendors SMB)",
+        "kicad_footprint_current": "Diode_SMD:D_SMA (WRONG — should be D_SMC or D_SMB matching chosen MPN!)",
+        "VRRM_V": 40,
+        "IF_AV_A": 3.0,
+        "IFSM_A": 100,
+        "VF_max_V": "0.5V @ 3A",
+        "audit_result": "WARN: Footprint mismatch (D_SMA vs SMC/SMB). 40V rating is marginal for 6S LiPo (25.2V) with switch-node ringing; SS36 (60V) is strongly recommended."
+      },
+      "SS36": {
+        "ref_des_used": "D2 (TPS54360 catch diode)",
+        "package_official": "DO-214AB (SMC) (Vishay; some vendors SMB)",
+        "kicad_footprint_current": "Diode_SMD:D_SMA (WRONG — should be D_SMC or D_SMB matching chosen MPN!)",
+        "VRRM_V": 60,
+        "IF_AV_A": 3.0,
+        "IFSM_A": 100,
+        "VF_max_V": "0.7-0.75V @ 3A",
+        "audit_result": "PASS electrically (60V > 25.2V + margin, 3A avg OK for buck catch diode at typical load); FIX FOOTPRINT from D_SMA to D_SMC (or D_SMB matching MPN)."
+      }
+    }
+  },
+  "corrections_needed": [
+    {
+      "id": "PWR-01",
+      "severity": "CRITICAL",
+      "component": "U2 (TPS54231DRG4)",
+      "issue": "VIN max is 28V, while 6S LiPo is 25.2V and SMBJ30A TVS clamps at 48.4V (VBR 33.3-36.8V). High risk of destroying U2 during ESC regen braking or hot-plug.",
+      "fix": "Replace U2 with a 60V-rated buck regulator (e.g. TPS54360DDAR or TPS54260DGQR) configured for 9.0V output."
+    },
+    {
+      "id": "PWR-02",
+      "severity": "CRITICAL",
+      "component": "D4 (SS14)",
+      "issue": "1A Schottky diode sits in series with the 3.5A +5V_BUCK output rail feeding +5V peripherals and dual 3.3V LDOs.",
+      "fix": "Upgrade D4 to at least 3A (SS34/SS36 in correct footprint) or 5A (SS54), or use a low-loss ideal diode/PMOS OR-ing circuit."
+    },
+    {
+      "id": "PWR-03",
+      "severity": "HIGH",
+      "component": "D1 (SMBJ30A), D2 (SS36), D3 (SS34)",
+      "issue": "DroneLib:D_TVS and DroneLib:D_SCH default footprint is Diode_SMD:D_SMA (DO-214AC). SMBJ30A is DO-214AA (SMB), and SS34/SS36 are typically DO-214AB (SMC) or SMB.",
+      "fix": "Assign exact package footprints per instance: D1 -> Diode_SMD:D_SMB; D2, D3 -> Diode_SMD:D_SMC (or D_SMB matching exact MPN)."
+    },
+    {
+      "id": "PWR-04",
+      "severity": "HIGH",
+      "component": "U2 (R10 EN pull-up)",
+      "issue": "R10 (100k) pulls EN directly from +VBAT (25.2V) with no lower divider resistor to GND.",
+      "fix": "Add lower EN/UVLO resistor (e.g., 22k) from EN to GND so V_EN stays safely below the EN max voltage rating (or replace U2 with TPS54360 with 100k/22k divider)."
+    },
+    {
+      "id": "PWR-05",
+      "severity": "MEDIUM",
+      "component": "U3, U4 (AP2112K-3.3)",
+      "issue": "Missing local input decoupling capacitors on VIN pins of both LDOs.",
+      "fix": "Add 1uF-10uF X5R/X7R ceramic capacitor right at VIN-GND of U3 and U4 (datasheet recommends CIN = 1.0uF min)."
+    },
+    {
+      "id": "PWR-06",
+      "severity": "MEDIUM",
+      "component": "C13 (9V buck output cap) & D3 (SS34)",
+      "issue": "C13 is rated 16V on a 9V rail (excessive DC bias derating); D3 is 40V on 6S LiPo (tight ringing margin).",
+      "fix": "Upgrade C13 to 2x 22uF/25V X5R/X7R ceramic and upgrade D3 to SS36 (60V, 3A)."
+    },
+    {
+      "id": "PWR-07",
+      "severity": "LOW",
+      "component": "U1 & U2 COMP networks; L1 current; ADC_VBAT",
+      "issue": "Missing high-frequency pole capacitors on COMP pins (R4+C5, R9+C12); L1 rated 4A vs ~3.84A peak; missing filter cap on ADC_VBAT (R12=180k/R13=10k gives 1.33V at 25.2V, 62.7V full scale).",
+      "fix": "Add 33pF-100pF Cpole across COMP-GND on both bucks; specify L1 Isat >= 4.5A-5A; add 100nF anti-aliasing cap on ADC_VBAT (and optionally change R12 to 100k for better 6S resolution: 2.29V at 25.2V)."
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "audit_agent": "Agent-Comms-ESC",
+  "scope": [
+    "motor_esc.kicad_sch (Sheet 6)",
+    "ports_comm.kicad_sch (Sheet 8)"
+  ],
+  "components": {
+    "TJA1051T_3_1J": {
+      "manufacturer": "NXP Semiconductors",
+      "package": "SOIC-8 (SOT96-1)",
+      "description": "High-speed CAN / CAN FD transceiver (up to 5 Mbit/s, ISO 11898-2) with 3.3V VIO",
+      "supply": {
+        "VCC_pin3": "4.5V to 5.5V (nominal 5.0V)",
+        "VIO_pin5": "2.8V to 5.5V (connect to 3.3V for direct STM32H743 I/O compatibility)"
+      },
+      "pins": {
+        "1": { "name": "TXD", "type": "input", "notes": "Transmit data input from MCU FDCAN_TX (internally pulled up to VIO)" },
+        "2": { "name": "GND", "type": "power", "notes": "Ground" },
+        "3": { "name": "VCC", "type": "power", "notes": "5V transceiver supply voltage (4.5-5.5V); add 100nF decoupling cap" },
+        "4": { "name": "RXD", "type": "output", "notes": "Receive data output to MCU FDCAN_RX (referenced to VIO)" },
+        "5": { "name": "VIO", "type": "power", "notes": "I/O level adapter supply (tie to 3.3V on /3 variant; n.c. on base variant, EN on /E variant)" },
+        "6": { "name": "CANL", "type": "bus_io", "notes": "LOW-level CAN differential bus line" },
+        "7": { "name": "CANH", "type": "bus_io", "notes": "HIGH-level CAN differential bus line" },
+        "8": { "name": "S", "type": "input", "notes": "Silent mode control input: LOW = Normal mode (TX+RX enabled); HIGH = Silent mode (TX disabled, RX active)" }
+      },
+      "s_pin_mode": {
+        "LOW": "Normal mode (transmitter and receiver active)",
+        "HIGH": "Silent mode (transmitter disabled, bus pins recessive, receiver active)",
+        "recommendation": "Tie pin 8 (S) to GND for always-on Normal mode, or drive from an MCU GPIO with a weak pull-down for software-controlled Silent mode."
+      },
+      "termination": "120 ohm resistor between CANH (pin 7) and CANL (pin 6) at the two physical ends of the CAN bus (recommend solder-jumper or DNP/optional footprint if board may sit mid-bus)."
+    },
+    "W25Q128JVSIQ": {
+      "manufacturer": "Winbond Electronics",
+      "package": "SOIC-8 208-mil (Package Code S)",
+      "description": "128 Mbit (16 MB) 3V Serial NOR Flash with Dual/Quad SPI [DNP]",
+      "supply": "2.7V to 3.6V (nominal 3.3V; 100nF decoupling cap close to pin 8)",
+      "pins": {
+        "1": { "name": "/CS", "type": "input", "notes": "Chip Select input (active LOW)" },
+        "2": { "name": "DO (IO1)", "type": "io", "notes": "Serial Data Output / MISO (IO1 in Dual/Quad SPI)" },
+        "3": { "name": "/WP (IO2)", "type": "io", "notes": "Write Protect input (active LOW; IO2 in Quad SPI; tie/pull up to 3.3V if unused in standard SPI)" },
+        "4": { "name": "GND", "type": "power", "notes": "Ground" },
+        "5": { "name": "DI (IO0)", "type": "io", "notes": "Serial Data Input / MOSI (IO0 in Dual/Quad SPI)" },
+        "6": { "name": "CLK", "type": "input", "notes": "Serial Clock input / SCK (up to 133 MHz)" },
+        "7": { "name": "/HOLD (IO3)", "type": "io", "notes": "Hold input (active LOW; IO3 in Quad SPI; tie/pull up to 3.3V if unused in standard SPI; hardware /RESET is only on SOIC-16/TFBGA)" },
+        "8": { "name": "VCC", "type": "power", "notes": "3.3V supply voltage (2.7-3.6V)" }
+      },
+      "notes": [
+        "100,000 erase/program cycles, >20-year data retention, 4KB uniform sectors / 256-byte pages.",
+        "Do NOT connect to 5V logic or supply."
+      ]
+    },
+    "microSD_4bit_SDMMC": {
+      "standard": "SD Physical Layer Specification (microSD 8-contact + mechanical CD/shield)",
+      "mode": "4-bit SDMMC / SDIO",
+      "supply": "2.7V to 3.6V (nominal 3.3V; 100nF + bulk cap e.g. 4.7uF-10uF close to VDD)",
+      "pins": {
+        "1": { "name": "DAT2", "type": "io", "notes": "Data line 2 (bidirectional; external pull-up 10k-47k to 3.3V recommended)" },
+        "2": { "name": "CD/DAT3", "type": "io", "notes": "Card Detect / Data line 3 (used as DAT3 in 4-bit SDMMC mode; external pull-up)" },
+        "3": { "name": "CMD", "type": "io", "notes": "Command/Response line (bidirectional; external pull-up)" },
+        "4": { "name": "VDD", "type": "power", "notes": "3.3V power supply" },
+        "5": { "name": "CLK", "type": "input", "notes": "Clock input (from STM32 SDMMC_CK)" },
+        "6": { "name": "VSS", "type": "power", "notes": "Ground" },
+        "7": { "name": "DAT0", "type": "io", "notes": "Data line 0 (bidirectional; external pull-up)" },
+        "8": { "name": "DAT1", "type": "io", "notes": "Data line 1 (bidirectional; external pull-up)" },
+        "CD": { "name": "CARD_DETECT", "type": "switch", "notes": "Mechanical card-detect switch (socket-dependent pin number; typically shorts to GND/VSS when inserted or removed)" },
+        "SHIELD": { "name": "SHIELD/GND", "type": "mechanical_gnd", "notes": "Metal shell tabs (tie to GND)" }
+      },
+      "notes": [
+        "Strictly 3.3V logic; do not apply 5V.",
+        "Keep SDMMC traces length-matched and short with continuous GND reference plane."
+      ]
+    },
+    "DJI_O3_O4_Walksnail_6pin": {
+      "connector_note": "CRITICAL: The DJI O3/O4 Air Unit end uses a 6-pin JST-SH (1.0mm pitch) connector, NOT JST-GH (1.25mm). Many FCs (e.g., Holybro Kakute H7) use JST-GH 1.25mm on the FC side with an adapter cable. Verify actual header pitch and pin-1 orientation against the intended harness.",
+      "dji_o3_o4_pinout": {
+        "1": { "name": "VBAT / PWR", "wire_color": "Red", "notes": "O3 / O4 Pro: 7.4V-26.4V (2S-6S). O4 Lite: 3.7V-13.2V (do NOT feed 6S directly to O4 Lite)." },
+        "2": { "name": "GND / PWR_GND", "wire_color": "Black", "notes": "Power ground" },
+        "3": { "name": "UART_RX", "wire_color": "White", "notes": "Air Unit RX -> connect to FC UART_TX (3.3V MSP/DisplayPort OSD)" },
+        "4": { "name": "UART_TX", "wire_color": "Gray", "notes": "Air Unit TX -> connect to FC UART_RX (3.3V MSP/DisplayPort OSD)" },
+        "5": { "name": "SBUS / DJI_HDL (or SIGNAL_GND)", "wire_color": "Yellow", "notes": "Verify harness: most FPV guides list Pin 5 = SBUS (Yellow) and Pin 6 = SIGNAL_GND (Brown); some third-party pinout tables swap 5 and 6." },
+        "6": { "name": "SIGNAL_GND (or DJI_HDL)", "wire_color": "Brown", "notes": "Optional signal ground (or SBUS on swapped tables). Disconnect if using an external ELRS/CRSF receiver on the same UART." }
+      },
+      "walksnail_note": "Walksnail Avatar HD Pro/V2 VTX uses a 4-pin JST 1.0mm power/UART connector (VBAT 6V-25.2V, GND, RX, TX) rather than a 6-pin DJI connector (its 6-pin JST 0.8mm port is USB only)."
+    },
+    "ESC_4in1_8pin_JST_SH": {
+      "connector": "8-pin JST-SH 1.0mm pitch",
+      "warning": "There is NO single universal pin order across all 4-in-1 ESC manufacturers. Always verify Pin 1 (VBAT vs GND) and repin the cable harness before connecting power.",
+      "common_reference_order_ardupilot_ark": {
+        "1": { "name": "VBAT", "notes": "Battery voltage sense / FC power tap" },
+        "2": { "name": "CURR", "notes": "Analog current sensor output (0-3.3V)" },
+        "3": { "name": "TLM", "notes": "Serial ESC telemetry (connects to FC UART RX)" },
+        "4": { "name": "M1", "notes": "Motor 1 DShot/PWM signal" },
+        "5": { "name": "M2", "notes": "Motor 2 DShot/PWM signal" },
+        "6": { "name": "M3", "notes": "Motor 3 DShot/PWM signal" },
+        "7": { "name": "M4", "notes": "Motor 4 DShot/PWM signal" },
+        "8": { "name": "GND", "notes": "Ground" }
+      },
+      "alternate_orders_seen": [
+        "Some Betaflight/Matek/SpeedyBee stacks use GND/VBAT/CURR/TLM/M1-M4 or reversed 8..1 ordering.",
+        "Confirm silkscreen labels on the mating 4-in-1 ESC before powering up."
+      ]
+    },
+    "Pixhawk_GPS_6pin_JST_GH": {
+      "connector": "6-pin JST-GH 1.25mm pitch (GHR-06V-S / BM06B-GHS-TBT)",
+      "standard": "Pixhawk / Dronecode / ArduPilot Connector Standard",
+      "pins": {
+        "1": { "name": "VCC", "wire_color": "Red", "voltage": "+5V", "notes": "5V GPS+Compass module power" },
+        "2": { "name": "TX", "voltage": "+3.3V", "notes": "FC UART TX -> connects to GPS RX" },
+        "3": { "name": "RX", "voltage": "+3.3V", "notes": "FC UART RX <- connects to GPS TX" },
+        "4": { "name": "SCL", "voltage": "+3.3V", "notes": "I2C Clock (external compass)" },
+        "5": { "name": "SDA", "voltage": "+3.3V", "notes": "I2C Data (external compass)" },
+        "6": { "name": "GND", "voltage": "0V", "notes": "Ground" }
+      },
+      "notes": [
+        "Full 10-pin Pixhawk GPS1 ports extend this with safety switch, safety LED, 3.3V, buzzer-, and GND."
+      ]
+    },
+    "Pixhawk_DroneCAN_4pin_JST_GH": {
+      "connector": "4-pin JST-GH 1.25mm pitch (GHR-04V-S / BM04B-GHS-TBT)",
+      "standard": "Pixhawk / Dronecode / ArduPilot DroneCAN Standard",
+      "pins": {
+        "1": { "name": "VCC", "wire_color": "Red", "voltage": "+5V", "notes": "5V bus power (use only one 5V source on the bus to avoid backfeeding)" },
+        "2": { "name": "CAN_H", "voltage": "differential", "notes": "CAN High line (connects to TJA1051 pin 7)" },
+        "3": { "name": "CAN_L", "voltage": "differential", "notes": "CAN Low line (connects to TJA1051 pin 6)" },
+        "4": { "name": "GND", "voltage": "0V", "notes": "Ground" }
+      },
+      "termination": "120 ohm termination required at both physical ends of the CAN bus."
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "component": "STM32H743VIT6",
+  "package": "LQFP-100 (14x14 mm, 0.5 mm pitch)",
+  "footprint": "Package_QFP:LQFP-100_14x14mm_P0.5mm",
+  "references": [
+    "STMicroelectronics DS12110 Rev 11 (STM32H742xI/G, STM32H743xI/G)",
+    "STMicroelectronics AN4938 Rev 7 (Hardware development guide)",
+    "STMicroelectronics RM0433 (Reference manual)",
+    "STMicroelectronics DS4260 Rev 7 (USBLC6-2)"
+  ],
+  "summary": {
+    "logical_af_conflicts": 0,
+    "logical_duplicate_pins": 0,
+    "critical_schematic_errors": 2,
+    "advisory_warnings": 4,
+    "verdict": "FAIL_NETLIST_CRITICAL — Logical pin/AF assignments are 100% valid on STM32H743VIT6, but generate_drone_fc.py uses sequential placeholder pin numbers (1..70) instead of real LQFP-100 physical pin numbers (1..100), and omits VREF+ (pin 20) plus 4x VDD and 4x VSS pins. USBLC6-2SC6 (U6) pinout 1-6 is CORRECT."
+  },
+  "critical_findings": [
+    {
+      "id": "MCU-CRIT-01",
+      "severity": "CRITICAL",
+      "sheets": ["mcu_core.kicad_sch", "mcu_io.kicad_sch"],
+      "description": "All four split symbols U5A..U5D (MCU_PWR, MCU_CTRL, MCU_BUS, MCU_IO) in generate_drone_fc.py use arbitrary sequential placeholder pin numbers (1..70) instead of real STM32H743VIT6 LQFP-100 physical pin numbers (1..100). A PCB laid out from this netlist will be completely non-functional."
+    },
+    {
+      "id": "MCU-CRIT-02",
+      "severity": "CRITICAL",
+      "sheets": ["mcu_core.kicad_sch"],
+      "description": "MCU_PWR (U5A) omits VREF+ (pin 20) entirely, and only includes 1x VDD and 1x VSS instead of all 5x VDD (pins 11, 27, 50, 75, 100) and 5x VSS (pins 10, 26, 49, 74, 99). Every VDD/VSS pair requires a local 100 nF ceramic decoupling cap plus bulk 4.7 uF; VREF+ must be tied to VDDA (or filtered/buffered <= VDDA) with local decoupling."
+    }
+  ],
+  "advisory_warnings": [
+    {
+      "id": "MCU-WARN-01",
+      "severity": "WARNING",
+      "pins": ["PC15 (pin 9)", "PC13 (pin 7)"],
+      "description": "PC13 and PC15 are supplied through the backup-domain power switch. ST limits them to 3 mA max sink, max 2 MHz switching speed, and 30 pF max load (must not source current). Low-speed SPI chip-selects (IMU1_CS on PC15, IMU2_CS on PC13) work with external pull-ups into CMOS inputs, but consider moving IMU1_CS/IMU2_CS to standard VDD-domain GPIOs (e.g., PE0/PE1 or PD3/PD4) if fast CS toggling or higher drive is desired."
+    },
+    {
+      "id": "MCU-WARN-02",
+      "severity": "WARNING",
+      "pins": ["PB3 (pin 89)", "PB4 (pin 90)"],
+      "description": "PB3 (JTDO/TRACESWO) and PB4 (NJTRST) default to JTAG alternate functions after reset. Firmware must reconfigure them to AF6 (SPI3_SCK / SPI3_MISO). SWD (PA13/PA14) remains unaffected."
+    },
+    {
+      "id": "MCU-WARN-03",
+      "severity": "WARNING",
+      "pins": ["VDD (pins 11, 27, 50, 75, 100)"],
+      "description": "LQFP-100 does not bond VDD33USB, VDD50USB, or PDR_ON. PDR_ON is internally tied to VDD (min VDD = 1.71 V). Because USB OTG_FS is used (PA11/PA12), VDD must be regulated between 3.0 V and 3.6 V (nominal +3.3 V satisfies this)."
+    },
+    {
+      "id": "MCU-WARN-04",
+      "severity": "WARNING",
+      "pins": ["VCAP1 (pin 48)", "VCAP2 (pin 73)"],
+      "description": "In internal LDO mode, each VCAP pin requires a dedicated 2.2 uF low-ESR ceramic capacitor (ESR < 100 mOhm) with a very short return path to its adjacent VSS pin (pin 49 for VCAP1, pin 74 for VCAP2). Do not power external loads from VCAP."
+    }
+  ],
+  "power_clock_boot_reset": {
+    "VDD": { "lqfp100_pins": [11, 27, 50, 75, 100], "schematic_pin_used": "65", "status": "WRONG_PIN_AND_INCOMPLETE", "notes": "5 physical pins; all must be connected to +3.3V with 100 nF each + 4.7 uF bulk. Must be 3.0-3.6V for internal USB FS transceiver." },
+    "VSS": { "lqfp100_pins": [10, 26, 49, 74, 99], "schematic_pin_used": "67", "status": "WRONG_PIN_AND_INCOMPLETE", "notes": "5 physical pins; all must connect to solid GND plane." },
+    "VDDA": { "lqfp100_pins": [21], "schematic_pin_used": "66", "status": "WRONG_PIN_NUMBER", "notes": "Analog supply. Filter from +3.3V (ferrite bead + 100 nF + 1 uF)." },
+    "VREF+": { "lqfp100_pins": [20], "schematic_pin_used": null, "status": "MISSING", "notes": "ADC/DAC reference input. Must be connected to VDDA (or external reference <= VDDA) with 100 nF + 1 uF decoupling." },
+    "VSSA": { "lqfp100_pins": [19], "schematic_pin_used": "68", "status": "WRONG_PIN_NUMBER", "notes": "Analog ground. Join to low-noise GND plane near MCU." },
+    "VBAT": { "lqfp100_pins": [6], "schematic_pin_used": "64", "status": "WRONG_PIN_NUMBER", "notes": "Backup-domain supply. Tie to +3.3V (VDD) if no coin cell/supercap, decouple locally." },
+    "VCAP1": { "lqfp100_pins": [48], "schematic_pin_used": "62", "status": "WRONG_PIN_NUMBER", "notes": "Internal LDO core output. 2.2 uF low-ESR ceramic to VSS (pin 49)." },
+    "VCAP2": { "lqfp100_pins": [73], "schematic_pin_used": "63", "status": "WRONG_PIN_NUMBER", "notes": "Internal LDO core output. 2.2 uF low-ESR ceramic to VSS (pin 74)." },
+    "PH0_OSC_IN": { "lqfp100_pins": [12], "schematic_pin_used": "1", "status": "WRONG_PIN_NUMBER", "af": "HSE OSC_IN", "notes": "8-48 MHz crystal input." },
+    "PH1_OSC_OUT": { "lqfp100_pins": [13], "schematic_pin_used": "2", "status": "WRONG_PIN_NUMBER", "af": "HSE OSC_OUT", "notes": "8-48 MHz crystal output." },
+    "NRST": { "lqfp100_pins": [14], "schematic_pin_used": "3", "status": "WRONG_PIN_NUMBER", "notes": "Active-low reset. Add 100 nF to GND; expose on SWD header." },
+    "BOOT0": { "lqfp100_pins": [94], "schematic_pin_used": "4", "status": "WRONG_PIN_NUMBER", "notes": "Boot-mode strap input. 10k pull-down to GND, pushbutton to +3.3V for DFU." }
+  },
+  "signals": [
+    { "group": "USB_SWD", "mcu_pin": "PA11", "lqfp100_pin": 70, "signal": "USB_DM", "schematic_pin_used": "6", "af": "AF10 (OTG_FS_DM)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "USB FS D-, route as 90 ohm diff pair with PA12." },
+    { "group": "USB_SWD", "mcu_pin": "PA12", "lqfp100_pin": 71, "signal": "USB_DP", "schematic_pin_used": "5", "af": "AF10 (OTG_FS_DP)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "USB FS D+, route as 90 ohm diff pair with PA11." },
+    { "group": "USB_SWD", "mcu_pin": "PA13", "lqfp100_pin": 72, "signal": "SWDIO", "schematic_pin_used": "7", "af": "AF0 (JTMS-SWDIO)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "SWD data after reset." },
+    { "group": "USB_SWD", "mcu_pin": "PA14", "lqfp100_pin": 76, "signal": "SWCLK", "schematic_pin_used": "8", "af": "AF0 (JTCK-SWCLK)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "SWD clock after reset." },
+
+    { "group": "ADC", "mcu_pin": "PC0", "lqfp100_pin": 15, "signal": "ADC_VBAT", "schematic_pin_used": "11", "af": "Analog (ADC123_INP10)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "Battery voltage divider input (0-3.3V)." },
+    { "group": "ADC", "mcu_pin": "PC1", "lqfp100_pin": 16, "signal": "ADC_CURR", "schematic_pin_used": "12", "af": "Analog (ADC123_INP11)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "Current sense input (0-3.3V)." },
+
+    { "group": "GPIO", "mcu_pin": "PE2", "lqfp100_pin": 1, "signal": "BUZZER_EN", "schematic_pin_used": "19", "af": "GPIO_OUT", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "Drives 2N7002 gate via 1k resistor." },
+    { "group": "GPIO", "mcu_pin": "PE3", "lqfp100_pin": 2, "signal": "STAT_LED", "schematic_pin_used": "17", "af": "GPIO_OUT", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "Status LED output." },
+    { "group": "GPIO", "mcu_pin": "PE4", "lqfp100_pin": 3, "signal": "ACT_LED", "schematic_pin_used": "18", "af": "GPIO_OUT", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "Activity LED output." },
+    { "group": "GPIO", "mcu_pin": "PA8", "lqfp100_pin": 67, "signal": "LED_DATA", "schematic_pin_used": "20", "af": "GPIO_OUT / AF1 (TIM1_CH1)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "WS2812 LED strip data (supports TIM1_CH1 DMA)." },
+    { "group": "GPIO", "mcu_pin": "PE10", "lqfp100_pin": 40, "signal": "VTX_PWR_EN", "schematic_pin_used": "69", "af": "GPIO_OUT", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "VTX power switch enable." },
+    { "group": "GPIO", "mcu_pin": "PE11", "lqfp100_pin": 41, "signal": "CAM_SW", "schematic_pin_used": "70", "af": "GPIO_OUT", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "Camera mux switch control." },
+
+    { "group": "SPI1_IMU1", "mcu_pin": "PA5", "lqfp100_pin": 29, "signal": "SPI1_SCK", "schematic_pin_used": "21", "af": "AF5 (SPI1_SCK)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "SPI1_IMU1", "mcu_pin": "PA6", "lqfp100_pin": 30, "signal": "SPI1_MISO", "schematic_pin_used": "22", "af": "AF5 (SPI1_MISO)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "SPI1_IMU1", "mcu_pin": "PD7", "lqfp100_pin": 88, "signal": "SPI1_MOSI", "schematic_pin_used": "23", "af": "AF5 (SPI1_MOSI)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "SPI1_IMU1", "mcu_pin": "PC15", "lqfp100_pin": 9, "signal": "IMU1_CS", "schematic_pin_used": "24", "af": "GPIO_OUT", "status": "VALID_AF_WRONG_PIN_NUM_WITH_WARNING", "notes": "Backup-domain pin: max 3 mA sink, max 2 MHz, 30 pF load." },
+    { "group": "SPI1_IMU1", "mcu_pin": "PC4", "lqfp100_pin": 32, "signal": "IMU1_INT", "schematic_pin_used": "25", "af": "GPIO_EXTI4", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+
+    { "group": "SPI2_OSD", "mcu_pin": "PB13", "lqfp100_pin": 52, "signal": "SPI2_SCK", "schematic_pin_used": "26", "af": "AF5 (SPI2_SCK)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "SPI2_OSD", "mcu_pin": "PB14", "lqfp100_pin": 53, "signal": "SPI2_MISO", "schematic_pin_used": "27", "af": "AF5 (SPI2_MISO)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "SPI2_OSD", "mcu_pin": "PB15", "lqfp100_pin": 54, "signal": "SPI2_MOSI", "schematic_pin_used": "28", "af": "AF5 (SPI2_MOSI)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "SPI2_OSD", "mcu_pin": "PB12", "lqfp100_pin": 51, "signal": "OSD_CS", "schematic_pin_used": "29", "af": "GPIO_OUT / AF5 (SPI2_NSS)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "Use software CS (GPIO_OUT)." },
+
+    { "group": "SPI3_IMU2_FLASH", "mcu_pin": "PB3", "lqfp100_pin": 89, "signal": "SPI3_SCK", "schematic_pin_used": "30", "af": "AF6 (SPI3_SCK)", "status": "VALID_AF_WRONG_PIN_NUM_WITH_WARNING", "notes": "Defaults to JTDO/TRACESWO after reset; reconfig to AF6." },
+    { "group": "SPI3_IMU2_FLASH", "mcu_pin": "PB4", "lqfp100_pin": 90, "signal": "SPI3_MISO", "schematic_pin_used": "31", "af": "AF6 (SPI3_MISO)", "status": "VALID_AF_WRONG_PIN_NUM_WITH_WARNING", "notes": "Defaults to NJTRST after reset; reconfig to AF6." },
+    { "group": "SPI3_IMU2_FLASH", "mcu_pin": "PB5", "lqfp100_pin": 91, "signal": "SPI3_MOSI", "schematic_pin_used": "32", "af": "AF7 (SPI3_MOSI)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "On STM32H743, PB5 SPI3_MOSI is AF7 (note: AF6 is SPI3_MISO/other on some families; verify AF7 in CubeMX/RM0433)." },
+    { "group": "SPI3_IMU2_FLASH", "mcu_pin": "PC13", "lqfp100_pin": 7, "signal": "IMU2_CS", "schematic_pin_used": "33", "af": "GPIO_OUT", "status": "VALID_AF_WRONG_PIN_NUM_WITH_WARNING", "notes": "Backup-domain pin: max 3 mA sink, max 2 MHz, 30 pF load." },
+    { "group": "SPI3_IMU2_FLASH", "mcu_pin": "PC5", "lqfp100_pin": 33, "signal": "IMU2_INT", "schematic_pin_used": "34", "af": "GPIO_EXTI5", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "SPI3_IMU2_FLASH", "mcu_pin": "PD15", "lqfp100_pin": 62, "signal": "FLASH_CS", "schematic_pin_used": "35", "af": "GPIO_OUT", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+
+    { "group": "I2C1", "mcu_pin": "PB6", "lqfp100_pin": 92, "signal": "I2C1_SCL", "schematic_pin_used": "13", "af": "AF4 (I2C1_SCL)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "Requires external pull-up resistor." },
+    { "group": "I2C1", "mcu_pin": "PB7", "lqfp100_pin": 93, "signal": "I2C1_SDA", "schematic_pin_used": "14", "af": "AF4 (I2C1_SDA)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "Requires external pull-up resistor." },
+
+    { "group": "I2C2", "mcu_pin": "PB10", "lqfp100_pin": 46, "signal": "I2C2_SCL", "schematic_pin_used": "15", "af": "AF4 (I2C2_SCL)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "Requires external pull-up resistor." },
+    { "group": "I2C2", "mcu_pin": "PB11", "lqfp100_pin": 47, "signal": "I2C2_SDA", "schematic_pin_used": "16", "af": "AF4 (I2C2_SDA)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "Requires external pull-up resistor." },
+
+    { "group": "FDCAN1", "mcu_pin": "PD0", "lqfp100_pin": 81, "signal": "CAN1_RX", "schematic_pin_used": "9", "af": "AF9 (FDCAN1_RX)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "Requires external CAN transceiver." },
+    { "group": "FDCAN1", "mcu_pin": "PD1", "lqfp100_pin": 82, "signal": "CAN1_TX", "schematic_pin_used": "10", "af": "AF9 (FDCAN1_TX)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "Requires external CAN transceiver." },
+
+    { "group": "SDMMC1", "mcu_pin": "PC12", "lqfp100_pin": 80, "signal": "SD_CLK", "schematic_pin_used": "48", "af": "AF12 (SDMMC1_CK)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "SDMMC1", "mcu_pin": "PD2", "lqfp100_pin": 83, "signal": "SD_CMD", "schematic_pin_used": "49", "af": "AF12 (SDMMC1_CMD)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "SDMMC1", "mcu_pin": "PC8", "lqfp100_pin": 65, "signal": "SD_D0", "schematic_pin_used": "50", "af": "AF12 (SDMMC1_D0)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "SDMMC1", "mcu_pin": "PC9", "lqfp100_pin": 66, "signal": "SD_D1", "schematic_pin_used": "51", "af": "AF12 (SDMMC1_D1)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "SDMMC1", "mcu_pin": "PC10", "lqfp100_pin": 78, "signal": "SD_D2", "schematic_pin_used": "52", "af": "AF12 (SDMMC1_D2)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "SDMMC1", "mcu_pin": "PC11", "lqfp100_pin": 79, "signal": "SD_D3", "schematic_pin_used": "53", "af": "AF12 (SDMMC1_D3)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+
+    { "group": "UART", "mcu_pin": "PA9", "lqfp100_pin": 68, "signal": "UART1_TX", "schematic_pin_used": "36", "af": "AF7 (USART1_TX)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "UART", "mcu_pin": "PA10", "lqfp100_pin": 69, "signal": "UART1_RX", "schematic_pin_used": "37", "af": "AF7 (USART1_RX)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "UART", "mcu_pin": "PD5", "lqfp100_pin": 86, "signal": "UART2_TX", "schematic_pin_used": "38", "af": "AF7 (USART2_TX)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "UART", "mcu_pin": "PD6", "lqfp100_pin": 87, "signal": "UART2_RX", "schematic_pin_used": "39", "af": "AF7 (USART2_RX)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "UART", "mcu_pin": "PD8", "lqfp100_pin": 55, "signal": "UART3_TX", "schematic_pin_used": "40", "af": "AF7 (USART3_TX)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "UART", "mcu_pin": "PD9", "lqfp100_pin": 56, "signal": "UART3_RX", "schematic_pin_used": "41", "af": "AF7 (USART3_RX)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "UART", "mcu_pin": "PB8", "lqfp100_pin": 95, "signal": "UART4_RX", "schematic_pin_used": "42", "af": "AF8 (UART4_RX)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "UART", "mcu_pin": "PB9", "lqfp100_pin": 96, "signal": "UART4_TX", "schematic_pin_used": "43", "af": "AF8 (UART4_TX)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "UART", "mcu_pin": "PC6", "lqfp100_pin": 63, "signal": "UART6_TX", "schematic_pin_used": "44", "af": "AF7 (USART6_TX)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "UART", "mcu_pin": "PC7", "lqfp100_pin": 64, "signal": "UART6_RX", "schematic_pin_used": "45", "af": "AF7 (USART6_RX)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "UART", "mcu_pin": "PE8", "lqfp100_pin": 38, "signal": "UART7_TX", "schematic_pin_used": "46", "af": "AF7 (UART7_TX)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "UART", "mcu_pin": "PE7", "lqfp100_pin": 37, "signal": "UART7_RX", "schematic_pin_used": "47", "af": "AF7 (UART7_RX)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+
+    { "group": "TIM_MOTORS", "mcu_pin": "PB0", "lqfp100_pin": 34, "signal": "M1_TIM3CH3", "schematic_pin_used": "54", "af": "AF2 (TIM3_CH3)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "TIM_MOTORS", "mcu_pin": "PB1", "lqfp100_pin": 35, "signal": "M2_TIM3CH4", "schematic_pin_used": "55", "af": "AF2 (TIM3_CH4)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "TIM_MOTORS", "mcu_pin": "PA0", "lqfp100_pin": 22, "signal": "M3_TIM5CH1", "schematic_pin_used": "56", "af": "AF2 (TIM5_CH1)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "TIM_MOTORS", "mcu_pin": "PA1", "lqfp100_pin": 23, "signal": "M4_TIM5CH2", "schematic_pin_used": "57", "af": "AF2 (TIM5_CH2)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "TIM_MOTORS", "mcu_pin": "PA2", "lqfp100_pin": 24, "signal": "M5_TIM5CH3", "schematic_pin_used": "58", "af": "AF2 (TIM5_CH3)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "TIM_MOTORS", "mcu_pin": "PA3", "lqfp100_pin": 25, "signal": "M6_TIM5CH4", "schematic_pin_used": "59", "af": "AF2 (TIM5_CH4)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "TIM_MOTORS", "mcu_pin": "PD12", "lqfp100_pin": 59, "signal": "M7_TIM4CH1", "schematic_pin_used": "60", "af": "AF2 (TIM4_CH1)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" },
+    { "group": "TIM_MOTORS", "mcu_pin": "PD13", "lqfp100_pin": 60, "signal": "M8_TIM4CH2", "schematic_pin_used": "61", "af": "AF2 (TIM4_CH2)", "status": "VALID_AF_WRONG_PIN_NUM", "notes": "" }
+  ],
+  "usblc6_2sc6": {
+    "package": "SOT-23-6L",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+    "reference": "STMicroelectronics USBLC6-2 DS4260 Rev 7",
+    "status": "CORRECT",
+    "pins": {
+      "1": { "name": "I/O1", "connected_to": "J2 D+ (connector side)", "notes": "Internally common with pin 6." },
+      "2": { "name": "GND", "connected_to": "GND", "notes": "Low-inductance return to GND plane." },
+      "3": { "name": "I/O2", "connected_to": "J2 D- (connector side)", "notes": "Internally common with pin 4." },
+      "4": { "name": "I/O2", "connected_to": "USB_DM (MCU side)", "notes": "Internally common with pin 3." },
+      "5": { "name": "VBUS", "connected_to": "USB_VBUS (5V)", "notes": "Shared TVS clamp to GND (6V min breakdown)." },
+      "6": { "name": "I/O1", "connected_to": "USB_DP (MCU side)", "notes": "Internally common with pin 1." }
+    }
+  }
+}

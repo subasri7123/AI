@@ -1,0 +1,260 @@
+{
+  "audit_agent": "Agent-Sensors-Video",
+  "sheets_audited": [
+    {
+      "sheet_number": 5,
+      "file": "sensors.kicad_sch",
+      "components": ["U7 (ICM-42688-P)", "U8 (ICM-42688-P)", "U9 (BMP388)", "U10 (BMM150 [DNP])"]
+    },
+    {
+      "sheet_number": 7,
+      "file": "video_osd.kicad_sch",
+      "components": ["U11 (AT7456E)", "U14 (TS5A3159DBVR)", "Q2 (2N7002)", "Q3 (AO3401A)"]
+    }
+  ],
+  "components": {
+    "ICM-42688-P": {
+      "designators": ["U7", "U8"],
+      "sheet": 5,
+      "manufacturer": "TDK InvenSense",
+      "package": "LGA-14 (2.5 x 3.0 x 0.91 mm, 0.5 mm pitch)",
+      "datasheet_ref": "DS-000347 v1.6 (ICM-42688-P Datasheet)",
+      "current_symbol": "DroneLib:ICM42688P",
+      "current_footprint": "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y",
+      "pin_count": 14,
+      "mode": "4-wire SPI",
+      "pins": {
+        "1": { "name": "AP_SDO/AP_AD0", "type": "output/input", "spi4_func": "MISO (SDO)", "notes": "SPI serial data output in 4-wire SPI mode" },
+        "2": { "name": "RESV", "type": "passive", "spi4_func": "NC or GND", "notes": "Reserved; leave unconnected or tie to GND" },
+        "3": { "name": "RESV", "type": "passive", "spi4_func": "NC or GND", "notes": "Reserved; leave unconnected or tie to GND" },
+        "4": { "name": "INT1/INT", "type": "output", "spi4_func": "IMU_INT1", "notes": "Interrupt output 1" },
+        "5": { "name": "VDDIO", "type": "power_in", "spi4_func": "+3V3_SNS", "notes": "Digital I/O supply (1.71V-3.6V); bypass with 100nF to GND" },
+        "6": { "name": "GND", "type": "power_in", "spi4_func": "GND", "notes": "Ground" },
+        "7": { "name": "RESV", "type": "passive", "spi4_func": "NC or GND", "notes": "Reserved; leave unconnected or tie to GND" },
+        "8": { "name": "VDD", "type": "power_in", "spi4_func": "+3V3_SNS", "notes": "Core power supply (1.71V-3.6V); bypass with 100nF + 1uF/2.2uF to GND" },
+        "9": { "name": "INT2/FSYNC/CLKIN", "type": "bidirectional", "spi4_func": "NC (or GND)", "notes": "Interrupt 2 / FSYNC / external clock input; tie to GND or NC if unused" },
+        "10": { "name": "RESV", "type": "passive", "spi4_func": "NC or GND", "notes": "Reserved; leave unconnected or tie to GND" },
+        "11": { "name": "RESV", "type": "passive", "spi4_func": "NC or GND", "notes": "Reserved; leave unconnected or tie to GND" },
+        "12": { "name": "AP_CS", "type": "input", "spi4_func": "CS (active low)", "notes": "SPI chip select; pull/drive low for SPI, tie to VDDIO for I2C/I3C" },
+        "13": { "name": "AP_SCL/AP_SCLK", "type": "input", "spi4_func": "SCLK", "notes": "SPI clock" },
+        "14": { "name": "AP_SDA/AP_SDIO/AP_SDI", "type": "input", "spi4_func": "MOSI (SDI)", "notes": "SPI serial data input in 4-wire SPI mode" }
+      },
+      "strapping_and_decoupling": [
+        "4-wire SPI requires driving AP_CS (pin 12) from MCU CS line (active low). Pull-up 10k-100k to +3V3_SNS recommended to keep CS inactive during MCU reset.",
+        "VDD (pin 8) and VDDIO (pin 5) both connected to +3V3_SNS (1.71-3.6V). Place 100nF close to VDD and 100nF close to VDDIO, plus 1uF bulk.",
+        "RESV pins (2, 3, 7, 10, 11) must be left NC or tied to GND."
+      ],
+      "status": "CRITICAL_MISMATCH",
+      "corrections_needed": [
+        "Replace sequential placeholder pin numbers (1=SCLK, 2=MOSI/SDI, 3=CS, 4=MISO/SDO, 5=INT1, 6=VDD, 7=VDDIO, 8=GND) with exact LGA-14 physical pin numbers: 13=AP_SCL/AP_SCLK, 14=AP_SDA/AP_SDIO/AP_SDI, 12=AP_CS, 1=AP_SDO/AP_AD0, 4=INT1/INT, 8=VDD, 5=VDDIO, 6=GND.",
+        "Add missing pins 2, 3, 7, 10, 11 (RESV) and pin 9 (INT2/FSYNC/CLKIN) to the symbol and mark unused pins appropriately (NC or GND for RESV, NC for INT2).",
+        "Keep footprint Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y (matches 14-pad 2.5x3.0mm package)."
+      ]
+    },
+    "BMP388": {
+      "designators": ["U9"],
+      "sheet": 5,
+      "manufacturer": "Bosch Sensortec",
+      "package": "LGA-10 (2.0 x 2.0 mm, metal-lid)",
+      "datasheet_ref": "BST-BMP388-DS001",
+      "current_symbol": "DroneLib:BMP388",
+      "current_footprint": "Package_LGA:Bosch_LGA-10_2x2mm_P0.5mm",
+      "pin_count": 10,
+      "mode": "I2C (address 0x76)",
+      "pins": {
+        "1": { "name": "VDDIO", "type": "power_in", "i2c_func": "+3V3_SNS", "notes": "Digital I/O supply (1.2V-3.6V); bypass 100nF to VSS" },
+        "2": { "name": "SCK", "type": "input", "i2c_func": "I2C2_SCL", "notes": "I2C clock (external pull-up to VDDIO)" },
+        "3": { "name": "VSS", "type": "power_in", "i2c_func": "GND", "notes": "Ground" },
+        "4": { "name": "SDI", "type": "bidirectional", "i2c_func": "I2C2_SDA", "notes": "I2C data (external pull-up to VDDIO)" },
+        "5": { "name": "SDO", "type": "input", "i2c_func": "GND (addr 0x76)", "notes": "I2C address select: GND = 0x76, VDDIO = 0x77. Do NOT leave floating in I2C mode." },
+        "6": { "name": "CSB", "type": "input", "i2c_func": "+3V3_SNS (VDDIO)", "notes": "Protocol select: hold HIGH at VDDIO from power-up for I2C. Once driven low, I2C stays disabled until POR." },
+        "7": { "name": "INT", "type": "output", "i2c_func": "NC (optional IRQ)", "notes": "Interrupt output; leave unconnected if unused" },
+        "8": { "name": "VSS", "type": "power_in", "i2c_func": "GND", "notes": "Ground" },
+        "9": { "name": "VSS", "type": "power_in", "i2c_func": "GND", "notes": "Ground" },
+        "10": { "name": "VDD", "type": "power_in", "i2c_func": "+3V3_SNS", "notes": "Main sensor supply (1.65V-3.6V); bypass 100nF to VSS" }
+      },
+      "strapping_and_decoupling": [
+        "CSB (pin 6) tied directly to VDDIO (+3V3_SNS) selects I2C mode from power-on.",
+        "SDO (pin 5) tied directly to GND selects 7-bit I2C address 0x76 (matches schematic intent).",
+        "All three VSS pins (3, 8, 9) must connect to GND.",
+        "Add 100nF decoupling on both VDD (pin 10) and VDDIO (pin 1) close to the package (currently only one 100nF C40 is drawn on Sheet 5)."
+      ],
+      "status": "CRITICAL_MISMATCH",
+      "corrections_needed": [
+        "Replace sequential placeholder pin numbers (1=SCK/SCL, 2=SDI/SDA, 3=SDO, 4=CSB, 5=VDD, 6=VDDIO, 7=GND) with exact LGA-10 physical pin numbers: 1=VDDIO, 2=SCK, 3=VSS, 4=SDI, 5=SDO, 6=CSB, 7=INT, 8=VSS, 9=VSS, 10=VDD.",
+        "Connect all three VSS ground pins (3, 8, 9) to GND and mark INT (7) as NC if unused.",
+        "Keep SDO (5) -> GND for 0x76 and CSB (6) -> +3V3_SNS for I2C mode."
+      ]
+    },
+    "BMM150": {
+      "designators": ["U10"],
+      "sheet": 5,
+      "populated": false,
+      "dnp": true,
+      "manufacturer": "Bosch Sensortec",
+      "package": "WLCSP-12 (1.56 x 1.56 x 0.60 mm, 0.4 mm pitch)",
+      "datasheet_ref": "BST-BMM150-DS001 (Table 30 for I2C addresses)",
+      "current_symbol": "DroneLib:BMM150",
+      "current_footprint": "Package_CSP:WLCSP-12_1.56x1.56mm_P0.4mm",
+      "pin_count": 12,
+      "mode": "I2C (address 0x10)",
+      "pins": {
+        "A1": { "name": "PS", "type": "input", "i2c_func": "+3V3_SNS (VDDIO)", "notes": "Protocol select: HIGH (VDDIO) = I2C mode, LOW (GND) = SPI mode" },
+        "A3": { "name": "SCK", "type": "input", "i2c_func": "I2C2_SCL", "notes": "I2C clock / SPI clock" },
+        "A5": { "name": "CSB", "type": "input", "i2c_func": "GND (addr 0x10)", "notes": "I2C address select MSB (with SDO): GND/GND = 0x10, GND/VDDIO = 0x11, VDDIO/GND = 0x12, VDDIO/VDDIO = 0x13" },
+        "B2": { "name": "VDDIO", "type": "power_in", "i2c_func": "+3V3_SNS", "notes": "Digital I/O supply (1.2V-3.6V); bypass 100nF to GND" },
+        "B4": { "name": "SDI", "type": "bidirectional", "i2c_func": "I2C2_SDA", "notes": "I2C data / SPI MOSI" },
+        "C1": { "name": "SDO", "type": "input", "i2c_func": "GND (addr 0x10)", "notes": "I2C address select LSB (with CSB) / SPI MISO" },
+        "C5": { "name": "GND", "type": "power_in", "i2c_func": "GND", "notes": "Ground" },
+        "D2": { "name": "INT", "type": "output", "i2c_func": "NC (optional IRQ)", "notes": "Interrupt output" },
+        "D4": { "name": "DRDY", "type": "output", "i2c_func": "NC (optional)", "notes": "Data ready output" },
+        "E1": { "name": "GND", "type": "power_in", "i2c_func": "GND", "notes": "Ground" },
+        "E3": { "name": "GND", "type": "power_in", "i2c_func": "GND", "notes": "Ground" },
+        "E5": { "name": "VDD", "type": "power_in", "i2c_func": "+3V3_SNS", "notes": "Core supply (1.62V-3.6V); bypass 100nF to GND" }
+      },
+      "strapping_and_decoupling": [
+        "For I2C address 0x10: PS (A1) -> VDDIO (+3V3_SNS), CSB (A5) -> GND, SDO (C1) -> GND.",
+        "Recommended bypass capacitors: 100nF on VDD (E5) to GND and 100nF on VDDIO (B2) to GND (currently missing on Sheet 5).",
+        "Datasheet absolute rating warning: never drive SDI/SDO/SCK/CSB high when VDDIO is 0V (permanent damage)."
+      ],
+      "status": "CRITICAL_MISMATCH",
+      "corrections_needed": [
+        "Replace numeric placeholder pin numbers (1=SCK/SCL, 2=SDI/SDA, 3=SDO, 4=CSB, 5=PS, 6=VDD, 7=VDDIO, 8=GND) with exact WLCSP-12 ball designators: A1=PS, A3=SCK, A5=CSB, B2=VDDIO, B4=SDI, C1=SDO, C5=GND, D2=INT, D4=DRDY, E1=GND, E3=GND, E5=VDD.",
+        "Add missing GND balls (C5, E1, E3) and mark INT (D2) and DRDY (D4) as NC if unused.",
+        "Add 100nF decoupling caps for VDD (E5) and VDDIO (B2) (mark DNP alongside U10 if unpopulated)."
+      ]
+    },
+    "AT7456E": {
+      "designators": ["U11"],
+      "sheet": 7,
+      "manufacturer": "Zhongkewei (LCSC C82351)",
+      "package": "HTSSOP-28-EP (TSSOP-28-EP, 4.4 x 9.7 mm, 0.65 mm pitch + exposed pad)",
+      "datasheet_ref": "ZHONGKEWEI AT7456E Datasheet (pin-compatible with MAX7456)",
+      "current_symbol": "DroneLib:AT7456E",
+      "current_footprint": "Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm",
+      "pin_count": "28 + EP (29)",
+      "mode": "SPI mode, 27 MHz parallel crystal, CVBS 75-ohm VIN/VOUT",
+      "pins": {
+        "1": { "name": "NC", "type": "no_connect", "notes": "No connect" },
+        "2": { "name": "NC", "type": "no_connect", "notes": "No connect" },
+        "3": { "name": "DVDD", "type": "power_in", "notes": "Digital power input (3.15V-5.25V); bypass 0.1uF to DGND" },
+        "4": { "name": "DGND", "type": "power_in", "notes": "Digital ground" },
+        "5": { "name": "CLKIN", "type": "input", "notes": "27 MHz crystal terminal 1 (connect crystal between pin 5 CLKIN and pin 6 XFB), or external 27 MHz TTL clock input" },
+        "6": { "name": "XFB", "type": "passive", "notes": "27 MHz crystal terminal 2 (leave floating if CLKIN driven by external oscillator)" },
+        "7": { "name": "CLKOUT", "type": "output", "notes": "27 MHz logic clock output; leave NC if unused" },
+        "8": { "name": "CS#", "type": "input", "notes": "Active-low SPI chip select (OSD_CS)" },
+        "9": { "name": "SDIN", "type": "input", "notes": "SPI MOSI (sampled on rising edge of SCLK)" },
+        "10": { "name": "SCLK", "type": "input", "notes": "SPI clock (up to 10 MHz, 40-60% duty cycle)" },
+        "11": { "name": "SDOUT", "type": "tri_state", "notes": "SPI MISO (clocked out on falling edge of SCLK; Hi-Z when CS# high)" },
+        "12": { "name": "LOS", "type": "open_collector", "notes": "Loss-of-sync output (open-drain); 1k pull-up to DVDD if used, else NC" },
+        "13": { "name": "SYNC_IN", "type": "input", "notes": "External composite sync input; unused in normal CVBS auto-sync mode" },
+        "14": { "name": "NC", "type": "no_connect", "notes": "No connect" },
+        "15": { "name": "NC", "type": "no_connect", "notes": "No connect" },
+        "16": { "name": "NC", "type": "no_connect", "notes": "No connect" },
+        "17": { "name": "VSYNC#", "type": "open_collector", "notes": "Vertical sync output (open-drain); 1k pull-up to DVDD if used, else NC" },
+        "18": { "name": "HSYNC#", "type": "open_collector", "notes": "Horizontal sync output (open-drain); 1k pull-up to DVDD if used, else NC" },
+        "19": { "name": "RESET#", "type": "input", "notes": "Active-low hardware reset (min 1us pulse); pull up to DVDD (e.g. 10k) if not MCU-driven" },
+        "20": { "name": "AGND", "type": "power_in", "notes": "Analog ground" },
+        "21": { "name": "AVDD", "type": "power_in", "notes": "Analog power input; bypass 0.1uF to AGND" },
+        "22": { "name": "VIN", "type": "input", "notes": "PAL/NTSC CVBS input; AC-couple via 0.1uF series cap with 75-ohm termination to GND on camera side" },
+        "23": { "name": "PGND", "type": "power_in", "notes": "Video driver ground; single-point tie to AGND" },
+        "24": { "name": "PVDD", "type": "power_in", "notes": "Video driver power input; bypass 0.1uF to PGND" },
+        "25": { "name": "SAG", "type": "passive", "notes": "Sag correction input. If unused, MUST connect directly to VOUT (pin 26). If used, connect 47uF cap from SAG to AC-coupled output node (not to GND!)." },
+        "26": { "name": "VOUT", "type": "output", "notes": "CVBS video output; 75-ohm series source resistor (and 220uF AC coupling cap if using SAG correction)" },
+        "27": { "name": "NC", "type": "no_connect", "notes": "No connect" },
+        "28": { "name": "NC", "type": "no_connect", "notes": "No connect" },
+        "29": { "name": "EP", "type": "power_in", "notes": "Exposed thermal pad; internally connected to AGND. Solder to AGND plane." }
+      },
+      "strapping_and_decoupling": [
+        "Crystal Y2 (27 MHz) MUST connect across pin 5 (CLKIN) and pin 6 (XFB), NOT CLKOUT (pin 7).",
+        "0.1uF bypass capacitors required on DVDD (pin 3 to DGND), AVDD (pin 21 to AGND), and PVDD (pin 24 to PGND).",
+        "RESET# (pin 19) must be pulled HIGH to DVDD (e.g. 10k resistor) or driven by MCU; do not leave floating.",
+        "VIN (pin 22): 75-ohm termination resistor to GND before 0.1uF AC-coupling capacitor (matches current schematic R34/C48).",
+        "SAG (pin 25): do NOT place 220uF from SAG to GND. Either tie SAG (25) directly to VOUT (26) if SAG correction is unused, OR implement the datasheet dual-cap sag network (220uF on VOUT + 47uF on SAG meeting before 75-ohm R35).",
+        "EP (pin 29) must be connected to AGND plane.",
+        "Logic-level advisory: AT7456E powered at +5V with 3.3V STM32H743 SPI2 signals should be verified for VIH threshold margin (consider 3.3V supply if supported by chosen part, as LCSC C82351 specifies 3.15V-5.25V)."
+      ],
+      "status": "CRITICAL_MISMATCH",
+      "corrections_needed": [
+        "Replace sequential placeholder pin numbers (1..14) with full HTSSOP-28-EP physical pinout (1..28 + 29 EP).",
+        "Fix 27 MHz crystal Y2 connection: wire across CLKIN (pin 5) and XFB (pin 6), NOT CLKOUT (pin 7).",
+        "Add PGND (pin 23) and EP (pin 29) tied to AGND/GND.",
+        "Update footprint from Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm to an exposed-pad footprint (HTSSOP-28-EP / TSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP...) matching LCSC C82351.",
+        "Add 10k pull-up resistor on RESET# (pin 19) to +5V.",
+        "Add three local 0.1uF decoupling caps on DVDD (3), AVDD (21), and PVDD (24).",
+        "Fix C49 (220uF) on SAG (pin 25): currently shorted to GND; either tie SAG directly to VOUT or wire proper datasheet dual-cap SAG network before R35 (75R)."
+      ]
+    },
+    "TS5A3159DBVR": {
+      "designators": ["U14"],
+      "sheet": 7,
+      "manufacturer": "Texas Instruments",
+      "package": "SOT-23-6 (DBV)",
+      "datasheet_ref": "TI TS5A3159 Datasheet (SCDS174 Rev. D)",
+      "current_symbol": "DroneLib:SPDT_MUX",
+      "current_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pin_count": 6,
+      "mode": "SPDT analog video switch (dual-camera CAM1/CAM2)",
+      "pins": {
+        "1": { "name": "NO", "type": "bidirectional", "notes": "Normally open switch port (CAM1_IN). Connected to COM when IN = HIGH." },
+        "2": { "name": "GND", "type": "power_in", "notes": "Ground" },
+        "3": { "name": "NC", "type": "bidirectional", "notes": "Normally closed switch port (CAM2_IN). Connected to COM when IN = LOW." },
+        "4": { "name": "COM", "type": "bidirectional", "notes": "Common switch port (CAM_VIN to AT7456E)." },
+        "5": { "name": "V+", "type": "power_in", "notes": "Power supply (1.65V-5.5V); connected to +5V." },
+        "6": { "name": "IN", "type": "input", "notes": "Switch select (CAM_SW / PE11). 5V-tolerant input. HIGH: COM-NO, LOW: COM-NC." }
+      },
+      "strapping_and_decoupling": [
+        "Place a 0.1uF ceramic decoupling capacitor close to V+ (pin 5) and GND (pin 2)."
+      ],
+      "status": "PINOUT_OK_MISSING_DECOUPLING",
+      "corrections_needed": [
+        "Pin mapping (1=NO, 2=GND, 3=NC, 4=COM, 5=V+, 6=IN) matches TI datasheet exactly.",
+        "Add a 0.1uF bypass capacitor from V+ (pin 5) to GND (pin 2) near U14 on Sheet 7."
+      ]
+    },
+    "AO3401A": {
+      "designators": ["Q3"],
+      "sheet": 7,
+      "manufacturer": "Alpha & Omega Semiconductor",
+      "package": "SOT-23 (SOT-23-3)",
+      "datasheet_ref": "AO3401A Datasheet (-30V, -4A, RDS(on) <= 50mOhm @ VGS=-10V, VGS max +-12V)",
+      "current_symbol": "DroneLib:PMOS",
+      "current_footprint": "Package_TO_SOT_SMD:SOT-23",
+      "pin_count": 3,
+      "mode": "High-side VTX PIT switch (+9V -> +9V_VTX)",
+      "pins": {
+        "1": { "name": "G", "type": "input", "notes": "Gate (pulled up to +9V by R42 10k, pulled low by Q2 drain)" },
+        "2": { "name": "S", "type": "passive", "notes": "Source (connected to +9V input rail)" },
+        "3": { "name": "D", "type": "passive", "notes": "Drain (connected to +9V_VTX switched output)" }
+      },
+      "strapping_and_decoupling": [
+        "Body diode conducts from Drain to Source (D->S); with S=+9V and D=+9V_VTX, off-state blocks forward current from +9V to +9V_VTX.",
+        "VGS = -9V when Q2 is ON, which is within +-12V absolute max rating (3V margin). Optional 10V Zener clamp between S and G protects against +9V buck transients."
+      ],
+      "status": "OK",
+      "corrections_needed": []
+    },
+    "2N7002": {
+      "designators": ["Q1", "Q2"],
+      "sheet": "7 (Q2; Q1 on another sheet)",
+      "manufacturer": "onsemi / Diodes Inc / ST",
+      "package": "SOT-23 (SOT-23-3)",
+      "datasheet_ref": "2N7002 Datasheet (60V, 115mA)",
+      "current_symbol": "DroneLib:NMOS",
+      "current_footprint": "Package_TO_SOT_SMD:SOT-23",
+      "pin_count": 3,
+      "mode": "Low-side level-shift inverter driving AO3401A gate",
+      "pins": {
+        "1": { "name": "G", "type": "input", "notes": "Gate (driven by VTX_PWR_EN / PE10 through R40 1k, R41 100k pull-down to GND)" },
+        "2": { "name": "S", "type": "passive", "notes": "Source (connected to GND)" },
+        "3": { "name": "D", "type": "passive", "notes": "Drain (connected to Q3 AO3401A gate)" }
+      },
+      "strapping_and_decoupling": [
+        "R41 (100k pull-down to GND) keeps Q2 OFF and Q3 (+9V_VTX) OFF by default during MCU reset/boot.",
+        "When PE10 = HIGH (3.3V), Q2 turns ON, pulls Q3 gate low (VGS = -9V), turning ON +9V_VTX."
+      ],
+      "status": "OK",
+      "corrections_needed": []
+    }
+  }
+}

@@ -1,472 +1,544 @@
-ERC report (2026-12-28T19:57:22, Encoding UTF8)
+ERC report (2026-12-28T20:09:52, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(24.13 mm, 254.00 mm): Symbol #PWR242 [+VBAT]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(30.48 mm, 128.27 mm): Symbol #PWR230 [+5V_BUCK]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(30.48 mm, 139.70 mm): Symbol #PWR231 [USB_VBUS]
+    @(21.59 mm, 251.46 mm): Symbol #PWR247 [+VBAT]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(35.56 mm, 55.88 mm): Symbol J1 [J_VBAT]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(35.56 mm, 254.00 mm): Symbol R12 [R]
+    @(27.94 mm, 166.37 mm): Symbol C16 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(39.37 mm, 152.40 mm): Symbol #PWR233 [+5V]
+    @(27.94 mm, 176.53 mm): Symbol #PWR237 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(27.94 mm, 208.28 mm): Symbol C19 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(39.37 mm, 194.31 mm): Symbol #PWR238 [+5V]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(48.26 mm, 128.27 mm): Symbol D4 [D_SCH]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(48.26 mm, 139.70 mm): Symbol D5 [D_SCH]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(48.26 mm, 265.43 mm): Symbol R13 [R]
+    @(27.94 mm, 218.44 mm): Symbol #PWR243 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(48.26 mm, 275.59 mm): Symbol #PWR243 [GND]
+    @(30.48 mm, 124.46 mm): Symbol #PWR233 [+5V_BUCK]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(55.88 mm, 39.37 mm): Symbol #PWR201 [+VBAT]
+    @(30.48 mm, 138.43 mm): Symbol #PWR234 [USB_VBUS]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(34.29 mm, 52.07 mm): Symbol J1 [J_VBAT]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(34.29 mm, 251.46 mm): Symbol R12 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(55.88 mm, 77.47 mm): Symbol #PWR202 [GND]
+    @(39.37 mm, 149.86 mm): Symbol #PWR236 [+5V]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(66.04 mm, 39.37 mm): Symbol #FLG201 [PWR_FLAG]
+    @(39.37 mm, 191.77 mm): Symbol #PWR242 [+5V]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(44.45 mm, 264.16 mm): Symbol R13 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(66.04 mm, 77.47 mm): Symbol #FLG202 [PWR_FLAG]
+    @(44.45 mm, 274.32 mm): Symbol #PWR248 [GND]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    ; warning
+    @(48.26 mm, 124.46 mm): Symbol D4 [D_SCH_SMC]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(68.58 mm, 162.56 mm): Symbol U3 [LDO_3V3]
+    @(48.26 mm, 124.46 mm): Symbol D4 [D_SCH_SMC]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(48.26 mm, 138.43 mm): Symbol D5 [D_SCH_SMA]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(68.58 mm, 177.80 mm): Symbol #PWR234 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(68.58 mm, 204.47 mm): Symbol U4 [LDO_3V3]
+    @(55.88 mm, 35.56 mm): Symbol #PWR201 [+VBAT]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(68.58 mm, 219.71 mm): Symbol #PWR239 [GND]
+    @(55.88 mm, 73.66 mm): Symbol #PWR202 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(55.88 mm, 264.16 mm): Symbol C20 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(80.01 mm, 44.45 mm): Symbol #PWR203 [+VBAT]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(80.01 mm, 59.69 mm): Symbol D1 [D_TVS]
+    @(55.88 mm, 274.32 mm): Symbol #PWR249 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(80.01 mm, 76.20 mm): Symbol #PWR204 [GND]
+    @(66.04 mm, 35.56 mm): Symbol #FLG201 [PWR_FLAG]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(82.55 mm, 128.27 mm): Symbol #PWR232 [+5V]
+    @(66.04 mm, 73.66 mm): Symbol #FLG202 [PWR_FLAG]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(68.58 mm, 160.02 mm): Symbol U3 [LDO_3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(82.55 mm, 138.43 mm): Symbol #FLG205 [PWR_FLAG]
+    @(68.58 mm, 176.53 mm): Symbol #PWR238 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(68.58 mm, 201.93 mm): Symbol U4 [LDO_3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(95.25 mm, 152.40 mm): Symbol #PWR235 [+3V3]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(95.25 mm, 170.18 mm): Symbol C14 [C]
+    @(68.58 mm, 218.44 mm): Symbol #PWR244 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(95.25 mm, 180.34 mm): Symbol #PWR236 [GND]
+    @(80.01 mm, 39.37 mm): Symbol #PWR203 [+VBAT]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    ; warning
+    @(80.01 mm, 55.88 mm): Symbol D1 [D_TVS]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(80.01 mm, 55.88 mm): Symbol D1 [D_TVS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(95.25 mm, 194.31 mm): Symbol #PWR240 [+3V3_SNS]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(95.25 mm, 212.09 mm): Symbol C17 [C]
+    @(80.01 mm, 72.39 mm): Symbol #PWR204 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(95.25 mm, 222.25 mm): Symbol #PWR241 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(96.52 mm, 254.00 mm): Symbol R14 [R]
+    @(82.55 mm, 124.46 mm): Symbol #PWR235 [+5V]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(100.33 mm, 44.45 mm): Symbol #PWR205 [+VBAT]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(100.33 mm, 59.69 mm): Symbol C1 [CP]
+    @(82.55 mm, 134.62 mm): Symbol #FLG205 [PWR_FLAG]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(100.33 mm, 76.20 mm): Symbol #PWR206 [GND]
+    @(95.25 mm, 149.86 mm): Symbol #PWR239 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(104.14 mm, 265.43 mm): Symbol C21 [C]
+    @(95.25 mm, 167.64 mm): Symbol C14 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(104.14 mm, 275.59 mm): Symbol #PWR244 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(111.76 mm, 162.56 mm): Symbol R11 [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(111.76 mm, 173.99 mm): Symbol LD1 [LED]
+    @(95.25 mm, 177.80 mm): Symbol #PWR240 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(111.76 mm, 181.61 mm): Symbol #PWR237 [GND]
+    @(95.25 mm, 191.77 mm): Symbol #PWR245 [+3V3_SNS]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(95.25 mm, 209.55 mm): Symbol C17 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(118.11 mm, 44.45 mm): Symbol #PWR207 [+VBAT]
+    @(95.25 mm, 219.71 mm): Symbol #PWR246 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(118.11 mm, 59.69 mm): Symbol C2 [C]
+    @(96.52 mm, 251.46 mm): Symbol R14 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(118.11 mm, 76.20 mm): Symbol #PWR208 [GND]
+    @(100.33 mm, 39.37 mm): Symbol #PWR205 [+VBAT]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(162.56 mm, 76.20 mm): Symbol C3 [C]
+    @(100.33 mm, 55.88 mm): Symbol C1 [CP]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(162.56 mm, 91.44 mm): Symbol #PWR210 [GND]
+    @(100.33 mm, 72.39 mm): Symbol #PWR206 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(162.56 mm, 195.58 mm): Symbol C9 [C]
+    @(104.14 mm, 264.16 mm): Symbol C21 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(162.56 mm, 212.09 mm): Symbol #PWR222 [GND]
+    @(104.14 mm, 274.32 mm): Symbol #PWR250 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(111.76 mm, 160.02 mm): Symbol R11 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(111.76 mm, 171.45 mm): Symbol LD1 [LED]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(181.61 mm, 45.72 mm): Symbol #PWR209 [+VBAT]
+    @(111.76 mm, 180.34 mm): Symbol #PWR241 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(181.61 mm, 166.37 mm): Symbol #PWR221 [+VBAT]
+    @(118.11 mm, 39.37 mm): Symbol #PWR207 [+VBAT]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(198.12 mm, 55.88 mm): Symbol R1 [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(198.12 mm, 77.47 mm): Symbol R2 [R]
+    @(118.11 mm, 55.88 mm): Symbol C2 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(198.12 mm, 91.44 mm): Symbol #PWR211 [GND]
+    @(118.11 mm, 72.39 mm): Symbol #PWR208 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(198.12 mm, 177.80 mm): Symbol R10 [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(214.63 mm, 86.36 mm): Symbol R3 [R]
+    @(162.56 mm, 72.39 mm): Symbol C3 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(214.63 mm, 97.79 mm): Symbol #PWR212 [GND]
+    @(162.56 mm, 87.63 mm): Symbol #PWR210 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(214.63 mm, 205.74 mm): Symbol C10 [C]
+    @(162.56 mm, 191.77 mm): Symbol C9 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(214.63 mm, 218.44 mm): Symbol #PWR223 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(226.06 mm, 91.44 mm): Symbol R4 [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(226.06 mm, 105.41 mm): Symbol C5 [C]
+    @(162.56 mm, 208.28 mm): Symbol #PWR222 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(226.06 mm, 118.11 mm): Symbol #PWR213 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(226.06 mm, 212.09 mm): Symbol R9 [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(226.06 mm, 226.06 mm): Symbol C12 [C]
+    @(181.61 mm, 41.91 mm): Symbol #PWR209 [+VBAT]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(226.06 mm, 236.22 mm): Symbol #PWR224 [GND]
+    @(181.61 mm, 162.56 mm): Symbol #PWR221 [+VBAT]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(198.12 mm, 52.07 mm): Symbol R1 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(198.12 mm, 73.66 mm): Symbol R2 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(245.11 mm, 97.79 mm): Symbol #PWR214 [GND]
+    @(198.12 mm, 87.63 mm): Symbol #PWR211 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(247.65 mm, 68.58 mm): Symbol U1 [TPS54360]
+    @(198.12 mm, 171.45 mm): Symbol R43 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(247.65 mm, 187.96 mm): Symbol U2 [TPS54231]
+    @(198.12 mm, 194.31 mm): Symbol R44 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(247.65 mm, 218.44 mm): Symbol #PWR225 [GND]
+    @(198.12 mm, 208.28 mm): Symbol #PWR223 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(214.63 mm, 82.55 mm): Symbol R3 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(250.19 mm, 97.79 mm): Symbol #PWR215 [GND]
+    @(214.63 mm, 93.98 mm): Symbol #PWR212 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(278.13 mm, 59.69 mm): Symbol C6 [C]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(278.13 mm, 180.34 mm): Symbol C11 [C]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(289.56 mm, 90.17 mm): Symbol D2 [D_SCH]
+    @(214.63 mm, 201.93 mm): Symbol R10 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(289.56 mm, 104.14 mm): Symbol #PWR216 [GND]
+    @(214.63 mm, 214.63 mm): Symbol #PWR224 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(289.56 mm, 209.55 mm): Symbol D3 [D_SCH]
+    @(226.06 mm, 87.63 mm): Symbol R4 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(226.06 mm, 101.60 mm): Symbol C5 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(289.56 mm, 223.52 mm): Symbol #PWR226 [GND]
+    @(226.06 mm, 114.30 mm): Symbol #PWR213 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(312.42 mm, 68.58 mm): Symbol L1 [L]
+    @(226.06 mm, 208.28 mm): Symbol R9 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(312.42 mm, 187.96 mm): Symbol L2 [L]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(331.47 mm, 90.17 mm): Symbol C7 [C]
+    @(226.06 mm, 222.25 mm): Symbol C12 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(331.47 mm, 104.14 mm): Symbol #PWR218 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(341.63 mm, 209.55 mm): Symbol C13 [C]
+    @(226.06 mm, 233.68 mm): Symbol #PWR225 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(341.63 mm, 223.52 mm): Symbol #PWR228 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(347.98 mm, 90.17 mm): Symbol C8 [C]
+    @(245.11 mm, 93.98 mm): Symbol #PWR214 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(347.98 mm, 104.14 mm): Symbol #PWR219 [GND]
+    @(245.11 mm, 214.63 mm): Symbol #PWR226 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(247.65 mm, 63.50 mm): Symbol U1 [TPS54360]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(247.65 mm, 184.15 mm): Symbol U2 [TPS54360]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(355.60 mm, 68.58 mm): Symbol #FLG203 [PWR_FLAG]
+    @(250.19 mm, 93.98 mm): Symbol #PWR215 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(355.60 mm, 187.96 mm): Symbol #FLG204 [PWR_FLAG]
+    @(250.19 mm, 214.63 mm): Symbol #PWR227 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(278.13 mm, 55.88 mm): Symbol C6 [C]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(278.13 mm, 176.53 mm): Symbol C11 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    ; warning
+    @(289.56 mm, 86.36 mm): Symbol D2 [D_SCH_SMC]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(289.56 mm, 86.36 mm): Symbol D2 [D_SCH_SMC]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(368.30 mm, 52.07 mm): Symbol #PWR217 [+5V_BUCK]
+    @(289.56 mm, 100.33 mm): Symbol #PWR216 [GND]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    ; warning
+    @(289.56 mm, 205.74 mm): Symbol D3 [D_SCH_SMC]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(289.56 mm, 205.74 mm): Symbol D3 [D_SCH_SMC]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(368.30 mm, 171.45 mm): Symbol #PWR227 [+9V]
+    @(289.56 mm, 219.71 mm): Symbol #PWR228 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(382.27 mm, 86.36 mm): Symbol R5 [R]
+    @(312.42 mm, 63.50 mm): Symbol L1 [L]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(382.27 mm, 115.57 mm): Symbol R6 [R]
+    @(312.42 mm, 184.15 mm): Symbol L2 [L]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(331.47 mm, 86.36 mm): Symbol C7 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(382.27 mm, 124.46 mm): Symbol #PWR220 [GND]
+    @(331.47 mm, 100.33 mm): Symbol #PWR218 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(382.27 mm, 205.74 mm): Symbol R7 [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(382.27 mm, 236.22 mm): Symbol R8 [R]
+    @(331.47 mm, 205.74 mm): Symbol C13 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(382.27 mm, 243.84 mm): Symbol #PWR229 [GND]
+    @(331.47 mm, 219.71 mm): Symbol #PWR230 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(97.79 mm, 113.03 mm): Symbol R26 [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(97.79 mm, 116.84 mm): Symbol R27 [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(97.79 mm, 120.65 mm): Symbol R28 [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(97.79 mm, 124.46 mm): Symbol R29 [R]
+    @(347.98 mm, 86.36 mm): Symbol C8 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(121.92 mm, 95.25 mm): Symbol #PWR601 [+VBAT]
+    @(347.98 mm, 100.33 mm): Symbol #PWR219 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(347.98 mm, 205.74 mm): Symbol C15 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(121.92 mm, 111.76 mm): Symbol #PWR602 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(157.48 mm, 114.30 mm): Symbol J5 [J_ESC8]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(292.10 mm, 111.76 mm): Symbol R30 [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(292.10 mm, 115.57 mm): Symbol R31 [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(292.10 mm, 119.38 mm): Symbol R32 [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(292.10 mm, 123.19 mm): Symbol R33 [R]
+    @(347.98 mm, 219.71 mm): Symbol #PWR231 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(316.23 mm, 97.79 mm): Symbol #PWR603 [+5V]
+    @(355.60 mm, 63.50 mm): Symbol #FLG203 [PWR_FLAG]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(316.23 mm, 114.30 mm): Symbol #PWR604 [GND]
+    @(355.60 mm, 184.15 mm): Symbol #FLG204 [PWR_FLAG]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(368.30 mm, 48.26 mm): Symbol #PWR217 [+5V_BUCK]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(368.30 mm, 167.64 mm): Symbol #PWR229 [+9V]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(351.79 mm, 114.30 mm): Symbol J6 [J_AUX6]
+    @(382.27 mm, 82.55 mm): Symbol R5 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(382.27 mm, 110.49 mm): Symbol R6 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(382.27 mm, 119.38 mm): Symbol #PWR220 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(382.27 mm, 201.93 mm): Symbol R7 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(382.27 mm, 229.87 mm): Symbol R8 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(382.27 mm, 238.76 mm): Symbol #PWR232 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(97.79 mm, 109.22 mm): Symbol R26 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(97.79 mm, 113.03 mm): Symbol R27 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(97.79 mm, 116.84 mm): Symbol R28 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(97.79 mm, 120.65 mm): Symbol R29 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(121.92 mm, 91.44 mm): Symbol #PWR601 [+VBAT]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(121.92 mm, 130.81 mm): Symbol #PWR602 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(157.48 mm, 110.49 mm): Symbol J5 [J_ESC8]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(292.10 mm, 107.95 mm): Symbol R30 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(292.10 mm, 111.76 mm): Symbol R31 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(292.10 mm, 115.57 mm): Symbol R32 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(292.10 mm, 119.38 mm): Symbol R33 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(316.23 mm, 93.98 mm): Symbol #PWR603 [+5V]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(316.23 mm, 110.49 mm): Symbol #PWR604 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(351.79 mm, 110.49 mm): Symbol J6 [J_AUX6]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(27.94 mm, 69.85 mm): Symbol C22 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(27.94 mm, 82.55 mm): Symbol #PWR305 [GND]
+    @(27.94 mm, 82.55 mm): Symbol #PWR313 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(27.94 mm, 114.30 mm): Symbol #PWR310 [+3V3]
+    @(27.94 mm, 118.11 mm): Symbol #PWR319 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(27.94 mm, 125.73 mm): Symbol C24 [C]
+    @(27.94 mm, 128.27 mm): Symbol C24 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(27.94 mm, 138.43 mm): Symbol #PWR311 [GND]
+    @(27.94 mm, 138.43 mm): Symbol #PWR320 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(38.10 mm, 198.12 mm): Symbol J2 [USB_C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(48.26 mm, 114.30 mm): Symbol #PWR312 [+3V3]
+    @(48.26 mm, 118.11 mm): Symbol #PWR321 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(48.26 mm, 125.73 mm): Symbol C25 [C]
+    @(48.26 mm, 128.27 mm): Symbol C25 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(48.26 mm, 138.43 mm): Symbol #PWR313 [GND]
+    @(48.26 mm, 138.43 mm): Symbol #PWR322 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(54.61 mm, 62.23 mm): Symbol Y1 [Crystal]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(59.69 mm, 213.36 mm): Symbol #PWR323 [GND]
+    @(59.69 mm, 213.36 mm): Symbol #PWR332 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(59.69 mm, 218.44 mm): Symbol R16 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(59.69 mm, 228.60 mm): Symbol #PWR324 [GND]
+    @(59.69 mm, 228.60 mm): Symbol #PWR333 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(62.23 mm, 180.34 mm): Symbol #PWR322 [USB_VBUS]
+    @(62.23 mm, 180.34 mm): Symbol #PWR331 [USB_VBUS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(68.58 mm, 114.30 mm): Symbol #PWR314 [+3V3]
+    @(68.58 mm, 118.11 mm): Symbol #PWR323 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(68.58 mm, 125.73 mm): Symbol C26 [C]
+    @(68.58 mm, 128.27 mm): Symbol C26 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(68.58 mm, 138.43 mm): Symbol #PWR315 [GND]
+    @(68.58 mm, 138.43 mm): Symbol #PWR324 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(76.20 mm, 218.44 mm): Symbol R17 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(76.20 mm, 228.60 mm): Symbol #PWR325 [GND]
+    @(76.20 mm, 228.60 mm): Symbol #PWR334 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(83.82 mm, 68.58 mm): Symbol C23 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(83.82 mm, 82.55 mm): Symbol #PWR306 [GND]
+    @(83.82 mm, 82.55 mm): Symbol #PWR314 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(87.63 mm, 114.30 mm): Symbol #PWR316 [+3V3]
+    @(87.63 mm, 118.11 mm): Symbol #PWR325 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(87.63 mm, 125.73 mm): Symbol C27 [C]
+    @(87.63 mm, 128.27 mm): Symbol C27 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(87.63 mm, 138.43 mm): Symbol #PWR317 [GND]
+    @(87.63 mm, 138.43 mm): Symbol #PWR326 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(104.14 mm, 173.99 mm): Symbol #PWR326 [USB_VBUS]
+    @(104.14 mm, 173.99 mm): Symbol #PWR335 [USB_VBUS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(104.14 mm, 191.77 mm): Symbol U6 [USBLC6]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(104.14 mm, 209.55 mm): Symbol #PWR327 [GND]
+    @(104.14 mm, 209.55 mm): Symbol #PWR336 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(107.95 mm, 114.30 mm): Symbol #PWR318 [+3V3]
+    @(107.95 mm, 60.96 mm): Symbol #PWR301 [+3V3]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(107.95 mm, 106.68 mm): Symbol #PWR307 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(107.95 mm, 118.11 mm): Symbol #PWR327 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(107.95 mm, 125.73 mm): Symbol C28 [C]
+    @(107.95 mm, 128.27 mm): Symbol C28 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(107.95 mm, 138.43 mm): Symbol #PWR319 [GND]
+    @(107.95 mm, 138.43 mm): Symbol #PWR328 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(115.57 mm, 62.23 mm): Symbol #PWR301 [+3V3]
+    @(111.76 mm, 60.96 mm): Symbol #PWR302 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(115.57 mm, 110.49 mm): Symbol #PWR303 [GND]
+    @(111.76 mm, 106.68 mm): Symbol #PWR308 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(115.57 mm, 60.96 mm): Symbol #PWR303 [+3V3]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(115.57 mm, 106.68 mm): Symbol #PWR309 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(118.11 mm, 86.36 mm): Symbol U5A [MCU_PWR]
+    @(118.11 mm, 83.82 mm): Symbol U5A [MCU_PWR]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(120.65 mm, 52.07 mm): Symbol #PWR302 [+3V3]
+    @(119.38 mm, 60.96 mm): Symbol #PWR304 [+3V3]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(119.38 mm, 106.68 mm): Symbol #PWR310 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(123.19 mm, 60.96 mm): Symbol #PWR305 [+3V3]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(123.19 mm, 106.68 mm): Symbol #PWR311 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(127.00 mm, 50.80 mm): Symbol #PWR306 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(120.65 mm, 62.23 mm): Symbol FB1 [FB]
+    @(127.00 mm, 59.69 mm): Symbol FB1 [FB]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(120.65 mm, 67.31 mm): Symbol #FLG301 [PWR_FLAG]
+    @(127.00 mm, 64.77 mm): Symbol #FLG301 [PWR_FLAG]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(120.65 mm, 110.49 mm): Symbol #PWR304 [GND]
+    @(127.00 mm, 106.68 mm): Symbol #PWR312 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(128.27 mm, 114.30 mm): Symbol #PWR320 [+3V3]
+    @(128.27 mm, 118.11 mm): Symbol #PWR329 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(128.27 mm, 125.73 mm): Symbol C29 [C]
+    @(128.27 mm, 128.27 mm): Symbol C29 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(128.27 mm, 138.43 mm): Symbol #PWR321 [GND]
+    @(128.27 mm, 138.43 mm): Symbol #PWR330 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(152.40 mm, 85.09 mm): Symbol #PWR309 [+3V3]
+    @(151.13 mm, 81.28 mm): Symbol #PWR317 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(152.40 mm, 88.90 mm): Symbol C33 [C]
+    @(151.13 mm, 83.82 mm): Symbol C33 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(152.40 mm, 99.06 mm): Symbol #PWR307 [GND]
+    @(151.13 mm, 92.71 mm): Symbol #PWR315 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(163.83 mm, 86.36 mm): Symbol #PWR318 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(168.91 mm, 93.98 mm): Symbol C34 [C]
+    @(167.64 mm, 88.90 mm): Symbol C34 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(168.91 mm, 104.14 mm): Symbol #PWR308 [GND]
+    @(167.64 mm, 97.79 mm): Symbol #PWR316 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(187.96 mm, 191.77 mm): Symbol J3 [J_SWD]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(212.09 mm, 181.61 mm): Symbol #PWR328 [+3V3]
+    @(212.09 mm, 181.61 mm): Symbol #PWR337 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(212.09 mm, 204.47 mm): Symbol #PWR329 [GND]
+    @(212.09 mm, 204.47 mm): Symbol #PWR338 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(237.49 mm, 184.15 mm): Symbol #PWR330 [+3V3]
+    @(237.49 mm, 184.15 mm): Symbol #PWR339 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(237.49 mm, 223.52 mm): Symbol #PWR332 [GND]
+    @(237.49 mm, 223.52 mm): Symbol #PWR341 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(247.65 mm, 184.15 mm): Symbol SW1 [SW_PUSH]
@@ -478,10 +550,10 @@ Report includes: Errors, Warnings, Exclusions
     @(257.81 mm, 195.58 mm): Symbol R15 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(257.81 mm, 205.74 mm): Symbol #PWR331 [GND]
+    @(257.81 mm, 205.74 mm): Symbol #PWR340 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(306.07 mm, 82.55 mm): Symbol U5B [MCU_CTRL]
+    @(308.61 mm, 82.55 mm): Symbol U5B [MCU_CTRL]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(331.47 mm, 176.53 mm): Symbol R20 [R]
@@ -496,7 +568,7 @@ Report includes: Errors, Warnings, Exclusions
     @(340.36 mm, 233.68 mm): Symbol R23 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(340.36 mm, 242.57 mm): Symbol #PWR336 [GND]
+    @(340.36 mm, 242.57 mm): Symbol #PWR345 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(350.52 mm, 176.53 mm): Symbol LD2 [LED]
@@ -508,160 +580,175 @@ Report includes: Errors, Warnings, Exclusions
     @(350.52 mm, 223.52 mm): Symbol Q1 [NMOS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(351.79 mm, 237.49 mm): Symbol #PWR335 [GND]
+    @(351.79 mm, 237.49 mm): Symbol #PWR344 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(361.95 mm, 181.61 mm): Symbol #PWR333 [GND]
+    @(361.95 mm, 181.61 mm): Symbol #PWR342 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(361.95 mm, 198.12 mm): Symbol #PWR334 [GND]
+    @(361.95 mm, 198.12 mm): Symbol #PWR343 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(361.95 mm, 205.74 mm): Symbol #PWR337 [+5V]
+    @(363.22 mm, 205.74 mm): Symbol #PWR346 [+5V]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(382.27 mm, 214.63 mm): Symbol J4 [J_BUZZ]
+    @(383.54 mm, 214.63 mm): Symbol J4 [J_BUZZ]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(38.10 mm, 52.07 mm): Symbol J7 [J_CAM]
+    @(38.10 mm, 49.53 mm): Symbol J7 [J_CAM]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(38.10 mm, 91.44 mm): Symbol J20 [J_CAM]
+    @(38.10 mm, 90.17 mm): Symbol J20 [J_CAM]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(59.69 mm, 58.42 mm): Symbol #PWR702 [GND]
+    @(59.69 mm, 55.88 mm): Symbol #PWR702 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(59.69 mm, 97.79 mm): Symbol #PWR704 [GND]
+    @(59.69 mm, 96.52 mm): Symbol #PWR704 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(62.23 mm, 41.91 mm): Symbol #PWR701 [CAM_PWR]
+    @(62.23 mm, 39.37 mm): Symbol #PWR701 [CAM_PWR]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(62.23 mm, 81.28 mm): Symbol #PWR703 [CAM_PWR]
+    @(62.23 mm, 80.01 mm): Symbol #PWR703 [CAM_PWR]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(68.58 mm, 236.22 mm): Symbol Y2 [Crystal]
+    @(66.04 mm, 237.49 mm): Symbol Y2 [Crystal]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(113.03 mm, 179.07 mm): Symbol #PWR707 [+5V]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(115.57 mm, 237.49 mm): Symbol #PWR710 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(118.11 mm, 179.07 mm): Symbol #PWR708 [+5V]
+    @(72.39 mm, 210.82 mm): Symbol #PWR716 [+5V]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(118.11 mm, 208.28 mm): Symbol U11 [AT7456E]
+    @(83.82 mm, 210.82 mm): Symbol R45 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(120.65 mm, 237.49 mm): Symbol #PWR711 [GND]
+    @(110.49 mm, 236.22 mm): Symbol #PWR712 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(123.19 mm, 179.07 mm): Symbol #PWR709 [+5V]
+    @(113.03 mm, 175.26 mm): Symbol #PWR709 [+5V]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(128.27 mm, 55.88 mm): Symbol #PWR705 [+5V]
+    @(115.57 mm, 236.22 mm): Symbol #PWR713 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(118.11 mm, 175.26 mm): Symbol #PWR710 [+5V]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(128.27 mm, 73.66 mm): Symbol U14 [SPDT_MUX]
+    @(118.11 mm, 205.74 mm): Symbol U11 [AT7456E]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(133.35 mm, 92.71 mm): Symbol #PWR706 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(152.40 mm, 236.22 mm): Symbol C49 [C]
+    @(120.65 mm, 236.22 mm): Symbol #PWR714 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(152.40 mm, 247.65 mm): Symbol #PWR713 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(157.48 mm, 203.20 mm): Symbol C48 [C]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(157.48 mm, 208.28 mm): Symbol R35 [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
-    ; warning
-    @(176.53 mm, 214.63 mm): Symbol R34 [R]
+    @(123.19 mm, 175.26 mm): Symbol #PWR711 [+5V]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(176.53 mm, 223.52 mm): Symbol #PWR712 [GND]
+    @(125.73 mm, 236.22 mm): Symbol #PWR715 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(128.27 mm, 54.61 mm): Symbol #PWR705 [+5V]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(128.27 mm, 72.39 mm): Symbol U14 [SPDT_MUX]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(133.35 mm, 91.44 mm): Symbol #PWR708 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(156.21 mm, 44.45 mm): Symbol #PWR706 [+5V]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(156.21 mm, 55.88 mm): Symbol C45 [C]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(156.21 mm, 66.04 mm): Symbol #PWR707 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(157.48 mm, 198.12 mm): Symbol C48 [C]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(162.56 mm, 203.20 mm): Symbol R35 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(176.53 mm, 209.55 mm): Symbol R34 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(176.53 mm, 218.44 mm): Symbol #PWR717 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(254.00 mm, 86.36 mm): Symbol R40 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(262.89 mm, 214.63 mm): Symbol #PWR725 [CAM_PWR]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(264.16 mm, 96.52 mm): Symbol R41 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(264.16 mm, 104.14 mm): Symbol #PWR715 [GND]
+    @(264.16 mm, 104.14 mm): Symbol #PWR719 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(264.16 mm, 214.63 mm): Symbol #PWR721 [CAM_PWR]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(266.70 mm, 228.60 mm): Symbol #PWR722 [GND]
+    @(265.43 mm, 228.60 mm): Symbol #PWR726 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(274.32 mm, 86.36 mm): Symbol Q2 [NMOS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(275.59 mm, 101.60 mm): Symbol #PWR714 [GND]
+    @(275.59 mm, 101.60 mm): Symbol #PWR718 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(288.29 mm, 223.52 mm): Symbol J8 [J_VTXA]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(295.91 mm, 55.88 mm): Symbol R42 [R]
+    @(295.91 mm, 54.61 mm): Symbol R42 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(313.69 mm, 157.48 mm): Symbol #PWR718 [+9V_VTX]
+    @(313.69 mm, 154.94 mm): Symbol #PWR722 [+9V_VTX]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(314.96 mm, 173.99 mm): Symbol #PWR719 [GND]
+    @(314.96 mm, 171.45 mm): Symbol #PWR723 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(314.96 mm, 185.42 mm): Symbol #PWR720 [GND]
+    @(314.96 mm, 186.69 mm): Symbol #PWR724 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(316.23 mm, 54.61 mm): Symbol #PWR716 [+9V]
+    @(316.23 mm, 53.34 mm): Symbol #PWR720 [+9V]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(322.58 mm, 55.88 mm): Symbol Q3 [PMOS]
+    @(322.58 mm, 54.61 mm): Symbol Q3 [PMOS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(337.82 mm, 223.52 mm): Symbol #PWR724 [CAM_PWR]
+    @(337.82 mm, 223.52 mm): Symbol #PWR728 [CAM_PWR]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(340.36 mm, 215.90 mm): Symbol #PWR723 [+5V]
+    @(340.36 mm, 215.90 mm): Symbol #PWR727 [+5V]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(340.36 mm, 231.14 mm): Symbol #PWR725 [+9V_VTX]
+    @(340.36 mm, 231.14 mm): Symbol #PWR729 [+9V_VTX]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(341.63 mm, 173.99 mm): Symbol J10 [J_DJI6]
+    @(341.63 mm, 171.45 mm): Symbol J10 [J_DJI6]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(342.90 mm, 223.52 mm): Symbol #FLG702 [PWR_FLAG]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(350.52 mm, 54.61 mm): Symbol #FLG701 [PWR_FLAG]
+    @(350.52 mm, 53.34 mm): Symbol #FLG701 [PWR_FLAG]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(361.95 mm, 46.99 mm): Symbol #PWR717 [+9V_VTX]
+    @(361.95 mm, 45.72 mm): Symbol #PWR721 [+9V_VTX]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(364.49 mm, 223.52 mm): Symbol J9 [J_SEL3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(107.95 mm, 128.27 mm): Symbol U5C [MCU_BUS]
+    @(107.95 mm, 124.46 mm): Symbol U5C [MCU_BUS]
 [isolated_pin_label]: Label connected to only one pin
     ; warning
-    @(267.97 mm, 121.92 mm): Global Label 'UART4_TX'
+    @(269.24 mm, 118.11 mm): Global Label 'UART4_TX'
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(308.61 mm, 114.30 mm): Symbol U5D [MCU_IO]
+    @(309.88 mm, 110.49 mm): Symbol U5D [MCU_IO]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(44.45 mm, 210.82 mm): Symbol #PWR805 [+5V]
@@ -679,13 +766,13 @@ Report includes: Errors, Warnings, Exclusions
     @(62.23 mm, 54.61 mm): Symbol #PWR801 [+5V]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(62.23 mm, 143.51 mm): Symbol #PWR803 [+5V]
+    @(62.23 mm, 140.97 mm): Symbol #PWR803 [+5V]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(63.50 mm, 83.82 mm): Symbol #PWR802 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(63.50 mm, 157.48 mm): Symbol #PWR804 [GND]
+    @(63.50 mm, 154.94 mm): Symbol #PWR804 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(68.58 mm, 219.71 mm): Symbol J13 [J_UART4]
@@ -697,7 +784,7 @@ Report includes: Errors, Warnings, Exclusions
     @(87.63 mm, 68.58 mm): Symbol J11 [J_GPS6]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(87.63 mm, 152.40 mm): Symbol J12 [J_RC4]
+    @(87.63 mm, 149.86 mm): Symbol J12 [J_RC4]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(101.60 mm, 237.49 mm): Symbol #PWR809 [+3V3]
@@ -721,34 +808,34 @@ Report includes: Errors, Warnings, Exclusions
     @(180.34 mm, 265.43 mm): Symbol #PWR825 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(190.50 mm, 86.36 mm): Symbol #PWR814 [GND]
+    @(190.50 mm, 85.09 mm): Symbol #PWR814 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
     @(204.47 mm, 260.35 mm): Symbol J19 [J_LED3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(215.90 mm, 52.07 mm): Symbol #PWR811 [+5V]
+    @(215.90 mm, 50.80 mm): Symbol #PWR811 [+5V]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(215.90 mm, 208.28 mm): Symbol #PWR818 [GND]
+    @(215.90 mm, 205.74 mm): Symbol #PWR818 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(218.44 mm, 73.66 mm): Symbol U12 [TJA1051]
+    @(218.44 mm, 72.39 mm): Symbol U12 [TJA1051]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(218.44 mm, 95.25 mm): Symbol #PWR813 [GND]
+    @(218.44 mm, 93.98 mm): Symbol #PWR813 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(218.44 mm, 152.40 mm): Symbol #PWR817 [+3V3]
+    @(218.44 mm, 149.86 mm): Symbol #PWR817 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(218.44 mm, 180.34 mm): Symbol J18 [MicroSD]
+    @(218.44 mm, 177.80 mm): Symbol J18 [MicroSD]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(220.98 mm, 52.07 mm): Symbol #PWR812 [+3V3]
+    @(220.98 mm, 50.80 mm): Symbol #PWR812 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(220.98 mm, 208.28 mm): Symbol #PWR819 [GND]
+    @(220.98 mm, 205.74 mm): Symbol #PWR819 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
     @(247.65 mm, 251.46 mm): Symbol #PWR826 [+5V]
@@ -760,167 +847,188 @@ Report includes: Errors, Warnings, Exclusions
     @(271.78 mm, 260.35 mm): Symbol J14 [J_UART4]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(289.56 mm, 73.66 mm): Symbol R38 [R]
+    @(289.56 mm, 72.39 mm): Symbol R38 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(327.66 mm, 160.02 mm): Symbol #PWR820 [+3V3]
+    @(327.66 mm, 157.48 mm): Symbol #PWR820 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(327.66 mm, 180.34 mm): Symbol U13 [W25Q128]
+    @(327.66 mm, 177.80 mm): Symbol U13 [W25Q128]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(327.66 mm, 200.66 mm): Symbol #PWR821 [GND]
+    @(327.66 mm, 198.12 mm): Symbol #PWR821 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(334.01 mm, 64.77 mm): Symbol #PWR815 [+5V]
+    @(334.01 mm, 63.50 mm): Symbol #PWR815 [+5V]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(334.01 mm, 86.36 mm): Symbol #PWR816 [GND]
+    @(334.01 mm, 85.09 mm): Symbol #PWR816 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(354.33 mm, 173.99 mm): Symbol #PWR822 [+3V3]
+    @(354.33 mm, 171.45 mm): Symbol #PWR822 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(354.33 mm, 179.07 mm): Symbol #PWR823 [+3V3]
+    @(354.33 mm, 176.53 mm): Symbol #PWR823 [+3V3]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(358.14 mm, 73.66 mm): Symbol J16 [J_CAN4]
+    @(358.14 mm, 72.39 mm): Symbol J16 [J_CAN4]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(67.31 mm, 204.47 mm): Symbol #PWR519 [+3V3_SNS]
+    @(67.31 mm, 199.39 mm): Symbol #PWR521 [+3V3_SNS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(76.20 mm, 214.63 mm): Symbol #PWR518 [GND]
+    @(76.20 mm, 209.55 mm): Symbol #PWR520 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(101.60 mm, 58.42 mm): Symbol #PWR501 [+3V3_SNS]
+    @(99.06 mm, 223.52 mm): Symbol #PWR517 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(101.60 mm, 180.34 mm): Symbol #PWR515 [+3V3_SNS]
+    @(101.60 mm, 55.88 mm): Symbol #PWR501 [+3V3_SNS]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(101.60 mm, 175.26 mm): Symbol #PWR515 [+3V3_SNS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(104.14 mm, 80.01 mm): Symbol U7 [ICM42688P]
+    @(104.14 mm, 77.47 mm): Symbol U7 [ICM42688P]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(104.14 mm, 101.60 mm): Symbol #PWR503 [GND]
+    @(104.14 mm, 99.06 mm): Symbol #PWR503 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(104.14 mm, 204.47 mm): Symbol U9 [BMP388]
+    @(104.14 mm, 199.39 mm): Symbol U9 [BMP388]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(104.14 mm, 228.60 mm): Symbol #PWR517 [GND]
+    @(104.14 mm, 223.52 mm): Symbol #PWR518 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(106.68 mm, 58.42 mm): Symbol #PWR502 [+3V3_SNS]
+    @(106.68 mm, 55.88 mm): Symbol #PWR502 [+3V3_SNS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(106.68 mm, 180.34 mm): Symbol #PWR516 [+3V3_SNS]
+    @(106.68 mm, 175.26 mm): Symbol #PWR516 [+3V3_SNS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(163.83 mm, 66.04 mm): Symbol #PWR504 [+3V3_SNS]
+    @(109.22 mm, 223.52 mm): Symbol #PWR519 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(160.02 mm, 63.50 mm): Symbol #PWR504 [+3V3_SNS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(163.83 mm, 80.01 mm): Symbol C36 [C]
+    @(160.02 mm, 77.47 mm): Symbol C36 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(163.83 mm, 93.98 mm): Symbol #PWR505 [GND]
+    @(160.02 mm, 91.44 mm): Symbol #PWR505 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(163.83 mm, 190.50 mm): Symbol #PWR520 [+3V3_SNS]
+    @(160.02 mm, 185.42 mm): Symbol #PWR522 [+3V3_SNS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(163.83 mm, 204.47 mm): Symbol C40 [C]
+    @(160.02 mm, 199.39 mm): Symbol C40 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(163.83 mm, 218.44 mm): Symbol #PWR521 [GND]
+    @(160.02 mm, 214.63 mm): Symbol #PWR523 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(181.61 mm, 66.04 mm): Symbol #PWR506 [+3V3_SNS]
+    @(177.80 mm, 63.50 mm): Symbol #PWR506 [+3V3_SNS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(181.61 mm, 80.01 mm): Symbol C37 [C]
+    @(177.80 mm, 77.47 mm): Symbol C37 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(181.61 mm, 93.98 mm): Symbol #PWR507 [GND]
+    @(177.80 mm, 91.44 mm): Symbol #PWR507 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(251.46 mm, 207.01 mm): Symbol #PWR527 [+3V3_SNS]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(259.08 mm, 219.71 mm): Symbol #PWR526 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(267.97 mm, 212.09 mm): Symbol #PWR525 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(293.37 mm, 177.80 mm): Symbol #PWR522 [+3V3_SNS]
+    @(177.80 mm, 185.42 mm): Symbol #PWR524 [+3V3_SNS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(295.91 mm, 204.47 mm): Symbol U10 [BMM150]
+    @(177.80 mm, 199.39 mm): Symbol C41 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(295.91 mm, 231.14 mm): Symbol #PWR524 [GND]
+    @(177.80 mm, 214.63 mm): Symbol #PWR525 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(298.45 mm, 177.80 mm): Symbol #PWR523 [+3V3_SNS]
+    @(251.46 mm, 201.93 mm): Symbol #PWR533 [+3V3_SNS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(300.99 mm, 58.42 mm): Symbol #PWR508 [+3V3_SNS]
+    @(259.08 mm, 214.63 mm): Symbol #PWR532 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(267.97 mm, 207.01 mm): Symbol #PWR531 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(290.83 mm, 226.06 mm): Symbol #PWR528 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(293.37 mm, 172.72 mm): Symbol #PWR526 [+3V3_SNS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(303.53 mm, 80.01 mm): Symbol U8 [ICM42688P]
+    @(295.91 mm, 199.39 mm): Symbol U10 [BMM150]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(303.53 mm, 101.60 mm): Symbol #PWR510 [GND]
+    @(295.91 mm, 226.06 mm): Symbol #PWR529 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(306.07 mm, 58.42 mm): Symbol #PWR509 [+3V3_SNS]
+    @(298.45 mm, 172.72 mm): Symbol #PWR527 [+3V3_SNS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(347.98 mm, 185.42 mm): Symbol #PWR528 [+3V3_SNS]
+    @(300.99 mm, 55.88 mm): Symbol #PWR508 [+3V3_SNS]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(300.99 mm, 226.06 mm): Symbol #PWR530 [GND]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(347.98 mm, 199.39 mm): Symbol R24 [R]
+    @(303.53 mm, 77.47 mm): Symbol U8 [ICM42688P]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(364.49 mm, 66.04 mm): Symbol #PWR511 [+3V3_SNS]
+    @(303.53 mm, 99.06 mm): Symbol #PWR510 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(306.07 mm, 55.88 mm): Symbol #PWR509 [+3V3_SNS]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(351.79 mm, 181.61 mm): Symbol #PWR534 [+3V3_SNS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(364.49 mm, 80.01 mm): Symbol C38 [C]
+    @(351.79 mm, 195.58 mm): Symbol R24 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(364.49 mm, 93.98 mm): Symbol #PWR512 [GND]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
-    ; warning
-    @(373.38 mm, 185.42 mm): Symbol #PWR529 [+3V3_SNS]
+    @(359.41 mm, 63.50 mm): Symbol #PWR511 [+3V3_SNS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(373.38 mm, 199.39 mm): Symbol R25 [R]
+    @(359.41 mm, 77.47 mm): Symbol C38 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(382.27 mm, 66.04 mm): Symbol #PWR513 [+3V3_SNS]
+    @(359.41 mm, 91.44 mm): Symbol #PWR512 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(378.46 mm, 63.50 mm): Symbol #PWR513 [+3V3_SNS]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
     ; warning
-    @(382.27 mm, 80.01 mm): Symbol C39 [C]
+    @(378.46 mm, 77.47 mm): Symbol C39 [C]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(382.27 mm, 93.98 mm): Symbol #PWR514 [GND]
+    @(378.46 mm, 91.44 mm): Symbol #PWR514 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(378.46 mm, 181.61 mm): Symbol #PWR535 [+3V3_SNS]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'DroneLib'
+    ; warning
+    @(378.46 mm, 195.58 mm): Symbol R25 [R]
 
 ***** Sheet /2. Power Supply & ADC/
 
 ***** Sheet /6. 4-in-1 ESC & Motors/
 
-***** Sheet /3. STM32H743 Core & USB/
+***** Sheet /3. MCU Core, USB & SWD/
 
 ***** Sheet /7. Video, OSD & PIT Switch/
 
-***** Sheet /4. STM32H743 Buses & IO/
+***** Sheet /4. MCU Buses, UART & TIM/
 
 ***** Sheet /8. Ports, CAN & Blackbox/
 
 ***** Sheet /5. Sensors (IMU/Baro/Mag)/
 
- ** ERC messages: 301  Errors 0  Warnings 301
+ ** ERC messages: 337  Errors 0  Warnings 337
 
  ** Ignored checks:
     - Global label only appears once in the schematic
