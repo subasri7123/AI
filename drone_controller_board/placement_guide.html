@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DRONE_FC Rev 5.0 — Interactive PCB Placement Guide</title>
+  <title>DRONE_FC Rev 5.1 — Interactive PCB Placement Guide</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .board-svg { touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -19,7 +19,7 @@
     <!-- Top Header -->
     <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
       <div>
-        <h1 class="text-base sm:text-lg font-semibold leading-tight">DRONE_FC Rev 5.0 — Interactive Placement Guide</h1>
+        <h1 class="text-base sm:text-lg font-semibold leading-tight">DRONE_FC Rev 5.1 — Interactive Placement Guide</h1>
         <p class="text-xs text-[var(--muted-foreground)]">Drag, rotate (<kbd class="px-1 rounded bg-[var(--card)] border border-[var(--border)]">R</kbd>), flip side (<kbd class="px-1 rounded bg-[var(--card)] border border-[var(--border)]">F</kbd>), then click <strong>Copy Guide</strong> and paste it in chat.</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -186,135 +186,7 @@
   </div>
 
 <script>
-const DEFAULT_COMPONENTS = [
-  {"ref":"U5","val":"STM32H743VIT6","pkg":"LQFP100","side":"F","x":18.25,"y":18.25,"rot":0,"cw":16.2,"ch":16.2,"cat":"mcu"},
-  {"ref":"J1","val":"XT60_VBAT","pkg":"PAD_XT60","side":"F","x":9.8,"y":2.0,"rot":0,"cw":7.2,"ch":2.8,"cat":"conn"},
-  {"ref":"J6","val":"AUX_M5_M8","pkg":"PADS_4","side":"F","x":17.5,"y":2.0,"rot":0,"cw":6.4,"ch":1.9,"cat":"conn"},
-  {"ref":"J19","val":"WS2812B_LED","pkg":"PADS_3","side":"F","x":24.0,"y":2.0,"rot":0,"cw":4.8,"ch":1.9,"cat":"conn"},
-  {"ref":"J4","val":"BUZZER_5V","pkg":"PADS_2","side":"F","x":28.8,"y":2.0,"rot":0,"cw":3.2,"ch":1.9,"cat":"conn"},
-  {"ref":"J15","val":"I2C1_EXP","pkg":"PADS_4","side":"F","x":10.2,"y":5.1,"rot":0,"cw":6.4,"ch":1.9,"cat":"conn"},
-  {"ref":"R26","val":"33R","pkg":"R0402","side":"F","x":14.5,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R27","val":"33R","pkg":"R0402","side":"F","x":15.6,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R28","val":"33R","pkg":"R0402","side":"F","x":16.7,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R29","val":"33R","pkg":"R0402","side":"F","x":17.8,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R30","val":"33R","pkg":"R0402","side":"F","x":18.9,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R31","val":"33R","pkg":"R0402","side":"F","x":20.0,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R32","val":"33R","pkg":"R0402","side":"F","x":21.1,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R33","val":"33R","pkg":"R0402","side":"F","x":22.2,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R39","val":"330R","pkg":"R0402","side":"F","x":24.2,"y":5.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R40","val":"1k","pkg":"R0402","side":"F","x":25.8,"y":5.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R41","val":"100k","pkg":"R0402","side":"F","x":27.4,"y":5.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R42","val":"10k","pkg":"R0402","side":"F","x":29.0,"y":5.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R24","val":"4.7k","pkg":"R0402","side":"F","x":10.6,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R25","val":"4.7k","pkg":"R0402","side":"F","x":12.1,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"C20","val":"100nF","pkg":"C0402","side":"F","x":13.6,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C21","val":"100nF","pkg":"C0402","side":"F","x":15.1,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C24","val":"4.7uF","pkg":"C0402","side":"F","x":16.6,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C25","val":"100nF","pkg":"C0402","side":"F","x":18.1,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C26","val":"100nF","pkg":"C0402","side":"F","x":19.6,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C27","val":"100nF","pkg":"C0402","side":"F","x":21.1,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C28","val":"100nF","pkg":"C0402","side":"F","x":22.6,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C29","val":"100nF","pkg":"C0402","side":"F","x":24.1,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"FB1","val":"600R","pkg":"R0603","side":"F","x":26.2,"y":8.8,"rot":0,"cw":2.0,"ch":1.2,"cat":"mcu"},
-  {"ref":"SW1","val":"BOOT0","pkg":"SW_PCM12","side":"F","x":2.0,"y":11.0,"rot":270,"cw":6.8,"ch":2.8,"cat":"mcu"},
-  {"ref":"SW2","val":"NRST","pkg":"SW_EVQP7","side":"F","x":2.0,"y":26.0,"rot":270,"cw":3.9,"ch":3.1,"cat":"mcu"},
-  {"ref":"LD1","val":"PWR_GRN","pkg":"LED0603","side":"F","x":2.2,"y":16.6,"rot":0,"cw":2.0,"ch":1.2,"cat":"led"},
-  {"ref":"LD2","val":"BLUE","pkg":"LED0603","side":"F","x":2.2,"y":18.5,"rot":0,"cw":2.0,"ch":1.2,"cat":"led"},
-  {"ref":"LD3","val":"AMBER","pkg":"LED0603","side":"F","x":2.2,"y":20.4,"rot":0,"cw":2.0,"ch":1.2,"cat":"led"},
-  {"ref":"R20","val":"1k","pkg":"R0402","side":"F","x":4.2,"y":16.6,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R21","val":"1k","pkg":"R0402","side":"F","x":4.2,"y":18.5,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R22","val":"1k","pkg":"R0402","side":"F","x":4.2,"y":20.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"U10","val":"BMM150 [DNP]","pkg":"LGA12_MAG","side":"F","x":7.7,"y":10.8,"rot":0,"cw":2.3,"ch":2.3,"cat":"sensor"},
-  {"ref":"C36","val":"100nF","pkg":"C0402","side":"F","x":7.7,"y":12.7,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"U7","val":"ICM-42688-P","pkg":"LGA14_IMU","side":"F","x":7.7,"y":14.9,"rot":0,"cw":3.3,"ch":2.8,"cat":"sensor"},
-  {"ref":"C37","val":"1uF","pkg":"C0402","side":"F","x":7.7,"y":17.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C38","val":"100nF","pkg":"C0402","side":"F","x":7.7,"y":18.1,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"U8","val":"ICM-42688-P","pkg":"LGA14_IMU","side":"F","x":7.7,"y":20.3,"rot":0,"cw":3.3,"ch":2.8,"cat":"sensor"},
-  {"ref":"C39","val":"1uF","pkg":"C0402","side":"F","x":7.7,"y":22.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"U9","val":"BMP388","pkg":"LGA10_BARO","side":"F","x":7.7,"y":24.4,"rot":0,"cw":2.3,"ch":2.3,"cat":"sensor"},
-  {"ref":"C40","val":"100nF","pkg":"C0402","side":"F","x":7.7,"y":26.3,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"J2","val":"USB-C_16P","pkg":"USB_C","side":"F","x":34.0,"y":18.25,"rot":90,"cw":9.2,"ch":7.6,"cat":"conn"},
-  {"ref":"U6","val":"USBLC6-2SC6","pkg":"SOT23_6","side":"F","x":28.4,"y":18.25,"rot":90,"cw":3.0,"ch":3.0,"cat":"conn"},
-  {"ref":"R16","val":"5.1k","pkg":"R0402","side":"F","x":28.4,"y":15.1,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R17","val":"5.1k","pkg":"R0402","side":"F","x":28.4,"y":21.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"Y1","val":"8MHz","pkg":"XTAL3225","side":"F","x":28.8,"y":12.0,"rot":90,"cw":3.5,"ch":2.8,"cat":"mcu"},
-  {"ref":"C22","val":"20pF","pkg":"C0402","side":"F","x":28.8,"y":9.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C23","val":"20pF","pkg":"C0402","side":"F","x":28.8,"y":14.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"U3","val":"AP2112K-3.3","pkg":"SOT23_5","side":"F","x":28.8,"y":24.6,"rot":0,"cw":3.0,"ch":3.0,"cat":"power"},
-  {"ref":"FB2","val":"600R","pkg":"R0603","side":"F","x":28.8,"y":28.0,"rot":0,"cw":2.0,"ch":1.2,"cat":"mcu"},
-  {"ref":"C41","val":"100nF","pkg":"C0402","side":"F","x":6.8,"y":28.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C45","val":"100nF","pkg":"C0402","side":"F","x":8.4,"y":28.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C48","val":"100nF","pkg":"C0402","side":"F","x":10.0,"y":28.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C33","val":"2.2uF","pkg":"C0402","side":"F","x":11.6,"y":27.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C34","val":"2.2uF","pkg":"C0402","side":"F","x":13.2,"y":27.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C19","val":"10uF","pkg":"C0603","side":"F","x":15.2,"y":27.4,"rot":0,"cw":2.0,"ch":1.2,"cat":"cap"},
-  {"ref":"C14","val":"10uF","pkg":"C0603","side":"F","x":17.6,"y":27.4,"rot":0,"cw":2.0,"ch":1.2,"cat":"cap"},
-  {"ref":"C16","val":"10uF","pkg":"C0603","side":"F","x":20.0,"y":27.4,"rot":0,"cw":2.0,"ch":1.2,"cat":"cap"},
-  {"ref":"C17","val":"10uF","pkg":"C0603","side":"F","x":22.4,"y":27.4,"rot":0,"cw":2.0,"ch":1.2,"cat":"cap"},
-  {"ref":"R14","val":"1k","pkg":"R0402","side":"F","x":24.4,"y":27.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R15","val":"10k","pkg":"R0402","side":"F","x":25.9,"y":27.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R23","val":"100k","pkg":"R0402","side":"F","x":8.6,"y":30.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R36","val":"4.7k","pkg":"R0402","side":"F","x":10.2,"y":30.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R37","val":"4.7k","pkg":"R0402","side":"F","x":11.8,"y":30.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R45","val":"10k","pkg":"R0402","side":"F","x":13.4,"y":30.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"J3","val":"SWD_HDR","pkg":"PADS_4","side":"F","x":10.2,"y":34.2,"rot":0,"cw":6.4,"ch":1.9,"cat":"conn"},
-  {"ref":"J13","val":"TELEM_UART3","pkg":"PADS_4","side":"F","x":17.6,"y":34.2,"rot":0,"cw":6.4,"ch":1.9,"cat":"conn"},
-  {"ref":"J14","val":"SPARE_UART7","pkg":"PADS_4","side":"F","x":25.0,"y":34.2,"rot":0,"cw":6.4,"ch":1.9,"cat":"conn"},
-  {"ref":"J9","val":"CAM_PWR_SEL","pkg":"PADS_3","side":"F","x":24.8,"y":31.2,"rot":0,"cw":4.8,"ch":1.9,"cat":"video"},
-  {"ref":"J5","val":"4IN1_ESC_8P","pkg":"JST_SH8","side":"B","x":12.2,"y":2.8,"rot":0,"cw":9.8,"ch":4.2,"cat":"conn"},
-  {"ref":"J11","val":"GPS_MAG_6P","pkg":"JST_GH6","side":"B","x":23.6,"y":3.0,"rot":0,"cw":9.5,"ch":4.8,"cat":"conn"},
-  {"ref":"J10","val":"DJI_O3_HD_VTX","pkg":"JST_SH6","side":"B","x":11.6,"y":33.6,"rot":180,"cw":7.8,"ch":4.2,"cat":"video"},
-  {"ref":"J12","val":"RC_RX_ELRS","pkg":"JST_SH4","side":"B","x":19.6,"y":33.6,"rot":180,"cw":5.8,"ch":4.0,"cat":"conn"},
-  {"ref":"J16","val":"DRONECAN_4P","pkg":"JST_GH4","side":"B","x":27.0,"y":33.4,"rot":180,"cw":7.0,"ch":4.8,"cat":"conn"},
-  {"ref":"J7","val":"CAM1_IN","pkg":"JST_SH3","side":"B","x":2.9,"y":12.5,"rot":90,"cw":4.8,"ch":4.0,"cat":"video"},
-  {"ref":"J8","val":"ANALOG_VTX","pkg":"JST_SH4","side":"B","x":2.9,"y":23.5,"rot":90,"cw":5.8,"ch":4.0,"cat":"video"},
-  {"ref":"C1","val":"47-100uF/35V Tant","pkg":"CP_TANT_D","side":"B","x":10.6,"y":9.2,"rot":0,"cw":7.6,"ch":4.6,"cat":"power"},
-  {"ref":"D1","val":"SMBJ30A","pkg":"D_SMB","side":"B","x":18.6,"y":8.0,"rot":0,"cw":5.5,"ch":3.8,"cat":"power"},
-  {"ref":"D4","val":"SS54 (5A)","pkg":"D_SMA","side":"B","x":25.0,"y":8.0,"rot":0,"cw":4.9,"ch":2.9,"cat":"power"},
-  {"ref":"D5","val":"SS14 (1A)","pkg":"D_SOD123","side":"B","x":30.2,"y":8.0,"rot":0,"cw":3.8,"ch":1.9,"cat":"power"},
-  {"ref":"U1","val":"TPS54360DDAR","pkg":"SOIC8_EP","side":"B","x":9.8,"y":15.6,"rot":0,"cw":6.0,"ch":5.1,"cat":"power"},
-  {"ref":"L1","val":"10uH/5A","pkg":"L_5030","side":"B","x":16.5,"y":15.6,"rot":0,"cw":5.4,"ch":5.4,"cat":"power"},
-  {"ref":"D2","val":"SS36","pkg":"D_SMA","side":"B","x":9.8,"y":20.4,"rot":0,"cw":4.9,"ch":2.9,"cat":"power"},
-  {"ref":"U2","val":"TPS54360DDAR","pkg":"SOIC8_EP","side":"B","x":23.6,"y":15.6,"rot":0,"cw":6.0,"ch":5.1,"cat":"power"},
-  {"ref":"L2","val":"15uH/3A","pkg":"L_5020","side":"B","x":30.4,"y":15.6,"rot":0,"cw":5.4,"ch":5.4,"cat":"power"},
-  {"ref":"D3","val":"SS36","pkg":"D_SMA","side":"B","x":23.6,"y":20.4,"rot":0,"cw":4.9,"ch":2.9,"cat":"power"},
-  {"ref":"U11","val":"AT7456E","pkg":"HTSSOP28","side":"B","x":11.4,"y":26.8,"rot":90,"cw":6.6,"ch":10.1,"cat":"video"},
-  {"ref":"Y2","val":"27MHz","pkg":"XTAL3225","side":"B","x":18.6,"y":26.8,"rot":90,"cw":3.5,"ch":2.8,"cat":"video"},
-  {"ref":"U13","val":"W25Q128 (16MB)","pkg":"SOIC8","side":"B","x":23.8,"y":26.8,"rot":0,"cw":6.0,"ch":5.1,"cat":"conn"},
-  {"ref":"U12","val":"TJA1051T/3/1J","pkg":"SOIC8","side":"B","x":30.8,"y":26.8,"rot":0,"cw":6.0,"ch":5.1,"cat":"conn"},
-  {"ref":"C3","val":"10uF/50V","pkg":"C1206","side":"B","x":16.9,"y":10.9,"rot":0,"cw":3.7,"ch":1.9,"cat":"cap"},
-  {"ref":"C9","val":"10uF/50V","pkg":"C1206","side":"B","x":21.3,"y":10.9,"rot":0,"cw":3.7,"ch":1.9,"cat":"cap"},
-  {"ref":"C7","val":"22uF/16V","pkg":"C0805","side":"B","x":14.8,"y":19.8,"rot":0,"cw":2.5,"ch":1.6,"cat":"cap"},
-  {"ref":"C8","val":"22uF/16V","pkg":"C0805","side":"B","x":17.6,"y":19.8,"rot":0,"cw":2.5,"ch":1.6,"cat":"cap"},
-  {"ref":"C13","val":"22uF/25V","pkg":"C0805","side":"B","x":28.4,"y":19.8,"rot":0,"cw":2.5,"ch":1.6,"cat":"cap"},
-  {"ref":"C15","val":"22uF/25V","pkg":"C0805","side":"B","x":31.4,"y":19.8,"rot":0,"cw":2.5,"ch":1.6,"cat":"cap"},
-  {"ref":"Q1","val":"2N7002","pkg":"SOT23","side":"B","x":27.6,"y":22.6,"rot":0,"cw":2.9,"ch":2.5,"cat":"conn"},
-  {"ref":"Q2","val":"2N7002","pkg":"SOT23","side":"B","x":31.0,"y":22.6,"rot":0,"cw":2.9,"ch":2.5,"cat":"video"},
-  {"ref":"Q3","val":"AO3401A","pkg":"SOT23","side":"B","x":34.1,"y":22.6,"rot":0,"cw":2.9,"ch":2.5,"cat":"video"},
-  {"ref":"C2","val":"100nF/50V","pkg":"C0402","side":"B","x":6.4,"y":12.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C5","val":"2.2nF","pkg":"C0402","side":"B","x":8.0,"y":12.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C6","val":"100nF","pkg":"C0402","side":"B","x":9.6,"y":12.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C11","val":"100nF","pkg":"C0402","side":"B","x":23.9,"y":12.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"C12","val":"2.2nF","pkg":"C0402","side":"B","x":25.4,"y":12.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
-  {"ref":"R1","val":"100k","pkg":"R0603","side":"B","x":27.2,"y":11.2,"rot":0,"cw":2.0,"ch":1.2,"cat":"res"},
-  {"ref":"R2","val":"22k","pkg":"R0603","side":"B","x":29.6,"y":11.2,"rot":0,"cw":2.0,"ch":1.2,"cat":"res"},
-  {"ref":"R43","val":"100k","pkg":"R0603","side":"B","x":32.0,"y":11.2,"rot":0,"cw":2.0,"ch":1.2,"cat":"res"},
-  {"ref":"R44","val":"22k","pkg":"R0603","side":"B","x":34.2,"y":11.2,"rot":0,"cw":2.0,"ch":1.2,"cat":"res"},
-  {"ref":"R3","val":"162k","pkg":"R0402","side":"B","x":12.6,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R4","val":"15k","pkg":"R0402","side":"B","x":14.1,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R5","val":"52.3k 1%","pkg":"R0402","side":"B","x":15.6,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R6","val":"10k 1%","pkg":"R0402","side":"B","x":17.1,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R7","val":"102k 1%","pkg":"R0402","side":"B","x":18.6,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R8","val":"10k 1%","pkg":"R0402","side":"B","x":20.1,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R9","val":"15k","pkg":"R0402","side":"B","x":26.9,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R10","val":"162k","pkg":"R0402","side":"B","x":28.4,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R11","val":"1k","pkg":"R0402","side":"B","x":29.9,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R12","val":"180k","pkg":"R0402","side":"B","x":31.4,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R13","val":"10k","pkg":"R0402","side":"B","x":32.9,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R34","val":"75R","pkg":"R0402","side":"B","x":13.6,"y":22.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R35","val":"75R","pkg":"R0402","side":"B","x":15.2,"y":22.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
-  {"ref":"R38","val":"120R","pkg":"R0402","side":"B","x":30.8,"y":30.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"}
-];
+const DEFAULT_COMPONENTS = [{"ref":"U5","val":"STM32H743VIT6","pkg":"LQFP100","side":"F","x":18.25,"y":18.25,"rot":0,"cw":16.2,"ch":16.2,"cat":"mcu"},{"ref":"J1","val":"XT60_VBAT","pkg":"PAD_XT60","side":"F","x":9.8,"y":2.0,"rot":0,"cw":7.2,"ch":2.8,"cat":"conn"},{"ref":"J6","val":"AUX_M5_M8","pkg":"PADS_4","side":"F","x":17.5,"y":2.0,"rot":0,"cw":6.4,"ch":1.9,"cat":"conn"},{"ref":"J19","val":"WS2812B_LED","pkg":"PADS_3","side":"F","x":24.0,"y":2.0,"rot":0,"cw":4.8,"ch":1.9,"cat":"conn"},{"ref":"J4","val":"BUZZER_5V","pkg":"PADS_2","side":"F","x":28.8,"y":2.0,"rot":0,"cw":3.2,"ch":1.9,"cat":"conn"},{"ref":"J15","val":"I2C1_EXP","pkg":"PADS_4","side":"F","x":10.2,"y":5.1,"rot":0,"cw":6.4,"ch":1.9,"cat":"conn"},{"ref":"R26","val":"33R","pkg":"R0402","side":"F","x":14.5,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R27","val":"33R","pkg":"R0402","side":"F","x":15.6,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R28","val":"33R","pkg":"R0402","side":"F","x":16.7,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R29","val":"33R","pkg":"R0402","side":"F","x":17.8,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R30","val":"33R","pkg":"R0402","side":"F","x":18.9,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R31","val":"33R","pkg":"R0402","side":"F","x":20.0,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R32","val":"33R","pkg":"R0402","side":"F","x":21.1,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R33","val":"33R","pkg":"R0402","side":"F","x":22.2,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R39","val":"330R","pkg":"R0402","side":"F","x":24.2,"y":5.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R40","val":"1k","pkg":"R0402","side":"F","x":25.8,"y":5.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R41","val":"100k","pkg":"R0402","side":"F","x":27.4,"y":5.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R42","val":"10k","pkg":"R0402","side":"F","x":29.0,"y":5.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R24","val":"4.7k","pkg":"R0402","side":"F","x":10.6,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R25","val":"4.7k","pkg":"R0402","side":"F","x":12.1,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"C20","val":"100nF","pkg":"C0402","side":"F","x":13.6,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C21","val":"100nF","pkg":"C0402","side":"F","x":15.1,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C24","val":"4.7uF","pkg":"C0402","side":"F","x":16.6,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C25","val":"100nF","pkg":"C0402","side":"F","x":18.1,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C26","val":"100nF","pkg":"C0402","side":"F","x":19.6,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C27","val":"100nF","pkg":"C0402","side":"F","x":21.1,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C28","val":"100nF","pkg":"C0402","side":"F","x":22.6,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C29","val":"100nF","pkg":"C0402","side":"F","x":24.1,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"FB1","val":"600R","pkg":"R0603","side":"F","x":26.2,"y":8.8,"rot":0,"cw":2.0,"ch":1.2,"cat":"mcu"},{"ref":"SW1","val":"BOOT0","pkg":"SW_PCM12","side":"F","x":2.0,"y":11.0,"rot":270,"cw":6.8,"ch":2.8,"cat":"mcu"},{"ref":"SW2","val":"NRST","pkg":"SW_EVQP7","side":"F","x":2.0,"y":26.0,"rot":270,"cw":3.9,"ch":3.1,"cat":"mcu"},{"ref":"LD1","val":"PWR_GRN","pkg":"LED0603","side":"F","x":2.2,"y":16.6,"rot":0,"cw":2.0,"ch":1.2,"cat":"led"},{"ref":"LD2","val":"BLUE","pkg":"LED0603","side":"F","x":2.2,"y":18.5,"rot":0,"cw":2.0,"ch":1.2,"cat":"led"},{"ref":"LD3","val":"AMBER","pkg":"LED0603","side":"F","x":2.2,"y":20.4,"rot":0,"cw":2.0,"ch":1.2,"cat":"led"},{"ref":"R20","val":"1k","pkg":"R0402","side":"F","x":4.2,"y":16.6,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R21","val":"1k","pkg":"R0402","side":"F","x":4.2,"y":18.5,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R22","val":"1k","pkg":"R0402","side":"F","x":4.2,"y":20.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"U10","val":"BMM150 [DNP]","pkg":"LGA12_MAG","side":"F","x":7.7,"y":10.8,"rot":0,"cw":2.3,"ch":2.3,"cat":"sensor"},{"ref":"C36","val":"100nF","pkg":"C0402","side":"F","x":7.7,"y":12.7,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"U7","val":"ICM-42688-P","pkg":"LGA14_IMU","side":"F","x":7.7,"y":14.9,"rot":0,"cw":3.3,"ch":2.8,"cat":"sensor"},{"ref":"C37","val":"1uF","pkg":"C0402","side":"F","x":7.7,"y":17.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C38","val":"100nF","pkg":"C0402","side":"F","x":7.7,"y":18.1,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"U8","val":"ICM-42688-P","pkg":"LGA14_IMU","side":"F","x":7.7,"y":20.3,"rot":0,"cw":3.3,"ch":2.8,"cat":"sensor"},{"ref":"C39","val":"1uF","pkg":"C0402","side":"F","x":7.7,"y":22.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"U9","val":"BMP388","pkg":"LGA10_BARO","side":"F","x":7.7,"y":24.4,"rot":0,"cw":2.3,"ch":2.3,"cat":"sensor"},{"ref":"C40","val":"100nF","pkg":"C0402","side":"F","x":7.7,"y":26.3,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"J2","val":"USB-C_16P","pkg":"USB_C","side":"F","x":34.0,"y":18.25,"rot":90,"cw":9.2,"ch":7.6,"cat":"conn"},{"ref":"U6","val":"USBLC6-2SC6","pkg":"SOT23_6","side":"F","x":28.4,"y":18.25,"rot":90,"cw":3.0,"ch":3.0,"cat":"conn"},{"ref":"R16","val":"5.1k","pkg":"R0402","side":"F","x":28.4,"y":15.1,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R17","val":"5.1k","pkg":"R0402","side":"F","x":28.4,"y":21.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"Y1","val":"8MHz","pkg":"XTAL3225","side":"F","x":28.8,"y":12.0,"rot":90,"cw":3.5,"ch":2.8,"cat":"mcu"},{"ref":"C22","val":"20pF","pkg":"C0402","side":"F","x":28.8,"y":9.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C23","val":"20pF","pkg":"C0402","side":"F","x":28.8,"y":14.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"U3","val":"AP2112K-3.3","pkg":"SOT23_5","side":"F","x":28.8,"y":24.6,"rot":0,"cw":3.0,"ch":3.0,"cat":"power"},{"ref":"FB2","val":"600R (+3V3->SNS)","pkg":"R0603","side":"F","x":28.8,"y":28.0,"rot":0,"cw":2.0,"ch":1.2,"cat":"mcu"},{"ref":"C41","val":"100nF","pkg":"C0402","side":"F","x":6.8,"y":28.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C45","val":"100nF","pkg":"C0402","side":"F","x":8.4,"y":28.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C48","val":"100nF","pkg":"C0402","side":"F","x":10.0,"y":28.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C33","val":"2.2uF","pkg":"C0402","side":"F","x":11.6,"y":27.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C34","val":"2.2uF","pkg":"C0402","side":"F","x":13.2,"y":27.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C19","val":"10uF","pkg":"C0603","side":"F","x":15.2,"y":27.4,"rot":0,"cw":2.0,"ch":1.2,"cat":"cap"},{"ref":"C14","val":"10uF","pkg":"C0603","side":"F","x":17.6,"y":27.4,"rot":0,"cw":2.0,"ch":1.2,"cat":"cap"},{"ref":"C16","val":"10uF","pkg":"C0603","side":"F","x":20.0,"y":27.4,"rot":0,"cw":2.0,"ch":1.2,"cat":"cap"},{"ref":"C17","val":"10uF","pkg":"C0603","side":"F","x":31.6,"y":24.8,"rot":0,"cw":2.0,"ch":1.2,"cat":"cap"},{"ref":"R14","val":"1k","pkg":"R0402","side":"F","x":24.4,"y":27.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R15","val":"10k","pkg":"R0402","side":"F","x":25.9,"y":27.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R23","val":"100k","pkg":"R0402","side":"F","x":8.6,"y":30.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R36","val":"4.7k","pkg":"R0402","side":"F","x":10.2,"y":30.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R37","val":"4.7k","pkg":"R0402","side":"F","x":11.8,"y":30.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R45","val":"10k","pkg":"R0402","side":"F","x":13.4,"y":30.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"J3","val":"SWD_HDR","pkg":"PADS_4","side":"F","x":10.2,"y":34.2,"rot":0,"cw":6.4,"ch":1.9,"cat":"conn"},{"ref":"J13","val":"TELEM_UART3","pkg":"PADS_4","side":"F","x":17.6,"y":34.2,"rot":0,"cw":6.4,"ch":1.9,"cat":"conn"},{"ref":"J14","val":"SPARE_UART7","pkg":"PADS_4","side":"F","x":25.0,"y":34.2,"rot":0,"cw":6.4,"ch":1.9,"cat":"conn"},{"ref":"J9","val":"CAM_PWR_SEL","pkg":"PADS_3","side":"F","x":24.8,"y":31.2,"rot":0,"cw":4.8,"ch":1.9,"cat":"video"},{"ref":"J5","val":"4IN1_ESC_8P","pkg":"JST_SH8","side":"B","x":12.2,"y":2.8,"rot":0,"cw":9.8,"ch":4.2,"cat":"conn"},{"ref":"J11","val":"GPS_MAG_6P","pkg":"JST_GH6","side":"B","x":23.6,"y":3.0,"rot":0,"cw":9.5,"ch":4.8,"cat":"conn"},{"ref":"J10","val":"DJI_O3_HD_VTX","pkg":"JST_SH6","side":"B","x":11.6,"y":33.6,"rot":180,"cw":7.8,"ch":4.2,"cat":"video"},{"ref":"J12","val":"RC_RX_ELRS","pkg":"JST_SH4","side":"B","x":19.6,"y":33.6,"rot":180,"cw":5.8,"ch":4.0,"cat":"conn"},{"ref":"J16","val":"DRONECAN_4P","pkg":"JST_GH4","side":"B","x":27.0,"y":33.4,"rot":180,"cw":7.0,"ch":4.8,"cat":"conn"},{"ref":"J7","val":"CAM1_IN","pkg":"JST_SH3","side":"B","x":2.9,"y":12.5,"rot":90,"cw":4.8,"ch":4.0,"cat":"video"},{"ref":"J8","val":"ANALOG_VTX","pkg":"JST_SH4","side":"B","x":2.9,"y":23.5,"rot":90,"cw":5.8,"ch":4.0,"cat":"video"},{"ref":"C1","val":"47-100uF/35V Tant","pkg":"CP_TANT_D","side":"B","x":10.6,"y":9.2,"rot":0,"cw":7.6,"ch":4.6,"cat":"power"},{"ref":"D1","val":"SMBJ30A","pkg":"D_SMB","side":"B","x":18.6,"y":8.0,"rot":0,"cw":5.5,"ch":3.8,"cat":"power"},{"ref":"D4","val":"SS54 (5A)","pkg":"D_SMA","side":"B","x":25.0,"y":8.0,"rot":0,"cw":4.9,"ch":2.9,"cat":"power"},{"ref":"D5","val":"SS14 (1A)","pkg":"D_SOD123","side":"B","x":30.2,"y":8.0,"rot":0,"cw":3.8,"ch":1.9,"cat":"power"},{"ref":"U1","val":"TPS54360DDAR","pkg":"SOIC8_EP","side":"B","x":9.8,"y":15.6,"rot":0,"cw":6.0,"ch":5.1,"cat":"power"},{"ref":"L1","val":"10uH/5A","pkg":"L_5030","side":"B","x":16.5,"y":15.6,"rot":0,"cw":5.4,"ch":5.4,"cat":"power"},{"ref":"D2","val":"SS36","pkg":"D_SMA","side":"B","x":9.8,"y":20.4,"rot":0,"cw":4.9,"ch":2.9,"cat":"power"},{"ref":"U2","val":"TPS54360DDAR","pkg":"SOIC8_EP","side":"B","x":23.6,"y":15.6,"rot":0,"cw":6.0,"ch":5.1,"cat":"power"},{"ref":"L2","val":"15uH/3A","pkg":"L_5020","side":"B","x":30.4,"y":15.6,"rot":0,"cw":5.4,"ch":5.4,"cat":"power"},{"ref":"D3","val":"SS36","pkg":"D_SMA","side":"B","x":23.6,"y":20.4,"rot":0,"cw":4.9,"ch":2.9,"cat":"power"},{"ref":"U11","val":"AT7456E","pkg":"HTSSOP28","side":"B","x":11.4,"y":26.8,"rot":90,"cw":6.6,"ch":10.1,"cat":"video"},{"ref":"Y2","val":"27MHz","pkg":"XTAL3225","side":"B","x":18.6,"y":26.8,"rot":90,"cw":3.5,"ch":2.8,"cat":"video"},{"ref":"U13","val":"W25Q128 (16MB)","pkg":"SOIC8","side":"B","x":23.8,"y":26.8,"rot":0,"cw":6.0,"ch":5.1,"cat":"conn"},{"ref":"U12","val":"TJA1051T/3/1J","pkg":"SOIC8","side":"B","x":30.8,"y":26.8,"rot":0,"cw":6.0,"ch":5.1,"cat":"conn"},{"ref":"C3","val":"10uF/50V","pkg":"C1206","side":"B","x":16.9,"y":10.9,"rot":0,"cw":3.7,"ch":1.9,"cat":"cap"},{"ref":"C9","val":"10uF/50V","pkg":"C1206","side":"B","x":21.3,"y":10.9,"rot":0,"cw":3.7,"ch":1.9,"cat":"cap"},{"ref":"C7","val":"22uF/16V","pkg":"C0805","side":"B","x":14.8,"y":19.8,"rot":0,"cw":2.5,"ch":1.6,"cat":"cap"},{"ref":"C8","val":"22uF/16V","pkg":"C0805","side":"B","x":17.6,"y":19.8,"rot":0,"cw":2.5,"ch":1.6,"cat":"cap"},{"ref":"C13","val":"22uF/25V","pkg":"C0805","side":"B","x":28.4,"y":19.8,"rot":0,"cw":2.5,"ch":1.6,"cat":"cap"},{"ref":"C15","val":"22uF/25V","pkg":"C0805","side":"B","x":31.4,"y":19.8,"rot":0,"cw":2.5,"ch":1.6,"cat":"cap"},{"ref":"Q1","val":"2N7002","pkg":"SOT23","side":"B","x":27.6,"y":22.6,"rot":0,"cw":2.9,"ch":2.5,"cat":"conn"},{"ref":"Q2","val":"2N7002","pkg":"SOT23","side":"B","x":31.0,"y":22.6,"rot":0,"cw":2.9,"ch":2.5,"cat":"video"},{"ref":"Q3","val":"AO3401A","pkg":"SOT23","side":"B","x":34.1,"y":22.6,"rot":0,"cw":2.9,"ch":2.5,"cat":"video"},{"ref":"C2","val":"100nF/50V","pkg":"C0402","side":"B","x":6.4,"y":12.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C5","val":"2.2nF","pkg":"C0402","side":"B","x":8.0,"y":12.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C6","val":"100nF","pkg":"C0402","side":"B","x":9.6,"y":12.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C11","val":"100nF","pkg":"C0402","side":"B","x":23.9,"y":12.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C12","val":"2.2nF","pkg":"C0402","side":"B","x":25.4,"y":12.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"R1","val":"100k","pkg":"R0603","side":"B","x":27.2,"y":11.2,"rot":0,"cw":2.0,"ch":1.2,"cat":"res"},{"ref":"R2","val":"22k","pkg":"R0603","side":"B","x":29.6,"y":11.2,"rot":0,"cw":2.0,"ch":1.2,"cat":"res"},{"ref":"R43","val":"100k","pkg":"R0603","side":"B","x":32.0,"y":11.2,"rot":0,"cw":2.0,"ch":1.2,"cat":"res"},{"ref":"R44","val":"22k","pkg":"R0603","side":"B","x":34.2,"y":11.2,"rot":0,"cw":2.0,"ch":1.2,"cat":"res"},{"ref":"R3","val":"162k","pkg":"R0402","side":"B","x":12.6,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R4","val":"15k","pkg":"R0402","side":"B","x":14.1,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R5","val":"52.3k 1%","pkg":"R0402","side":"B","x":15.6,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R6","val":"10k 1%","pkg":"R0402","side":"B","x":17.1,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R7","val":"102k 1%","pkg":"R0402","side":"B","x":18.6,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R8","val":"10k 1%","pkg":"R0402","side":"B","x":20.1,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R9","val":"15k","pkg":"R0402","side":"B","x":26.9,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R10","val":"162k","pkg":"R0402","side":"B","x":28.4,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R11","val":"1k","pkg":"R0402","side":"B","x":29.9,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R12","val":"180k","pkg":"R0402","side":"B","x":31.4,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R13","val":"10k","pkg":"R0402","side":"B","x":32.9,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R34","val":"75R","pkg":"R0402","side":"B","x":13.6,"y":22.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R35","val":"75R","pkg":"R0402","side":"B","x":15.2,"y":22.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R38","val":"120R","pkg":"R0402","side":"B","x":30.8,"y":30.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"C49","val":"100nF (VBUS)","pkg":"C0402","side":"F","x":28.4,"y":16.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C50","val":"1uF (VBUS)","pkg":"C0402","side":"F","x":28.4,"y":20.3,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C51","val":"100nF (U13)","pkg":"C0402","side":"B","x":23.8,"y":29.9,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C52","val":"100nF (U10)","pkg":"C0402","side":"F","x":7.7,"y":9.1,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C53","val":"100nF (NRST)","pkg":"C0402","side":"F","x":5.2,"y":28.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"C54","val":"100nF (U12)","pkg":"C0402","side":"B","x":29.0,"y":30.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},{"ref":"R46","val":"10k (NRST PU)","pkg":"R0402","side":"F","x":5.2,"y":27.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R47","val":"100k (BZ PD)","pkg":"R0402","side":"F","x":5.2,"y":22.1,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"R48","val":"100k (VTX PD)","pkg":"R0402","side":"F","x":5.2,"y":23.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},{"ref":"J21","val":"TX4 / PB9","pkg":"TP_1","side":"F","x":29.0,"y":31.2,"rot":0,"cw":1.8,"ch":1.8,"cat":"conn"},{"ref":"FID1","val":"Fiducial Top","pkg":"FIDUCIAL","side":"F","x":5.2,"y":6.8,"rot":0,"cw":2.2,"ch":2.2,"cat":"fid"},{"ref":"FID2","val":"Fiducial Top","pkg":"FIDUCIAL","side":"F","x":34.0,"y":7.8,"rot":0,"cw":2.2,"ch":2.2,"cat":"fid"},{"ref":"FID3","val":"Fiducial Top","pkg":"FIDUCIAL","side":"F","x":34.0,"y":29.0,"rot":0,"cw":2.2,"ch":2.2,"cat":"fid"},{"ref":"FID4","val":"Fiducial Bot","pkg":"FIDUCIAL","side":"B","x":2.4,"y":7.5,"rot":0,"cw":2.2,"ch":2.2,"cat":"fid"},{"ref":"FID5","val":"Fiducial Bot","pkg":"FIDUCIAL","side":"B","x":34.0,"y":7.8,"rot":0,"cw":2.2,"ch":2.2,"cat":"fid"},{"ref":"FID6","val":"Fiducial Bot","pkg":"FIDUCIAL","side":"B","x":6.4,"y":33.0,"rot":0,"cw":2.2,"ch":2.2,"cat":"fid"}];
 
 const CAT_COLORS = {
   mcu: "#3b82f6",
@@ -325,6 +197,7 @@ const CAT_COLORS = {
   led: "#eab308",
   cap: "#78716c",
   res: "#475569",
+  fid: "#facc15",
 };
 
 const OUTWARD_REFS = new Set(["J2","J5","J7","J8","J10","J11","J12","J16","SW1","SW2"]);
@@ -533,6 +406,24 @@ function render() {
     g.addEventListener("pointerdown", (ev) => startDrag(ev, c.ref));
   }
 
+
+  // Named GPIO/pad silkscreen callouts (Top view)
+  if (state.view === "F" || state.view === "X") {
+    const padLabels = [
+      [9.8, 0.75, "BAT+ GND"], [17.5, 0.75, "M5-M8"], [24.0, 0.75, "LED"], [28.8, 0.75, "BZ"],
+      [10.2, 6.9, "3V3|SCL1|SDA1|G"], [10.2, 32.7, "3V|DIO|CLK|G"],
+      [17.6, 32.7, "5V|TX3|RX3|G"], [25.0, 32.7, "5V|TX7|RX7|G"],
+      [24.8, 29.8, "5V|CAM|9V"], [29.0, 32.8, "TX4/PB9"]
+    ];
+    for (const [lx, ly, txt] of padLabels) {
+      const lt = el("text", {
+        x: lx, y: ly, "text-anchor": "middle", fill: "#e2e8f0",
+        "font-size": "0.78", "font-weight": "500", opacity: "0.85", "pointer-events": "none"
+      }, svg);
+      lt.textContent = txt;
+    }
+  }
+
   // Highlight active view buttons
   document.querySelectorAll(".view-btn").forEach(btn => {
     const active = btn.dataset.view === state.view;
@@ -731,7 +622,7 @@ document.getElementById("btnResetAll").onclick = () => {
   state.comps = structuredClone(DEFAULT_COMPONENTS);
   state.locked = {};
   state.selected = null;
-  flash("Reset to Rev 5.0 default");
+  flash("Reset to Rev 5.1 default");
   render();
 };
 

@@ -57,7 +57,7 @@ def parse_netlist(path: Path):
     nets = []
     pin_net = {}
     nets_section = text.split("\n\t(nets\n", 1)[-1] if "\n\t(nets\n" in text else text
-    for block in re.split(r'\n\t\t\(net\s+', nets_section)[1:]:
+    for block in re.split(r'\t\t\(net\s+', nets_section)[1:]:
         cm = re.search(r'\(code "(\d+)"\)\s*\(name "([^"]+)"\)', block)
         if not cm:
             continue
@@ -115,6 +115,16 @@ def gold_pads(n, pitch=1.55, pw=1.1, ph=1.7):
     return [(str(i + 1), x0 + i * pitch, 0.0, pw, ph, 0) for i in range(n)]
 
 PACKAGES = {
+        "FIDUCIAL": {
+        "cw": 2.2, "ch": 2.2,
+        "pads": [],
+        "model": None, "offset": (0, 0, 0), "mrot": (0, 0, 0),
+    },
+    "TP_1": {
+        "cw": 1.8, "ch": 1.8,
+        "pads": [("1", 0.0, 0.0, 1.2, 1.2, 0)],
+        "model": None, "offset": (0, 0, 0), "mrot": (0, 0, 0),
+    },
     "LQFP100": {
         "cw": 16.2, "ch": 16.2,
         "pads": qfp_smd(25, 0.5, 15.6, 1.2, 0.28),
@@ -449,7 +459,7 @@ PLACEMENTS = {
     "C19": ("C0603",     "F", 15.2,  27.4,  0),
     "C14": ("C0603",     "F", 17.6,  27.4,  0),
     "C16": ("C0603",     "F", 20.0,  27.4,  0),
-    "C17": ("C0603",     "F", 22.4,  27.4,  0),
+    "C17": ("C0603",     "F", 31.6,  24.8,  0),   # 10uF right beside U3 (+3V3 LDO)
     "R14": ("R0402",     "F", 24.4,  27.4,  0),
     "R15": ("R0402",     "F", 25.9,  27.4,  0),
     "R23": ("R0402",     "F",  8.6,  30.0,  0),
@@ -538,6 +548,24 @@ PLACEMENTS = {
     "R34": ("R0402",     "B", 13.6,  22.2,  0),
     "R35": ("R0402",     "B", 15.2,  22.2,  0),
     "R38": ("R0402",     "B", 30.8,  30.4,  0),
+    # --- Rev 5.1 kicad-happy audit fixes: decoupling, pull-up/down, fiducials & GPIO pad ---
+    "C49":  ("C0402",    "F", 28.4,  16.2,  0),   # 100nF USB_VBUS decoupling at J2
+    "C50":  ("C0402",    "F", 28.4,  20.3,  0),   # 1uF USB_VBUS bulk decoupling at J2
+    "C51":  ("C0402",    "B", 23.8,  29.9,  0),   # 100nF W25Q128 (U13) decoupling
+    "C52":  ("C0402",    "F",  7.7,   9.1,  0),   # 100nF BMM150 (U10) decoupling
+    "C53":  ("C0402",    "F",  5.2,  28.4,  0),   # 100nF NRST debounce cap near SW2
+    "C54":  ("C0402",    "B", 29.0,  30.4,  0),   # 100nF TJA1051T (U12) decoupling
+    "R46":  ("R0402",    "F",  5.2,  27.2,  0),   # 10k NRST pull-up to +3V3
+    "R47":  ("R0402",    "F",  5.2,  22.1,  0),   # 100k BUZZER_EN (PE2) pull-down
+    "R48":  ("R0402",    "F",  5.2,  23.2,  0),   # 100k VTX_PWR_EN (PE10) pull-down
+    "J21":  ("TP_1",     "F", 29.0,  31.2,  0),   # TX4 / PB9 broken-out GPIO pad
+    # Asymmetric SMT Fiducial Marks (3x Top, 3x Bottom — resolves FD-001)
+    "FID1": ("FIDUCIAL", "F",  5.2,   6.8,  0),
+    "FID2": ("FIDUCIAL", "F", 34.0,   7.8,  0),
+    "FID3": ("FIDUCIAL", "F", 34.0,  29.0,  0),
+    "FID4": ("FIDUCIAL", "B",  2.4,   7.5,  0),
+    "FID5": ("FIDUCIAL", "B", 34.0,   7.8,  0),
+    "FID6": ("FIDUCIAL", "B",  6.4,  33.0,  0),
 }
 
 def aabb(pkg_key, x, y, rot):
@@ -627,11 +655,26 @@ def footprint_sexp(ref, val, pkg_key, side, x, y, rot, pin_net):
     sw, sh = max(0.25, hw - 0.12), max(0.25, hh - 0.12)
     lines.append(f'    (fp_rect (start {-sw:.3f} {-sh:.3f}) (end {sw:.3f} {sh:.3f}) (stroke (width 0.09) (type solid)) (fill no) (layer "{silk_layer}") (uuid "{uid()}"))')
 
+    if pkg_key == "FIDUCIAL":
+        lines.append(f'    (pad "1" smd circle (at 0 0) (size 1.0 1.0) (layers "{cu_layer}" "{mask_layer}") (solder_mask_margin 0.5) (uuid "{uid()}"))')
     for pnum, px, py, pw, ph, prot in pkg["pads"]:
         py_local = py if is_front else -py
         net_info = pin_net.get((ref, pnum))
-        if ref == "FB2" and net_info is None:
-            net_info = (1, "+3V3") if pnum == "1" else (2, "+3V3_SNS")
+        if net_info is None:
+            extra_map = {
+                ("FB2", "1"): (1, "+3V3"),       ("FB2", "2"): (2, "+3V3_SNS"),
+                ("C49", "1"): (120, "USB_VBUS"), ("C49", "2"): (20, "GND"),
+                ("C50", "1"): (120, "USB_VBUS"), ("C50", "2"): (20, "GND"),
+                ("C51", "1"): (1, "+3V3"),       ("C51", "2"): (20, "GND"),
+                ("C52", "1"): (2, "+3V3_SNS"),   ("C52", "2"): (20, "GND"),
+                ("C53", "1"): (38, "NRST"),      ("C53", "2"): (20, "GND"),
+                ("C54", "1"): (1, "+3V3"),       ("C54", "2"): (20, "GND"),
+                ("R46", "1"): (1, "+3V3"),       ("R46", "2"): (38, "NRST"),
+                ("R47", "1"): (12, "BUZZER_EN"), ("R47", "2"): (20, "GND"),
+                ("R48", "1"): (121, "VTX_PWR_EN"), ("R48", "2"): (20, "GND"),
+                ("J21", "1"): (113, "UART4_TX"),
+            }
+            net_info = extra_map.get((ref, pnum))
         net_str = f' (net {net_info[0]} "{net_info[1]}")' if net_info else ""
         lines.append(
             f'    (pad "{pnum}" smd rect (at {px:.3f} {py_local:.3f} {prot}) '
@@ -681,7 +724,13 @@ def build_pcb():
   (gr_text "SWD" (at 10.2 35.8 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 0.48 0.48) (thickness 0.09))))
   (gr_text "UART3" (at 17.6 35.8 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 0.48 0.48) (thickness 0.09))))
   (gr_text "UART7" (at 25.0 35.8 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 0.48 0.48) (thickness 0.09))))
-  (gr_text "DRONE_FC H743 REV5" (at 18.25 6.8 0) (layer "B.SilkS") (uuid "{uid()}") (effects (font (size 0.55 0.55) (thickness 0.1)) (justify mirror)))'''
+  (gr_text "3V3 | SCL1 | SDA1 | G" (at 10.2 6.85 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 0.36 0.36) (thickness 0.07))))
+  (gr_text "5V|TX3|RX3|G" (at 17.6 32.8 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 0.36 0.36) (thickness 0.07))))
+  (gr_text "5V|TX7|RX7|G" (at 25.0 32.8 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 0.36 0.36) (thickness 0.07))))
+  (gr_text "3V|DIO|CLK|G" (at 10.2 32.8 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 0.36 0.36) (thickness 0.07))))
+  (gr_text "TX4/PB9" (at 29.0 32.7 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 0.36 0.36) (thickness 0.07))))
+  (gr_text "5V|CAM|9V" (at 24.8 29.8 0) (layer "F.SilkS") (uuid "{uid()}") (effects (font (size 0.36 0.36) (thickness 0.07))))
+  (gr_text "DRONE_FC H743 REV5.1" (at 18.25 6.8 0) (layer "B.SilkS") (uuid "{uid()}") (effects (font (size 0.55 0.55) (thickness 0.1)) (justify mirror)))'''
 
     pcb = f'''(kicad_pcb
   (version 20241229)
