@@ -38,7 +38,7 @@ HOLES = [
 ]
 
 # Intentionally removed parts from Rev 4.0 netlist
-REMOVED_REFS = {"J18", "U14", "J20"}
+REMOVED_REFS = {"J18", "U14", "J20", "U4"}
 
 def uid():
     return str(uuid.uuid4())
@@ -438,7 +438,7 @@ PLACEMENTS = {
     "C22": ("C0402",     "F", 28.8,   9.4,  0),
     "C23":  ("C0402",     "F", 28.8,  14.2,  0),   # adjusted below if touching Y1
     "U3":  ("SOT23_5",   "F", 28.8,  24.6,  0),   # AP2112K-3.3 (+3V3 MCU)
-    "U4":  ("SOT23_5",   "F", 28.8,  28.3,  0),   # AP2112K-3.3 (+3V3_SNS)
+    "FB2": ("R0603",     "F", 28.8,  28.0,  0),   # 600R ferrite bead (+3V3 -> +3V3_SNS filter)
 
     # South decoupling + neat gold solder pad strip
     "C41": ("C0402",     "F",  6.8,  28.0,  0),
@@ -630,6 +630,8 @@ def footprint_sexp(ref, val, pkg_key, side, x, y, rot, pin_net):
     for pnum, px, py, pw, ph, prot in pkg["pads"]:
         py_local = py if is_front else -py
         net_info = pin_net.get((ref, pnum))
+        if ref == "FB2" and net_info is None:
+            net_info = (1, "+3V3") if pnum == "1" else (2, "+3V3_SNS")
         net_str = f' (net {net_info[0]} "{net_info[1]}")' if net_info else ""
         lines.append(
             f'    (pad "{pnum}" smd rect (at {px:.3f} {py_local:.3f} {prot}) '
