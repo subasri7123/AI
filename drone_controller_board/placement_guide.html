@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRONE_FC Rev 5.0 — Interactive PCB Placement Guide</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .board-svg { touch-action: none; user-select: none; -webkit-user-select: none; }
+    .comp-group { cursor: grab; }
+    .comp-group:active { cursor: grabbing; }
+    .comp-locked { cursor: not-allowed; }
+    .comp-selected rect.body { stroke-width: 0.38 !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="max-w-7xl mx-auto p-3 sm:p-4 space-y-3">
+    <!-- Top Header -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+      <div>
+        <h1 class="text-base sm:text-lg font-semibold leading-tight">DRONE_FC Rev 5.0 — Interactive Placement Guide</h1>
+        <p class="text-xs text-[var(--muted-foreground)]">Drag, rotate (<kbd class="px-1 rounded bg-[var(--card)] border border-[var(--border)]">R</kbd>), flip side (<kbd class="px-1 rounded bg-[var(--card)] border border-[var(--border)]">F</kbd>), then click <strong>Copy Guide</strong> and paste it in chat.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="overlapBadge" class="text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)]">0 overlaps</span>
+        <button id="btnCopy" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">Copy Guide for Chat</button>
+        <button id="btnDownload" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:opacity-80 transition cursor-pointer">Download JSON</button>
+        <label class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:opacity-80 transition cursor-pointer">
+          Import
+          <input id="fileImport" type="file" accept=".json" class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+      <!-- Left: Interactive PCB Canvas -->
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+        <!-- Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-1 bg-[var(--background)] p-0.5 rounded-lg border border-[var(--border)]">
+            <button data-view="F" class="view-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">Top (F.Cu)</button>
+            <button data-view="B" class="view-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">Bottom (B.Cu)</button>
+            <button data-view="X" class="view-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">X-Ray</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+              Grid
+              <select id="snapSelect" class="bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] rounded px-1.5 py-0.5 text-xs">
+                <option value="0.25">0.25 mm</option>
+                <option value="0.5" selected>0.5 mm</option>
+                <option value="1">1.0 mm</option>
+                <option value="0">Free</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+              Board
+              <select id="boardSelect" class="bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] rounded px-1.5 py-0.5 text-xs">
+                <option value="36.5" selected>36.5×36.5 (30.5 holes)</option>
+                <option value="40">40×40 (30.5 holes)</option>
+                <option value="45">45×45 (30.5 holes)</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer text-[var(--muted-foreground)]">
+              <input id="chkPassives" type="checkbox" class="accent-[var(--primary)]" />
+              Show R/C
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer text-[var(--muted-foreground)]">
+              <input id="chkMirrorB" type="checkbox" checked class="accent-[var(--primary)]" />
+              Mirror B.Cu
+            </label>
+            <button id="btnUndo" class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] hover:opacity-80 cursor-pointer" title="Undo (Ctrl+Z)">Undo</button>
+            <button id="btnResetAll" class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] hover:opacity-80 cursor-pointer">Reset</button>
+          </div>
+        </div>
+
+        <!-- Edge orientation guide legend -->
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--muted-foreground)]">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#3b82f6"></span>MCU/Switch</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#f59e0b"></span>Power/Buck</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#10b981"></span>Sensors</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#a855f7"></span>Video/OSD</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#64748b"></span>Conn/Pads</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#ef4444"></span>Overlap</span>
+          <span class="ml-auto text-xs font-mono" id="cursorPos">x: —, y: — mm</span>
+        </div>
+
+        <!-- SVG PCB Viewport -->
+        <div class="w-full overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--background)] flex justify-center p-2">
+          <svg id="boardSvg" class="board-svg w-full max-w-[600px] h-auto" viewBox="-4 -4 44.5 44.5"></svg>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span>Yellow triangle = outward-facing edge (USB-C, JST slots, side switches).</span>
+          <span id="statusMsg" class="font-medium text-[var(--foreground)]"></span>
+        </div>
+      </div>
+
+      <!-- Right: Inspector + Component List -->
+      <div class="lg:col-span-4 space-y-3">
+        <!-- Selected Component Inspector -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Selected Component</h2>
+            <span id="selRefBadge" class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">None</span>
+          </div>
+          <div id="inspectorEmpty" class="text-xs text-[var(--muted-foreground)] py-2">
+            Click any component on the board or in the list below to move, rotate, flip sides, or add a note.
+          </div>
+          <div id="inspectorBody" class="hidden space-y-2 text-xs">
+            <div class="grid grid-cols-2 gap-1.5 bg-[var(--background)] p-2 rounded-lg border border-[var(--border)]">
+              <div><span class="text-[var(--muted-foreground)]">Part:</span> <strong id="selVal"></strong></div>
+              <div><span class="text-[var(--muted-foreground)]">Pkg:</span> <span id="selPkg" class="font-mono"></span></div>
+              <div><span class="text-[var(--muted-foreground)]">Size:</span> <span id="selSize" class="font-mono"></span></div>
+              <div><span class="text-[var(--muted-foreground)]">Side:</span> <strong id="selSide"></strong></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="space-y-0.5">
+                <span class="text-[var(--muted-foreground)]">X (mm)</span>
+                <input id="inpX" type="number" step="0.25" class="w-full px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] font-mono text-xs" />
+              </label>
+              <label class="space-y-0.5">
+                <span class="text-[var(--muted-foreground)]">Y (mm)</span>
+                <input id="inpY" type="number" step="0.25" class="w-full px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] font-mono text-xs" />
+              </label>
+              <label class="space-y-0.5">
+                <span class="text-[var(--muted-foreground)]">Rot (°)</span>
+                <select id="inpRot" class="w-full px-1.5 py-1 rounded bg-[var(--background)] border border-[var(--border)] font-mono text-xs">
+                  <option value="0">0°</option>
+                  <option value="90">90°</option>
+                  <option value="180">180°</option>
+                  <option value="270">270°</option>
+                </select>
+              </label>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="btnRot" class="flex-1 px-2 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-medium hover:opacity-80 cursor-pointer">Rotate 90° (R)</button>
+              <button id="btnFlip" class="flex-1 px-2 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-medium hover:opacity-80 cursor-pointer">Flip Side (F)</button>
+              <button id="btnLock" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-medium hover:opacity-80 cursor-pointer">Lock</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes for Antigravity -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1.5">
+          <label for="userNotes" class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Layout Notes (included when copied)</label>
+          <textarea id="userNotes" rows="2" placeholder="e.g. Keep all JST connectors facing outward, move USB-C to South edge, add M3 corner holes..." class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs resize-none"></textarea>
+        </div>
+
+        <!-- Component Filter List -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Parts (<span id="partCount">0</span>)</h2>
+            <input id="searchBox" type="text" placeholder="Search ref/part..." class="w-36 px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-xs" />
+          </div>
+          <div class="flex gap-1 overflow-x-auto no-scrollbar pb-0.5 text-xs" id="catFilters">
+            <button data-cat="all" class="cat-btn px-2 py-0.5 rounded-full border border-[var(--border)] whitespace-nowrap cursor-pointer">All Key</button>
+            <button data-cat="mcu" class="cat-btn px-2 py-0.5 rounded-full border border-[var(--border)] whitespace-nowrap cursor-pointer">MCU/SW</button>
+            <button data-cat="power" class="cat-btn px-2 py-0.5 rounded-full border border-[var(--border)] whitespace-nowrap cursor-pointer">Power</button>
+            <button data-cat="sensor" class="cat-btn px-2 py-0.5 rounded-full border border-[var(--border)] whitespace-nowrap cursor-pointer">Sensors</button>
+            <button data-cat="video" class="cat-btn px-2 py-0.5 rounded-full border border-[var(--border)] whitespace-nowrap cursor-pointer">Video</button>
+            <button data-cat="conn" class="cat-btn px-2 py-0.5 rounded-full border border-[var(--border)] whitespace-nowrap cursor-pointer">Conn</button>
+            <button data-cat="rc" class="cat-btn px-2 py-0.5 rounded-full border border-[var(--border)] whitespace-nowrap cursor-pointer">R/C</button>
+          </div>
+          <div id="partsList" class="max-h-60 overflow-y-auto space-y-1 pr-1 text-xs"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal preview when Copy clicked (fallback if clipboard blocked in iframe) -->
+    <div id="exportModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-lg w-full p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold">Placement Guide Export</h3>
+          <button id="btnCloseModal" class="text-xs px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] cursor-pointer">Close</button>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">Paste this in chat and tell me to apply it to KiCad 10:</p>
+        <textarea id="exportText" rows="10" readonly class="w-full p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono text-xs"></textarea>
+        <div class="flex justify-end gap-2">
+          <button id="btnModalCopy" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Copy Text</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const DEFAULT_COMPONENTS = [
+  {"ref":"U5","val":"STM32H743VIT6","pkg":"LQFP100","side":"F","x":18.25,"y":18.25,"rot":0,"cw":16.2,"ch":16.2,"cat":"mcu"},
+  {"ref":"J1","val":"XT60_VBAT","pkg":"PAD_XT60","side":"F","x":9.8,"y":2.0,"rot":0,"cw":7.2,"ch":2.8,"cat":"conn"},
+  {"ref":"J6","val":"AUX_M5_M8","pkg":"PADS_4","side":"F","x":17.5,"y":2.0,"rot":0,"cw":6.4,"ch":1.9,"cat":"conn"},
+  {"ref":"J19","val":"WS2812B_LED","pkg":"PADS_3","side":"F","x":24.0,"y":2.0,"rot":0,"cw":4.8,"ch":1.9,"cat":"conn"},
+  {"ref":"J4","val":"BUZZER_5V","pkg":"PADS_2","side":"F","x":28.8,"y":2.0,"rot":0,"cw":3.2,"ch":1.9,"cat":"conn"},
+  {"ref":"J15","val":"I2C1_EXP","pkg":"PADS_4","side":"F","x":10.2,"y":5.1,"rot":0,"cw":6.4,"ch":1.9,"cat":"conn"},
+  {"ref":"R26","val":"33R","pkg":"R0402","side":"F","x":14.5,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R27","val":"33R","pkg":"R0402","side":"F","x":15.6,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R28","val":"33R","pkg":"R0402","side":"F","x":16.7,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R29","val":"33R","pkg":"R0402","side":"F","x":17.8,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R30","val":"33R","pkg":"R0402","side":"F","x":18.9,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R31","val":"33R","pkg":"R0402","side":"F","x":20.0,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R32","val":"33R","pkg":"R0402","side":"F","x":21.1,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R33","val":"33R","pkg":"R0402","side":"F","x":22.2,"y":5.2,"rot":90,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R39","val":"330R","pkg":"R0402","side":"F","x":24.2,"y":5.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R40","val":"1k","pkg":"R0402","side":"F","x":25.8,"y":5.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R41","val":"100k","pkg":"R0402","side":"F","x":27.4,"y":5.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R42","val":"10k","pkg":"R0402","side":"F","x":29.0,"y":5.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R24","val":"4.7k","pkg":"R0402","side":"F","x":10.6,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R25","val":"4.7k","pkg":"R0402","side":"F","x":12.1,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"C20","val":"100nF","pkg":"C0402","side":"F","x":13.6,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C21","val":"100nF","pkg":"C0402","side":"F","x":15.1,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C24","val":"4.7uF","pkg":"C0402","side":"F","x":16.6,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C25","val":"100nF","pkg":"C0402","side":"F","x":18.1,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C26","val":"100nF","pkg":"C0402","side":"F","x":19.6,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C27","val":"100nF","pkg":"C0402","side":"F","x":21.1,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C28","val":"100nF","pkg":"C0402","side":"F","x":22.6,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C29","val":"100nF","pkg":"C0402","side":"F","x":24.1,"y":8.8,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"FB1","val":"600R","pkg":"R0603","side":"F","x":26.2,"y":8.8,"rot":0,"cw":2.0,"ch":1.2,"cat":"mcu"},
+  {"ref":"SW1","val":"BOOT0","pkg":"SW_PCM12","side":"F","x":2.0,"y":11.0,"rot":270,"cw":6.8,"ch":2.8,"cat":"mcu"},
+  {"ref":"SW2","val":"NRST","pkg":"SW_EVQP7","side":"F","x":2.0,"y":26.0,"rot":270,"cw":3.9,"ch":3.1,"cat":"mcu"},
+  {"ref":"LD1","val":"PWR_GRN","pkg":"LED0603","side":"F","x":2.2,"y":16.6,"rot":0,"cw":2.0,"ch":1.2,"cat":"led"},
+  {"ref":"LD2","val":"BLUE","pkg":"LED0603","side":"F","x":2.2,"y":18.5,"rot":0,"cw":2.0,"ch":1.2,"cat":"led"},
+  {"ref":"LD3","val":"AMBER","pkg":"LED0603","side":"F","x":2.2,"y":20.4,"rot":0,"cw":2.0,"ch":1.2,"cat":"led"},
+  {"ref":"R20","val":"1k","pkg":"R0402","side":"F","x":4.2,"y":16.6,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R21","val":"1k","pkg":"R0402","side":"F","x":4.2,"y":18.5,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R22","val":"1k","pkg":"R0402","side":"F","x":4.2,"y":20.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"U10","val":"BMM150 [DNP]","pkg":"LGA12_MAG","side":"F","x":7.7,"y":10.8,"rot":0,"cw":2.3,"ch":2.3,"cat":"sensor"},
+  {"ref":"C36","val":"100nF","pkg":"C0402","side":"F","x":7.7,"y":12.7,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"U7","val":"ICM-42688-P","pkg":"LGA14_IMU","side":"F","x":7.7,"y":14.9,"rot":0,"cw":3.3,"ch":2.8,"cat":"sensor"},
+  {"ref":"C37","val":"1uF","pkg":"C0402","side":"F","x":7.7,"y":17.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C38","val":"100nF","pkg":"C0402","side":"F","x":7.7,"y":18.1,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"U8","val":"ICM-42688-P","pkg":"LGA14_IMU","side":"F","x":7.7,"y":20.3,"rot":0,"cw":3.3,"ch":2.8,"cat":"sensor"},
+  {"ref":"C39","val":"1uF","pkg":"C0402","side":"F","x":7.7,"y":22.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"U9","val":"BMP388","pkg":"LGA10_BARO","side":"F","x":7.7,"y":24.4,"rot":0,"cw":2.3,"ch":2.3,"cat":"sensor"},
+  {"ref":"C40","val":"100nF","pkg":"C0402","side":"F","x":7.7,"y":26.3,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"J2","val":"USB-C_16P","pkg":"USB_C","side":"F","x":34.0,"y":18.25,"rot":90,"cw":9.2,"ch":7.6,"cat":"conn"},
+  {"ref":"U6","val":"USBLC6-2SC6","pkg":"SOT23_6","side":"F","x":28.4,"y":18.25,"rot":90,"cw":3.0,"ch":3.0,"cat":"conn"},
+  {"ref":"R16","val":"5.1k","pkg":"R0402","side":"F","x":28.4,"y":15.1,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R17","val":"5.1k","pkg":"R0402","side":"F","x":28.4,"y":21.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"Y1","val":"8MHz","pkg":"XTAL3225","side":"F","x":28.8,"y":12.0,"rot":90,"cw":3.5,"ch":2.8,"cat":"mcu"},
+  {"ref":"C22","val":"20pF","pkg":"C0402","side":"F","x":28.8,"y":9.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C23","val":"20pF","pkg":"C0402","side":"F","x":28.8,"y":14.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"U3","val":"AP2112K-3.3","pkg":"SOT23_5","side":"F","x":28.8,"y":24.6,"rot":0,"cw":3.0,"ch":3.0,"cat":"power"},
+  {"ref":"FB2","val":"600R","pkg":"R0603","side":"F","x":28.8,"y":28.0,"rot":0,"cw":2.0,"ch":1.2,"cat":"mcu"},
+  {"ref":"C41","val":"100nF","pkg":"C0402","side":"F","x":6.8,"y":28.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C45","val":"100nF","pkg":"C0402","side":"F","x":8.4,"y":28.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C48","val":"100nF","pkg":"C0402","side":"F","x":10.0,"y":28.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C33","val":"2.2uF","pkg":"C0402","side":"F","x":11.6,"y":27.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C34","val":"2.2uF","pkg":"C0402","side":"F","x":13.2,"y":27.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C19","val":"10uF","pkg":"C0603","side":"F","x":15.2,"y":27.4,"rot":0,"cw":2.0,"ch":1.2,"cat":"cap"},
+  {"ref":"C14","val":"10uF","pkg":"C0603","side":"F","x":17.6,"y":27.4,"rot":0,"cw":2.0,"ch":1.2,"cat":"cap"},
+  {"ref":"C16","val":"10uF","pkg":"C0603","side":"F","x":20.0,"y":27.4,"rot":0,"cw":2.0,"ch":1.2,"cat":"cap"},
+  {"ref":"C17","val":"10uF","pkg":"C0603","side":"F","x":22.4,"y":27.4,"rot":0,"cw":2.0,"ch":1.2,"cat":"cap"},
+  {"ref":"R14","val":"1k","pkg":"R0402","side":"F","x":24.4,"y":27.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R15","val":"10k","pkg":"R0402","side":"F","x":25.9,"y":27.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R23","val":"100k","pkg":"R0402","side":"F","x":8.6,"y":30.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R36","val":"4.7k","pkg":"R0402","side":"F","x":10.2,"y":30.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R37","val":"4.7k","pkg":"R0402","side":"F","x":11.8,"y":30.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R45","val":"10k","pkg":"R0402","side":"F","x":13.4,"y":30.0,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"J3","val":"SWD_HDR","pkg":"PADS_4","side":"F","x":10.2,"y":34.2,"rot":0,"cw":6.4,"ch":1.9,"cat":"conn"},
+  {"ref":"J13","val":"TELEM_UART3","pkg":"PADS_4","side":"F","x":17.6,"y":34.2,"rot":0,"cw":6.4,"ch":1.9,"cat":"conn"},
+  {"ref":"J14","val":"SPARE_UART7","pkg":"PADS_4","side":"F","x":25.0,"y":34.2,"rot":0,"cw":6.4,"ch":1.9,"cat":"conn"},
+  {"ref":"J9","val":"CAM_PWR_SEL","pkg":"PADS_3","side":"F","x":24.8,"y":31.2,"rot":0,"cw":4.8,"ch":1.9,"cat":"video"},
+  {"ref":"J5","val":"4IN1_ESC_8P","pkg":"JST_SH8","side":"B","x":12.2,"y":2.8,"rot":0,"cw":9.8,"ch":4.2,"cat":"conn"},
+  {"ref":"J11","val":"GPS_MAG_6P","pkg":"JST_GH6","side":"B","x":23.6,"y":3.0,"rot":0,"cw":9.5,"ch":4.8,"cat":"conn"},
+  {"ref":"J10","val":"DJI_O3_HD_VTX","pkg":"JST_SH6","side":"B","x":11.6,"y":33.6,"rot":180,"cw":7.8,"ch":4.2,"cat":"video"},
+  {"ref":"J12","val":"RC_RX_ELRS","pkg":"JST_SH4","side":"B","x":19.6,"y":33.6,"rot":180,"cw":5.8,"ch":4.0,"cat":"conn"},
+  {"ref":"J16","val":"DRONECAN_4P","pkg":"JST_GH4","side":"B","x":27.0,"y":33.4,"rot":180,"cw":7.0,"ch":4.8,"cat":"conn"},
+  {"ref":"J7","val":"CAM1_IN","pkg":"JST_SH3","side":"B","x":2.9,"y":12.5,"rot":90,"cw":4.8,"ch":4.0,"cat":"video"},
+  {"ref":"J8","val":"ANALOG_VTX","pkg":"JST_SH4","side":"B","x":2.9,"y":23.5,"rot":90,"cw":5.8,"ch":4.0,"cat":"video"},
+  {"ref":"C1","val":"47-100uF/35V Tant","pkg":"CP_TANT_D","side":"B","x":10.6,"y":9.2,"rot":0,"cw":7.6,"ch":4.6,"cat":"power"},
+  {"ref":"D1","val":"SMBJ30A","pkg":"D_SMB","side":"B","x":18.6,"y":8.0,"rot":0,"cw":5.5,"ch":3.8,"cat":"power"},
+  {"ref":"D4","val":"SS54 (5A)","pkg":"D_SMA","side":"B","x":25.0,"y":8.0,"rot":0,"cw":4.9,"ch":2.9,"cat":"power"},
+  {"ref":"D5","val":"SS14 (1A)","pkg":"D_SOD123","side":"B","x":30.2,"y":8.0,"rot":0,"cw":3.8,"ch":1.9,"cat":"power"},
+  {"ref":"U1","val":"TPS54360DDAR","pkg":"SOIC8_EP","side":"B","x":9.8,"y":15.6,"rot":0,"cw":6.0,"ch":5.1,"cat":"power"},
+  {"ref":"L1","val":"10uH/5A","pkg":"L_5030","side":"B","x":16.5,"y":15.6,"rot":0,"cw":5.4,"ch":5.4,"cat":"power"},
+  {"ref":"D2","val":"SS36","pkg":"D_SMA","side":"B","x":9.8,"y":20.4,"rot":0,"cw":4.9,"ch":2.9,"cat":"power"},
+  {"ref":"U2","val":"TPS54360DDAR","pkg":"SOIC8_EP","side":"B","x":23.6,"y":15.6,"rot":0,"cw":6.0,"ch":5.1,"cat":"power"},
+  {"ref":"L2","val":"15uH/3A","pkg":"L_5020","side":"B","x":30.4,"y":15.6,"rot":0,"cw":5.4,"ch":5.4,"cat":"power"},
+  {"ref":"D3","val":"SS36","pkg":"D_SMA","side":"B","x":23.6,"y":20.4,"rot":0,"cw":4.9,"ch":2.9,"cat":"power"},
+  {"ref":"U11","val":"AT7456E","pkg":"HTSSOP28","side":"B","x":11.4,"y":26.8,"rot":90,"cw":6.6,"ch":10.1,"cat":"video"},
+  {"ref":"Y2","val":"27MHz","pkg":"XTAL3225","side":"B","x":18.6,"y":26.8,"rot":90,"cw":3.5,"ch":2.8,"cat":"video"},
+  {"ref":"U13","val":"W25Q128 (16MB)","pkg":"SOIC8","side":"B","x":23.8,"y":26.8,"rot":0,"cw":6.0,"ch":5.1,"cat":"conn"},
+  {"ref":"U12","val":"TJA1051T/3/1J","pkg":"SOIC8","side":"B","x":30.8,"y":26.8,"rot":0,"cw":6.0,"ch":5.1,"cat":"conn"},
+  {"ref":"C3","val":"10uF/50V","pkg":"C1206","side":"B","x":16.9,"y":10.9,"rot":0,"cw":3.7,"ch":1.9,"cat":"cap"},
+  {"ref":"C9","val":"10uF/50V","pkg":"C1206","side":"B","x":21.3,"y":10.9,"rot":0,"cw":3.7,"ch":1.9,"cat":"cap"},
+  {"ref":"C7","val":"22uF/16V","pkg":"C0805","side":"B","x":14.8,"y":19.8,"rot":0,"cw":2.5,"ch":1.6,"cat":"cap"},
+  {"ref":"C8","val":"22uF/16V","pkg":"C0805","side":"B","x":17.6,"y":19.8,"rot":0,"cw":2.5,"ch":1.6,"cat":"cap"},
+  {"ref":"C13","val":"22uF/25V","pkg":"C0805","side":"B","x":28.4,"y":19.8,"rot":0,"cw":2.5,"ch":1.6,"cat":"cap"},
+  {"ref":"C15","val":"22uF/25V","pkg":"C0805","side":"B","x":31.4,"y":19.8,"rot":0,"cw":2.5,"ch":1.6,"cat":"cap"},
+  {"ref":"Q1","val":"2N7002","pkg":"SOT23","side":"B","x":27.6,"y":22.6,"rot":0,"cw":2.9,"ch":2.5,"cat":"conn"},
+  {"ref":"Q2","val":"2N7002","pkg":"SOT23","side":"B","x":31.0,"y":22.6,"rot":0,"cw":2.9,"ch":2.5,"cat":"video"},
+  {"ref":"Q3","val":"AO3401A","pkg":"SOT23","side":"B","x":34.1,"y":22.6,"rot":0,"cw":2.9,"ch":2.5,"cat":"video"},
+  {"ref":"C2","val":"100nF/50V","pkg":"C0402","side":"B","x":6.4,"y":12.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C5","val":"2.2nF","pkg":"C0402","side":"B","x":8.0,"y":12.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C6","val":"100nF","pkg":"C0402","side":"B","x":9.6,"y":12.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C11","val":"100nF","pkg":"C0402","side":"B","x":23.9,"y":12.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"C12","val":"2.2nF","pkg":"C0402","side":"B","x":25.4,"y":12.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"cap"},
+  {"ref":"R1","val":"100k","pkg":"R0603","side":"B","x":27.2,"y":11.2,"rot":0,"cw":2.0,"ch":1.2,"cat":"res"},
+  {"ref":"R2","val":"22k","pkg":"R0603","side":"B","x":29.6,"y":11.2,"rot":0,"cw":2.0,"ch":1.2,"cat":"res"},
+  {"ref":"R43","val":"100k","pkg":"R0603","side":"B","x":32.0,"y":11.2,"rot":0,"cw":2.0,"ch":1.2,"cat":"res"},
+  {"ref":"R44","val":"22k","pkg":"R0603","side":"B","x":34.2,"y":11.2,"rot":0,"cw":2.0,"ch":1.2,"cat":"res"},
+  {"ref":"R3","val":"162k","pkg":"R0402","side":"B","x":12.6,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R4","val":"15k","pkg":"R0402","side":"B","x":14.1,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R5","val":"52.3k 1%","pkg":"R0402","side":"B","x":15.6,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R6","val":"10k 1%","pkg":"R0402","side":"B","x":17.1,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R7","val":"102k 1%","pkg":"R0402","side":"B","x":18.6,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R8","val":"10k 1%","pkg":"R0402","side":"B","x":20.1,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R9","val":"15k","pkg":"R0402","side":"B","x":26.9,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R10","val":"162k","pkg":"R0402","side":"B","x":28.4,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R11","val":"1k","pkg":"R0402","side":"B","x":29.9,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R12","val":"180k","pkg":"R0402","side":"B","x":31.4,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R13","val":"10k","pkg":"R0402","side":"B","x":32.9,"y":12.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R34","val":"75R","pkg":"R0402","side":"B","x":13.6,"y":22.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R35","val":"75R","pkg":"R0402","side":"B","x":15.2,"y":22.2,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"},
+  {"ref":"R38","val":"120R","pkg":"R0402","side":"B","x":30.8,"y":30.4,"rot":0,"cw":1.3,"ch":0.8,"cat":"res"}
+];
+
+const CAT_COLORS = {
+  mcu: "#3b82f6",
+  power: "#f59e0b",
+  sensor: "#10b981",
+  video: "#a855f7",
+  conn: "#64748b",
+  led: "#eab308",
+  cap: "#78716c",
+  res: "#475569",
+};
+
+const OUTWARD_REFS = new Set(["J2","J5","J7","J8","J10","J11","J12","J16","SW1","SW2"]);
+
+let state = {
+  boardW: 36.5,
+  boardH: 36.5,
+  cornerR: 2.8,
+  view: "F",
+  mirrorB: true,
+  snap: 0.5,
+  showPassives: false,
+  catFilter: "all",
+  search: "",
+  selected: null,
+  locked: {},
+  comps: structuredClone(DEFAULT_COMPONENTS),
+  history: [],
+};
+
+const svg = document.getElementById("boardSvg");
+const SVG_NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent = null) {
+  const n = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+function getHoles() {
+  const cx = state.boardW / 2, cy = state.boardH / 2, half = 15.25;
+  return [
+    [cx - half, cy - half],
+    [cx + half, cy - half],
+    [cx - half, cy + half],
+    [cx + half, cy + half],
+  ];
+}
+
+function aabb(c) {
+  const w = (c.rot % 180 === 90) ? c.ch : c.cw;
+  const h = (c.rot % 180 === 90) ? c.cw : c.ch;
+  return [c.x - w / 2, c.y - h / 2, c.x + w / 2, c.y + h / 2, w, h];
+}
+
+function isPassive(c) { return c.cat === "res" || c.cat === "cap"; }
+
+function findOverlaps() {
+  const bad = new Set();
+  const pairs = [];
+  const holes = getHoles();
+  for (let i = 0; i < state.comps.length; i++) {
+    const a = state.comps[i];
+    const ba = aabb(a);
+    for (let j = i + 1; j < state.comps.length; j++) {
+      const b = state.comps[j];
+      if (a.side !== b.side) continue;
+      const bb = aabb(b);
+      const ox = Math.min(ba[2], bb[2]) - Math.max(ba[0], bb[0]);
+      const oy = Math.min(ba[3], bb[3]) - Math.max(ba[1], bb[1]);
+      if (ox > 0.05 && oy > 0.05) {
+        bad.add(a.ref); bad.add(b.ref);
+        pairs.push(`${a.ref}↔${b.ref}`);
+      }
+    }
+    for (let h = 0; h < holes.length; h++) {
+      const [hx, hy] = holes[h];
+      const cx = Math.max(ba[0], Math.min(hx, ba[2]));
+      const cy = Math.max(ba[1], Math.min(hy, ba[3]));
+      if (Math.hypot(cx - hx, cy - hy) < 2.2) {
+        bad.add(a.ref);
+        pairs.push(`${a.ref}↔M3#${h + 1}`);
+      }
+    }
+  }
+  return { bad, pairs };
+}
+
+function saveHistory() {
+  state.history.push(JSON.stringify(state.comps));
+  if (state.history.length > 40) state.history.shift();
+}
+
+function dispX(x) {
+  return (state.view === "B" && state.mirrorB) ? state.boardW - x : x;
+}
+
+function render() {
+  const pad = 4;
+  svg.setAttribute("viewBox", `${-pad} ${-pad} ${state.boardW + pad * 2} ${state.boardH + pad * 2}`);
+  svg.innerHTML = "";
+
+  // Subtle grid
+  const gridG = el("g", { opacity: "0.2" }, svg);
+  for (let x = 0; x <= state.boardW; x += 2) {
+    el("line", { x1: x, y1: 0, x2: x, y2: state.boardH, stroke: "currentColor", "stroke-width": x % 10 === 0 ? "0.14" : "0.06" }, gridG);
+  }
+  for (let y = 0; y <= state.boardH; y += 2) {
+    el("line", { x1: 0, y1: y, x2: state.boardW, y2: y, stroke: "currentColor", "stroke-width": y % 10 === 0 ? "0.14" : "0.06" }, gridG);
+  }
+
+  // PCB Outline
+  el("rect", {
+    x: 0, y: 0, width: state.boardW, height: state.boardH, rx: state.cornerR, ry: state.cornerR,
+    fill: "#18181b", stroke: "#52525b", "stroke-width": "0.28"
+  }, svg);
+
+  // Dimension labels
+  const lblTop = el("text", { x: state.boardW / 2, y: -1.4, "text-anchor": "middle", fill: "currentColor", "font-size": "1.6", opacity: "0.7" }, svg);
+  lblTop.textContent = `NORTH — ${state.boardW}×${state.boardH} mm (30.5×30.5 M3)`;
+  const lblBot = el("text", { x: state.boardW / 2, y: state.boardH + 2.4, "text-anchor": "middle", fill: "currentColor", "font-size": "1.4", opacity: "0.6" }, svg);
+  lblBot.textContent = state.view === "B" ? (state.mirrorB ? "SOUTH — BOTTOM (Mirrored view)" : "SOUTH — BOTTOM (X-ray view)") : state.view === "X" ? "SOUTH — X-RAY (Both sides)" : "SOUTH — TOP (F.Cu)";
+
+  // Mounting holes (30.5 x 30.5 mm pattern)
+  for (const [hx, hy] of getHoles()) {
+    const dx = dispX(hx);
+    el("circle", { cx: dx, cy: hy, r: 2.2, fill: "none", stroke: "#71717a", "stroke-width": "0.12", "stroke-dasharray": "0.5 0.4" }, svg);
+    el("circle", { cx: dx, cy: hy, r: 1.6, fill: "#27272a", stroke: "#e4e4e7", "stroke-width": "0.2" }, svg);
+  }
+
+  const { bad, pairs } = findOverlaps();
+  const badge = document.getElementById("overlapBadge");
+  if (pairs.length === 0) {
+    badge.textContent = "0 overlaps";
+    badge.style.color = "var(--success, #10b981)";
+  } else {
+    badge.textContent = `${pairs.length} overlap${pairs.length > 1 ? "s" : ""}`;
+    badge.style.color = "var(--error, #ef4444)";
+    badge.title = pairs.slice(0, 12).join(", ");
+  }
+
+  // Draw components (draw inactive layer first in X-ray mode, then passives, then key ICs on top)
+  const ordered = [...state.comps].sort((a, b) => {
+    const aActive = a.side === state.view ? 1 : 0;
+    const bActive = b.side === state.view ? 1 : 0;
+    if (aActive !== bActive) return aActive - bActive;
+    const aKey = isPassive(a) ? 0 : 1;
+    const bKey = isPassive(b) ? 0 : 1;
+    if (aKey !== bKey) return aKey - bKey;
+    return (b.cw * b.ch) - (a.cw * a.ch);
+  });
+
+  for (const c of ordered) {
+    if (isPassive(c) && !state.showPassives) continue;
+    if (state.view !== "X" && c.side !== state.view) continue;
+
+    const [, , , , w, h] = aabb(c);
+    const dx = dispX(c.x);
+    const isSel = c.ref === state.selected;
+    const isBad = bad.has(c.ref);
+    const baseColor = isBad ? "#ef4444" : (CAT_COLORS[c.cat] || "#64748b");
+    const opacity = (state.view === "X" && c.side === "B") ? 0.55 : 0.9;
+    const strokeDash = (state.view === "X" && c.side === "B") ? "0.45 0.3" : "";
+
+    const g = el("g", {
+      class: `comp-group ${isSel ? "comp-selected" : ""} ${state.locked[c.ref] ? "comp-locked" : ""}`,
+      "data-ref": c.ref,
+      opacity: opacity,
+    }, svg);
+
+    const rectAttrs = {
+      class: "body",
+      x: dx - w / 2, y: c.y - h / 2, width: w, height: h,
+      rx: 0.25, ry: 0.25,
+      fill: baseColor,
+      "fill-opacity": isSel ? "0.55" : "0.28",
+      stroke: isSel ? "#ffffff" : baseColor,
+      "stroke-width": isSel ? "0.35" : "0.18",
+    };
+    if (strokeDash) rectAttrs["stroke-dasharray"] = strokeDash;
+    el("rect", rectAttrs, g);
+
+    // Outward direction indicator arrow for connectors & side switches
+    if (OUTWARD_REFS.has(c.ref)) {
+      // Point toward nearest board edge
+      const dists = [
+        [c.y, 0, -1],
+        [state.boardH - c.y, 0, 1],
+        [c.x, -1, 0],
+        [state.boardW - c.x, 1, 0],
+      ].sort((p, q) => p[0] - q[0]);
+      let [, ax, ay] = dists[0];
+      if (state.view === "B" && state.mirrorB) ax = -ax;
+      const ex = dx + ax * (w / 2 - 0.15);
+      const ey = c.y + ay * (h / 2 - 0.15);
+      const tx = ex + ax * 0.95, ty = ey + ay * 0.95;
+      const px = -ay * 0.55, py = ax * 0.55;
+      el("polygon", {
+        points: `${tx},${ty} ${ex + px},${ey + py} ${ex - px},${ey - py}`,
+        fill: "#facc15"
+      }, g);
+    }
+
+    // Label
+    if (!isPassive(c) || Math.max(w, h) >= 2.0) {
+      const fs = Math.min(2.1, Math.max(0.85, Math.min(w, h) * 0.42));
+      const t = el("text", {
+        x: dx, y: c.y + fs * 0.34,
+        "text-anchor": "middle", fill: "#f8fafc",
+        "font-size": fs.toFixed(2), "font-weight": "600",
+        "pointer-events": "none"
+      }, g);
+      t.textContent = c.ref;
+    }
+
+    g.addEventListener("pointerdown", (ev) => startDrag(ev, c.ref));
+  }
+
+  // Highlight active view buttons
+  document.querySelectorAll(".view-btn").forEach(btn => {
+    const active = btn.dataset.view === state.view;
+    btn.style.background = active ? "var(--primary)" : "transparent";
+    btn.style.color = active ? "var(--primary-foreground)" : "var(--muted-foreground)";
+  });
+
+  renderInspector();
+  renderPartsList(bad);
+}
+
+function renderInspector() {
+  const c = state.comps.find(x => x.ref === state.selected);
+  const badge = document.getElementById("selRefBadge");
+  const empty = document.getElementById("inspectorEmpty");
+  const body = document.getElementById("inspectorBody");
+  if (!c) {
+    badge.textContent = "None";
+    empty.classList.remove("hidden");
+    body.classList.add("hidden");
+    return;
+  }
+  badge.textContent = c.ref;
+  empty.classList.add("hidden");
+  body.classList.remove("hidden");
+  document.getElementById("selVal").textContent = c.val;
+  document.getElementById("selPkg").textContent = c.pkg;
+  document.getElementById("selSize").textContent = `${c.cw}×${c.ch} mm`;
+  document.getElementById("selSide").textContent = c.side === "F" ? "Top (F.Cu)" : "Bottom (B.Cu)";
+  document.getElementById("inpX").value = c.x.toFixed(2);
+  document.getElementById("inpY").value = c.y.toFixed(2);
+  document.getElementById("inpRot").value = String(c.rot);
+  document.getElementById("btnLock").textContent = state.locked[c.ref] ? "Unlock" : "Lock";
+}
+
+function renderPartsList(bad) {
+  const list = document.getElementById("partsList");
+  const q = state.search.trim().toLowerCase();
+  const filtered = state.comps.filter(c => {
+    if (state.catFilter === "all" && isPassive(c) && !q) return false;
+    if (state.catFilter === "rc" && !isPassive(c)) return false;
+    if (!["all", "rc"].includes(state.catFilter) && c.cat !== state.catFilter) return false;
+    if (q && !(c.ref.toLowerCase().includes(q) || c.val.toLowerCase().includes(q) || c.pkg.toLowerCase().includes(q))) return false;
+    return true;
+  }).sort((a, b) => a.ref.localeCompare(b.ref, undefined, { numeric: true }));
+
+  document.getElementById("partCount").textContent = filtered.length;
+  list.innerHTML = "";
+  for (const c of filtered) {
+    const row = document.createElement("button");
+    const isSel = c.ref === state.selected;
+    const isBad = bad.has(c.ref);
+    row.className = `w-full flex items-center justify-between gap-2 px-2 py-1 rounded-md border text-left transition cursor-pointer ${
+      isSel ? "border-[var(--primary)] bg-[var(--background)]" : "border-transparent hover:bg-[var(--background)]"
+    }`;
+    row.innerHTML = `
+      <span class="flex items-center gap-1.5 min-w-0">
+        <span class="w-2 h-2 rounded-full shrink-0" style="background:${isBad ? "#ef4444" : (CAT_COLORS[c.cat] || "#64748b")}"></span>
+        <span class="font-mono font-semibold">${c.ref}</span>
+        <span class="text-[var(--muted-foreground)] truncate">${c.val}</span>
+      </span>
+      <span class="font-mono text-[var(--muted-foreground)] shrink-0">${c.side} · ${c.x.toFixed(1)},${c.y.toFixed(1)}</span>
+    `;
+    row.onclick = () => {
+      state.selected = c.ref;
+      if (state.view !== "X" && c.side !== state.view) state.view = c.side;
+      if (isPassive(c)) {
+        state.showPassives = true;
+        document.getElementById("chkPassives").checked = true;
+      }
+      render();
+    };
+    list.appendChild(row);
+  }
+}
+
+// Dragging logic
+let drag = null;
+function svgPoint(ev) {
+  const pt = svg.createSVGPoint();
+  pt.x = ev.clientX; pt.y = ev.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+function snapVal(v) {
+  return state.snap > 0 ? Math.round(v / state.snap) * state.snap : v;
+}
+
+function startDrag(ev, ref) {
+  ev.preventDefault();
+  ev.stopPropagation();
+  const c = state.comps.find(x => x.ref === ref);
+  state.selected = ref;
+  if (!state.locked[ref]) {
+    saveHistory();
+    const p = svgPoint(ev);
+    const boardX = (state.view === "B" && state.mirrorB) ? state.boardW - p.x : p.x;
+    drag = { ref, ox: c.x - boardX, oy: c.y - p.y };
+    svg.setPointerCapture?.(ev.pointerId);
+  }
+  render();
+}
+
+svg.addEventListener("pointermove", (ev) => {
+  const p = svgPoint(ev);
+  const bx = (state.view === "B" && state.mirrorB) ? state.boardW - p.x : p.x;
+  const by = p.y;
+  document.getElementById("cursorPos").textContent = `x: ${bx.toFixed(1)}, y: ${by.toFixed(1)} mm`;
+  if (!drag) return;
+  const c = state.comps.find(x => x.ref === drag.ref);
+  if (!c) return;
+  c.x = Number(Math.max(0, Math.min(state.boardW, snapVal(bx + drag.ox))).toFixed(2));
+  c.y = Number(Math.max(0, Math.min(state.boardH, snapVal(by + drag.oy))).toFixed(2));
+  render();
+});
+
+window.addEventListener("pointerup", () => { drag = null; });
+svg.addEventListener("pointerdown", (ev) => {
+  if (ev.target === svg) { state.selected = null; render(); }
+});
+
+// Controls
+document.querySelectorAll(".view-btn").forEach(b => b.onclick = () => { state.view = b.dataset.view; render(); });
+document.getElementById("snapSelect").onchange = (e) => { state.snap = parseFloat(e.target.value); };
+document.getElementById("boardSelect").onchange = (e) => {
+  const nv = parseFloat(e.target.value);
+  const shift = (nv - state.boardW) / 2;
+  saveHistory();
+  state.comps.forEach(c => {
+    c.x = Number((c.x + shift).toFixed(2));
+    c.y = Number((c.y + shift).toFixed(2));
+  });
+  state.boardW = nv; state.boardH = nv;
+  render();
+};
+document.getElementById("chkPassives").onchange = (e) => { state.showPassives = e.target.checked; render(); };
+document.getElementById("chkMirrorB").onchange = (e) => { state.mirrorB = e.target.checked; render(); };
+document.getElementById("searchBox").oninput = (e) => { state.search = e.target.value; render(); };
+
+document.querySelectorAll(".cat-btn").forEach(b => {
+  b.onclick = () => {
+    state.catFilter = b.dataset.cat;
+    document.querySelectorAll(".cat-btn").forEach(x => {
+      const act = x.dataset.cat === state.catFilter;
+      x.style.background = act ? "var(--primary)" : "transparent";
+      x.style.color = act ? "var(--primary-foreground)" : "var(--muted-foreground)";
+    });
+    render();
+  };
+});
+document.querySelector('.cat-btn[data-cat="all"]').click();
+
+function rotateSelected() {
+  const c = state.comps.find(x => x.ref === state.selected);
+  if (!c || state.locked[c.ref]) return;
+  saveHistory();
+  c.rot = (c.rot + 90) % 360;
+  render();
+}
+function flipSelected() {
+  const c = state.comps.find(x => x.ref === state.selected);
+  if (!c || state.locked[c.ref]) return;
+  saveHistory();
+  c.side = c.side === "F" ? "B" : "F";
+  if (state.view !== "X") state.view = c.side;
+  render();
+}
+document.getElementById("btnRot").onclick = rotateSelected;
+document.getElementById("btnFlip").onclick = flipSelected;
+document.getElementById("btnLock").onclick = () => {
+  if (!state.selected) return;
+  state.locked[state.selected] = !state.locked[state.selected];
+  render();
+};
+document.getElementById("inpX").onchange = (e) => {
+  const c = state.comps.find(x => x.ref === state.selected); if (!c) return;
+  saveHistory(); c.x = parseFloat(e.target.value) || 0; render();
+};
+document.getElementById("inpY").onchange = (e) => {
+  const c = state.comps.find(x => x.ref === state.selected); if (!c) return;
+  saveHistory(); c.y = parseFloat(e.target.value) || 0; render();
+};
+document.getElementById("inpRot").onchange = (e) => {
+  const c = state.comps.find(x => x.ref === state.selected); if (!c) return;
+  saveHistory(); c.rot = parseInt(e.target.value, 10) || 0; render();
+};
+document.getElementById("btnUndo").onclick = () => {
+  if (!state.history.length) return;
+  state.comps = JSON.parse(state.history.pop());
+  render();
+};
+document.getElementById("btnResetAll").onclick = () => {
+  saveHistory();
+  state.boardW = 36.5; state.boardH = 36.5;
+  document.getElementById("boardSelect").value = "36.5";
+  state.comps = structuredClone(DEFAULT_COMPONENTS);
+  state.locked = {};
+  state.selected = null;
+  flash("Reset to Rev 5.0 default");
+  render();
+};
+
+window.addEventListener("keydown", (e) => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+  if (e.key.toLowerCase() === "r") rotateSelected();
+  if (e.key.toLowerCase() === "f") flipSelected();
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); document.getElementById("btnUndo").click(); }
+});
+
+function buildExportObject() {
+  const moved = {};
+  for (const c of state.comps) {
+    moved[c.ref] = [c.side, c.x, c.y, c.rot];
+  }
+  return {
+    board: "DRONE_FC_Rev5",
+    board_mm: [state.boardW, state.boardH],
+    mounting_holes_mm: 30.5,
+    notes: document.getElementById("userNotes").value.trim(),
+    placements: moved,
+  };
+}
+
+function flash(msg) {
+  const el = document.getElementById("statusMsg");
+  el.textContent = msg;
+  setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 2600);
+}
+
+document.getElementById("btnCopy").onclick = async () => {
+  const payload = JSON.stringify(buildExportObject(), null, 2);
+  document.getElementById("exportText").value = payload;
+  try {
+    await navigator.clipboard.writeText(payload);
+    flash("Copied! Paste in chat.");
+  } catch {
+    document.getElementById("exportModal").classList.remove("hidden");
+  }
+};
+document.getElementById("btnCloseModal").onclick = () => document.getElementById("exportModal").classList.add("hidden");
+document.getElementById("btnModalCopy").onclick = () => {
+  const t = document.getElementById("exportText");
+  t.select(); document.execCommand("copy");
+  flash("Copied! Paste in chat.");
+  document.getElementById("exportModal").classList.add("hidden");
+};
+document.getElementById("btnDownload").onclick = () => {
+  const blob = new Blob([JSON.stringify(buildExportObject(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "drone_fc_placement_guide.json";
+  a.click();
+  flash("Downloaded JSON");
+};
+document.getElementById("fileImport").onchange = async (e) => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    saveHistory();
+    if (Array.isArray(data.board_mm)) {
+      state.boardW = data.board_mm[0]; state.boardH = data.board_mm[1];
+    }
+    if (data.notes) document.getElementById("userNotes").value = data.notes;
+    if (data.placements) {
+      for (const c of state.comps) {
+        const p = data.placements[c.ref];
+        if (Array.isArray(p) && p.length === 4) {
+          c.side = p[0]; c.x = Number(p[1]); c.y = Number(p[2]); c.rot = Number(p[3]);
+        }
+      }
+    }
+    flash("Imported placement guide!");
+    render();
+  } catch {
+    flash("Invalid JSON file");
+  }
+};
+
+render();
+</script>
+</body>
+</html>
