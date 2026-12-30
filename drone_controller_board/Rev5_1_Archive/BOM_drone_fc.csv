@@ -1,0 +1,65 @@
+Designator,Qty,Value,MPN,Package,DNP,Primary_Supplier_India,Secondary_Supplier,Notes
+U5 (A-D),1,STM32H743VIT6,STM32H743VIT6,LQFP-100 (14x14mm),No,LionCircuits / Robu.in,Element14 India / DigiKey / Mouser,480MHz Cortex-M7 2MB Flash 1MB RAM (split into 4 schematic units U5A-U5D)
+U1,1,TPS54360DDAR,TPS54360DDAR,HTSOP-8 PowerPAD,No,LionCircuits,Element14 India / DigiKey / Mouser,4.5-60V 3.5A Buck -> +5V_BUCK (~Rs 93.57 on LionCircuits)
+U2,1,TPS54231DRG4,TPS54231DRG4,SOIC-8,No,LionCircuits,Element14 India / DigiKey / Mouser,3.5-28V 2A Buck -> +9V feeding VTX PIT Switch (~Rs 209.03 on LionCircuits)
+U3 U4,2,AP2112K-3.3,AP2112K-3.3TRG1,SOT-23-5,No,Element14 India,DigiKey / Mouser / Robu.in,600mA low-noise 3.3V LDO (separate +3V3 & +3V3_SNS rails)
+U6,1,USBLC6-2SC6,USBLC6-2SC6,SOT-23-6,No,LionCircuits / Robu.in,Element14 India / DigiKey,USB 2.0 ESD protection (~Rs 61.40 on LionCircuits)
+U7 U8,2,ICM-42688-P,ICM-42688-P,LGA-14 (3x2.5mm),No,LionCircuits / Robu.in,DigiKey / Mouser,Dual redundant 6-axis IMU on separate SPI1 & SPI3 buses
+U9,1,BMP388,BMP388,LGA-10 (2x2mm),No,Robu.in,DigiKey / Mouser / Element14,24-bit barometer on I2C2 (addr 0x76)
+U10,1,BMM150 [DNP],BMM150,WLCSP-12,Yes (DNP),Robu.in,Mouser / DigiKey,Optional onboard magnetometer on I2C2 (0x10) - leave DNP on 4-in-1 ESC stacks
+U11,1,AT7456E,AT7456E,TSSOP-28,No,DigiKey / Mouser,Element14 / LCSC,Analog OSD IC (MAX7456 compatible) on SPI2
+U12,1,TJA1051T/3/1J,TJA1051T/3/1J,SOIC-8,No,Robu.in,Element14 India / Mouser,5Mbps CAN FD transceiver for DroneCAN
+U13,1,W25Q128JVSIQ [DNP],W25Q128JVSIQ,SOIC-8 (208mil),Yes (DNP),Robu.in,DigiKey / Mouser,Optional 128Mbit SPI3 NOR Flash blackbox
+U14,1,TS5A3159,TS5A3159DBVR,SOT-23-6,No,Element14 India / DigiKey,Mouser,SPDT analog video switch for Dual-Camera CAM1/CAM2 (CAM_SW=PE11)
+Q1 Q2,2,2N7002,2N7002,SOT-23,No,LionCircuits / Robu.in,Element14 India,Low-side NMOS drivers (5V buzzer + VTX PIT switch gate driver)
+Q3,1,AO3401A,AO3401A,SOT-23,No,LionCircuits / Robu.in,Element14 India,P-MOSFET high-side VTX PIT switch (+9V -> +9V_VTX, VTX_PWR_EN=PE10)
+D1,1,SMBJ30A,SMBJ30A,DO-214AA,No,LionCircuits / Element14,DigiKey / Mouser,30V TVS surge protection on 2S-6S LiPo input
+D2,1,SS36,SS36,DO-214AC,No,LionCircuits / Robu.in,Element14 India,60V 3A Schottky catch diode for 5V buck
+D3,1,SS34,SS34,DO-214AC,No,LionCircuits / Robu.in,Element14 India,40V 3A Schottky catch diode for 9V buck
+D4 D5,2,SS14,SS14,DO-214AC,No,LionCircuits / Robu.in,Element14 India,40V 1A Schottky diode-OR (5V buck / USB VBUS)
+L1,1,10uH/4A,SRR1260-100M / CDRH6D28,SMD 6.3x6.3mm+,No,Element14 India / Robu.in,DigiKey / Mouser,5V buck shielded power inductor (>=4A Isat)
+L2,1,15uH/2.5A,CDRH6D28-150NC,SMD 6.3x6.3mm,No,Element14 India / Robu.in,DigiKey / Mouser,9V buck shielded power inductor (>=2.5A Isat)
+FB1,1,600R@100MHz,BLM18PG601SN1D,0603,No,LionCircuits / Element14,DigiKey / Mouser,Ferrite bead isolating STM32 VDDA analog supply
+Y1,1,8MHz,ABM8-8.000MHZ,SMD 3225-4P,No,Robu.in / Element14,DigiKey / Mouser,HSE crystal for STM32H743
+Y2,1,27MHz,ABM8-27.000MHZ,SMD 3225-4P,No,Element14 India,DigiKey / Mouser,Video clock crystal for AT7456E analog OSD
+J1,1,XT60_VBAT,XT60PW-M / Pads,THT / Pads,No,Robu.in,Local,2S-6S LiPo battery input (7.4-25.2V)
+J2,1,USB-C_16P,USB4105-GF-A,SMD 16-pin,No,Robu.in / Element14,DigiKey / Mouser,USB 2.0 Type-C programming/config port
+J3,1,SWD_HDR,PinHeader 1x4 2.54mm,THT 2.54mm,No,Robu.in,Local,SWD debug (+3V3 SWDIO SWCLK GND)
+J4,1,BUZZER_5V,Solder Pads 1x2,Pads,No,Robu.in,Local,External 5V active buzzer
+J5,1,4IN1_ESC_8P,SM08B-SRSS-TB,JST-SH 1.0mm 8p,No,Robu.in / DigiKey,Mouser / Element14,4-in-1 ESC (VBAT GND CURR M1-M4 TLM)
+J6,1,AUX_M5_M8,PinHeader 1x6 2.54mm,THT / Pads,No,Robu.in,Local,Aux motors/servos M5-M8 + 5V/GND
+J7 J20,2,CAM1_IN / CAM2_IN,Solder Pads 1x3,Pads,No,Robu.in,Local,Dual analog camera inputs (CAM_PWR GND VIDEO)
+J8 J9 J19,3,VTXA/SEL/LED,Solder Pads / 2.54mm,Pads,No,Robu.in,Local,Analog VTX, 5V/9V_VTX jumper, WS2812B LED strip
+J10 J11,2,DJI_O3 / GPS_MAG,SM06B-GHS-TB,JST-GH 1.25mm 6p,No,Robu.in / Element14,DigiKey / Mouser,DJI O3/O4 HD VTX & GPS+Compass standard ports
+J12,1,RC_RX_ELRS,SM04B-SRSS-TB,JST-SH 1.0mm 4p,No,Robu.in / DigiKey,Element14 India,RC Receiver (ELRS/CRSF/SBUS)
+J13 J14 J15 J16,4,TELEM/UART7/I2C1/CAN,SM04B-GHS-TB,JST-GH 1.25mm 4p,No,Robu.in / Element14,DigiKey / Mouser,Telemetry, Spare UART7, I2C1, DroneCAN
+J18,1,MicroSD_SDMMC1,DM3AT-SF-PEJM5,SMD microSD,No,Robu.in / Element14,DigiKey / Mouser,Primary blackbox logging microSD socket
+SW1 SW2,2,SW_PUSH,TS-1187A,SMD Tactile,No,Robu.in / LionCircuits,Element14 India,BOOT0 & NRST tactile pushbuttons
+LD1 LD2 LD3,3,LED (G/B/A),0603 LED,0603,No,LionCircuits / Robu.in,Element14 India,PWR_GRN, BLUE_STAT, AMBER_ACT LEDs
+C1,1,470uF/35V,EEU-FR1V471,Radial 8x10mm,No,Element14 India / Robu.in,DigiKey / Mouser,Low-ESR bulk LiPo input cap
+C2 C6 C11 C21 C25-C29 C36 C38 C40 C48,13,100nF,0603 X7R 50V,0603,No,LionCircuits / Robu.in,Element14 India,Decoupling / bootstrap / AC-couple caps
+C3 C9,2,10uF/50V,1206 X7R 50V,1206,No,LionCircuits / Element14,DigiKey / Mouser,Buck input bypass caps
+C7 C8 C13,3,22uF/16V,1206 X5R 16V,1206,No,LionCircuits / Element14,DigiKey / Mouser,Buck output bulk caps
+C14 C17,2,10uF/10V,0805 X5R,0805,No,LionCircuits / Robu.in,Element14 India,LDO output caps
+C33 C34,2,2.2uF/10V,0603 X5R,0603,No,LionCircuits / Element14,DigiKey / Mouser,STM32H743 VCAP1/VCAP2 caps
+C24,1,4.7uF/10V,0603 X5R,0603,No,LionCircuits / Element14,DigiKey / Mouser,STM32H743 bulk VDD bypass cap
+C37 C39,2,1uF/10V,0603 X5R,0603,No,LionCircuits / Robu.in,Element14 India,IMU bulk decoupling caps
+C49,1,220uF/10V,SMD Alu/Tantalum,SMD,No,Element14 India / Robu.in,DigiKey / Mouser,AT7456E SAG video output cap
+C5 C12,2,2.2nF,0603 C0G/X7R,0603,No,LionCircuits / Element14,DigiKey / Mouser,Buck COMP network caps
+C10,1,10nF,0603 X7R,0603,No,LionCircuits / Element14,DigiKey / Mouser,TPS54231 soft-start cap
+C22 C23,2,20pF,0603 C0G,0603,No,LionCircuits / Robu.in,Element14 India,8MHz crystal load caps
+R1 R10 R23 R41,4,100k,0603 1%,0603,No,LionCircuits / Robu.in,Element14 India,Buck EN / NMOS gate pull-downs
+R2 R9,2,22k,0603 1%,0603,No,LionCircuits / Robu.in,Element14 India,UVLO / COMP resistors
+R3,1,162k,0603 1%,0603,No,Element14 India / DigiKey,Mouser,TPS54360 ~600kHz RT resistor
+R4,1,15k,0603 1%,0603,No,LionCircuits / Robu.in,Element14 India,TPS54360 COMP resistor
+R5,1,52.3k 1%,0603 1%,0603,No,Element14 India / DigiKey,Mouser,TPS54360 FB top (Vout=4.98V)
+R7,1,102k 1%,0603 1%,0603,No,Element14 India / DigiKey,Mouser,TPS54231 VSENSE top (Vout=8.96V)
+R6 R8 R13 R15 R42,5,10k,0603 1%,0603,No,LionCircuits / Robu.in,Element14 India,FB bottom / VBAT / BOOT0 / PIT gate pull-up
+R12,1,180k,0603 1%,0603,No,LionCircuits / Robu.in,Element14 India,VBAT 19:1 divider top
+R11 R14 R20 R21 R22 R40,6,1k,0603 1%,0603,No,LionCircuits / Robu.in,Element14 India,LED / ADC / gate drive resistors
+R16 R17,2,5.1k,0603 1%,0603,No,LionCircuits / Robu.in,Element14 India,USB-C CC1/CC2 sink resistors
+R24 R25 R36 R37,4,4.7k,0603 1%,0603,No,LionCircuits / Robu.in,Element14 India,I2C1 & I2C2 pull-ups
+R26-R33,8,33R,0603 1%,0603,No,LionCircuits / Robu.in,Element14 India,DShot / PWM series damping
+R34 R35,2,75R,0603 1%,0603,No,LionCircuits / Element14,DigiKey / Mouser,Analog video 75-ohm termination
+R38,1,120R,0603 1%,0603,No,LionCircuits / Robu.in,Element14 India,DroneCAN bus termination
+R39,1,330R,0603 1%,0603,No,LionCircuits / Robu.in,Element14 India,WS2812B LED data resistor

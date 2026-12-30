@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "DRONE_FC_Rev6")(type "KiCad")(uri "${KIPRJMOD}/06_Libraries/DRONE_FC_Rev6.kicad_sym")(options "")(descr "DRONE_FC Rev 6.0 Project Library"))
+)
