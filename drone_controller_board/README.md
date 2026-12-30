@@ -2,6 +2,9 @@
 
 Complete, datasheet-verified, **8-sheet KiCad 10** schematic design for a **30.5 × 30.5 mm** multirotor flight controller based on the **STM32H743VIT6** (480 MHz Cortex-M7, 2 MB Flash, 1 MB RAM). Architected from a **15-board market & industrial benchmark** ([SYSTEM_ARCHITECTURE_STUDY.md](SYSTEM_ARCHITECTURE_STUDY.md)) with **Indian sourcing priority** (LionCircuits & Robu.in first, Element14 India / DigiKey / Mouser fallback).
 
+> **PCB Layout & Placement Rules (10+ board benchmark + radial decoupling rule):** See [PCB_DESIGN_RULES.md](PCB_DESIGN_RULES.md)  
+> **Interactive Web Placement Guide:** Open [placement_guide.html](placement_guide.html)
+
 ---
 
 ## Rev 4.0 Engineering & Visual Upgrade Plan
