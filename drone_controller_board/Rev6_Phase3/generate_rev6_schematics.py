@@ -535,8 +535,8 @@ class SheetBuilder:
         self.elements.append(f"""  (symbol (lib_id "DRONE_FC_Rev6:{lib_sym}") (at {x:.2f} {y:.2f} {angle}) (unit 1)
     (exclude_from_sim no) (in_bom {'yes' if in_bom else 'no'}) (on_board yes) (dnp {'yes' if dnp else 'no'})
     (uuid "{uid()}")
-    (property "Reference" "{ref}" (at {x - hw:.2f} {y - hh - 2.0:.2f} 0) (effects (font (size 1.143 1.143) bold) (justify left)))
-    (property "Value" "{val}" (at {x + hw:.2f} {y - hh - 2.0:.2f} 0) (effects (font (size 1.143 1.143)) (justify right)))
+    (property "Reference" "{ref}" (at {x:.2f} {y - hh - 1.8:.2f} 0) (effects (font (size 1.016 1.016) bold) (justify center)))
+    (property "Value" "{val}" (at {x:.2f} {y + hh + 2.2:.2f} 0) (effects (font (size 1.016 1.016)) (justify center)))
     (property "Footprint" "{fp}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) hide))
     (property "Datasheet" "{lc_url}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) hide))
     (property "MPN" "{mpn}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) hide))
@@ -577,7 +577,7 @@ class SheetBuilder:
         self.glabel(px + dx, py, name, angle=ang, shape=shape)
 
     def wire_pwr(self, px, py, pname, side="up"):
-        dx, dy = {"up": (0, -2.54), "down": (0, 2.54), "left": (-2.54, 0), "right": (2.54, 0)}[side]
+        dx, dy = {"up": (0, -5.08), "down": (0, 5.08), "left": (-3.81, 0), "right": (3.81, 0)}[side]
         self.wire(px, py, px + dx, py + dy)
         self.pwr(px + dx, py + dy, pname)
 
@@ -727,7 +727,7 @@ for idx, (ref, val) in enumerate([("C25", "100nF/16V"), ("C26", "2.2uF/10V")]):
 SHEETS.append(s4)
 
 # --- SHEET 5: Barometer (BMP390) ---
-s5 = SheetBuilder("05_Barometer_Mag.kicad_sch", "05. Barometer (BMP390 on I2C2) & Pull-Ups", 5, paper="A4")
+s5 = SheetBuilder("05_Barometer_Mag.kicad_sch", "05. Baro (BMP390)", 5, paper="A4")
 s5.box(20.32, 25.40, 236.22, 144.78, "U9: Bosch BMP390 (I2C2 @ 0x76) | Onboard BMM150 Removed (Ext Mag via J11)", cat="sensor")
 u9 = s5.comp("BMP390", "U9", "BMP390", 121.92, 78.74, "Package_LGA:Bosch_LGA-10_2x2mm_P0.5mm",
              "BMP390", "Bosch Sensortec", "Barometric Pressure Sensor (±0.25 m typ)", "")
@@ -1116,7 +1116,7 @@ s11.wire(u11["7"][0], u11["7"][1], y2["2"][0], y2["2"][1])
 SHEETS.append(s11)
 
 # --- SHEET 12: Blackbox Flash ---
-s12 = SheetBuilder("12_Blackbox_Flash.kicad_sch", "12. Blackbox SPI NOR Flash (W25Q256JVEIQ, 32 MB, SPI3)", 12, paper="A4")
+s12 = SheetBuilder("12_Blackbox_Flash.kicad_sch", "12. Flash (W25Q256)", 12, paper="A4")
 s12.box(20.32, 25.40, 228.60, 144.78, "U13: Winbond W25Q256JVEIQ (32 MB) on Dedicated SPI3", cat="sensor")
 u13 = s12.comp("W25Q256JVEIQ", "U13", "W25Q256JVEIQ", 121.92, 78.74, "Package_SON:Winbond_WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm",
                "W25Q256JVEIQ", "Winbond", "256Mbit (32MB) SPI NOR Blackbox Flash", "")
