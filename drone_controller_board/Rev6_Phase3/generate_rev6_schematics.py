@@ -123,7 +123,8 @@ def make_ic_symbol(name, ref_prefix, left_pins, right_pins, top_pins=None, botto
 
     extra_txt = ""
     if sub_label:
-        extra_txt = f'\n      (text "{sub_label}" (at 0 {-half_h + 1.27:.2f} 0) (effects (font (size 0.889 0.889) italic (color {stroke_rgb}))))'
+        sub_y = 0.0 if bottom_pins else (-half_h + 1.27)
+        extra_txt = f'\n      (text "{sub_label}" (at 0 {sub_y:.2f} 0) (effects (font (size 0.889 0.889) italic (color {stroke_rgb}))))'
 
     return f"""  (symbol "{name}" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
     (property "Reference" "{ref_prefix}" (at {-half_w:.2f} {half_h + 3.81:.2f} 0) (effects (font (size 1.27 1.27) bold) (justify left)))
@@ -531,12 +532,22 @@ class SheetBuilder:
         x, y = snap(x), snap(y)
         sym = SYMBOLS[lib_sym]
         hw, hh = sym.get("half_w", 2.54), sym.get("half_h", 1.27)
+        if sym.get("top_pins") or sym.get("bottom_pins"):
+            ref_pos = f"(at {x - hw - 1.27:.2f} {y - hh - 1.27:.2f} 0)"
+            ref_just = " (justify right)"
+            val_pos = f"(at {x + hw + 1.27:.2f} {y + hh + 1.27:.2f} 0)"
+            val_just = " (justify left)"
+        else:
+            ref_pos = f"(at {x:.2f} {y - hh - 1.8:.2f} 0)"
+            ref_just = ""
+            val_pos = f"(at {x:.2f} {y + hh + 2.2:.2f} 0)"
+            val_just = ""
         pin_lines = "\n".join([f'    (pin "{p}" (uuid "{uid()}"))' for p in sym["pins"]])
         self.elements.append(f"""  (symbol (lib_id "DRONE_FC_Rev6:{lib_sym}") (at {x:.2f} {y:.2f} {angle}) (unit 1)
     (exclude_from_sim no) (in_bom {'yes' if in_bom else 'no'}) (on_board yes) (dnp {'yes' if dnp else 'no'})
     (uuid "{uid()}")
-    (property "Reference" "{ref}" (at {x:.2f} {y - hh - 1.8:.2f} 0) (effects (font (size 1.016 1.016) bold) (justify center)))
-    (property "Value" "{val}" (at {x:.2f} {y + hh + 2.2:.2f} 0) (effects (font (size 1.016 1.016)) (justify center)))
+    (property "Reference" "{ref}" {ref_pos} (effects (font (size 1.016 1.016) bold){ref_just}))
+    (property "Value" "{val}" {val_pos} (effects (font (size 1.016 1.016)){val_just}))
     (property "Footprint" "{fp}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) hide))
     (property "Datasheet" "{lc_url}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) hide))
     (property "MPN" "{mpn}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) hide))
@@ -569,6 +580,16 @@ class SheetBuilder:
             for i, p in enumerate(sym["bottom_pins"]):
                 coords[str(p[0])] = (x + x1 + i * pitch, y + (hh + 2.54))
         return coords
+
+    def wire_ortho(self, x1, y1, x2, y2):
+        x1, y1, x2, y2 = snap(x1), snap(y1), snap(x2), snap(y2)
+        if x1 == x2 or y1 == y2:
+            self.wire(x1, y1, x2, y2)
+        else:
+            xm = snap((x1 + x2) / 2)
+            self.wire(x1, y1, xm, y1)
+            self.wire(xm, y1, xm, y2)
+            self.wire(xm, y2, x2, y2)
 
     def wire_glabel(self, px, py, name, side="left", length=5.08, shape="bidirectional"):
         dx = -length if side == "left" else length
@@ -750,7 +771,7 @@ s5.wire_pwr(*c27["2"], "GND", side="down")
 SHEETS.append(s5)
 
 # --- SHEET 6: Power Management (Input, 5V/3A, 9V/2A-3A, 3.3V, 2x IMU LDOs) ---
-s6 = SheetBuilder("06_Power_Management.kicad_sch", "06. Power Management (2S-6S -> 5V/3A, 9V/2A-3A, 3.3V, IMU LDOs)", 6)
+s6 = SheetBuilder("06_Power_Management.kicad_sch", "06. Power Management (2S-6S -> 5V/3A, 9V/2A, 3.3V, IMUs)", 6)
 
 # 6A: Input Protection
 s6.box(15.24, 15.24, 144.78, 106.68, "J1 VBAT (2S-6S), SMBJ30A TVS & >=60V Rev-Polarity", cat="power")
@@ -868,25 +889,25 @@ c38 = s6.comp("C", "C38", "100nF/25V", 129.54, 180.34, "Capacitor_SMD:C_0402_100
 c39 = s6.comp("C", "C39", "100nF/25V", 129.54, 218.44, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R8BB104", "Yageo", "LM5176 BOOT2 Cap", "")
 r36 = s6.comp("R", "R36", "15mR_1W", 187.96, 241.30, "Resistor_SMD:R_1206_3216Metric", "CSR1206FK15L0", "Stackpole", "LM5176 Low-Side Current Sense", "")
 
-s6.wire(u2["24"][0], u2["24"][1], q4["4"][0], q4["4"][1])
-s6.wire(u2["22"][0], u2["22"][1], q5["4"][0], q5["4"][1])
-s6.wire(u2["17"][0], u2["17"][1], q6["4"][0], q6["4"][1])
-s6.wire(u2["19"][0], u2["19"][1], q7["4"][0], q7["4"][1])
+s6.wire_ortho(u2["24"][0], u2["24"][1], q4["4"][0], q4["4"][1])
+s6.wire_ortho(u2["22"][0], u2["22"][1], q5["4"][0], q5["4"][1])
+s6.wire_ortho(u2["17"][0], u2["17"][1], q6["4"][0], q6["4"][1])
+s6.wire_ortho(u2["19"][0], u2["19"][1], q7["4"][0], q7["4"][1])
 s6.wire_pwr(*q4["5"], "+VBAT", side="right")
-s6.wire(q4["1"][0], q4["1"][1], l2["1"][0], l2["1"][1])
-s6.wire(q5["5"][0], q5["5"][1], l2["1"][0], l2["1"][1])
-s6.wire(u2["25"][0], u2["25"][1], l2["1"][0], l2["1"][1])
-s6.wire(u2["23"][0], u2["23"][1], c38["1"][0], c38["1"][1])
-s6.wire(c38["2"][0], c38["2"][1], l2["1"][0], l2["1"][1])
-s6.wire(l2["2"][0], l2["2"][1], q7["5"][0], q7["5"][1])
-s6.wire(l2["2"][0], l2["2"][1], q6["1"][0], q6["1"][1])
-s6.wire(u2["16"][0], u2["16"][1], l2["2"][0], l2["2"][1])
-s6.wire(u2["18"][0], u2["18"][1], c39["1"][0], c39["1"][1])
-s6.wire(c39["2"][0], c39["2"][1], l2["2"][0], l2["2"][1])
-s6.wire(q5["1"][0], q5["1"][1], r36["1"][0], r36["1"][1])
-s6.wire(q7["1"][0], q7["1"][1], r36["1"][0], r36["1"][1])
-s6.wire(u2["14"][0], u2["14"][1], r36["1"][0], r36["1"][1])
-s6.wire(u2["13"][0], u2["13"][1], r36["2"][0], r36["2"][1])
+s6.wire_ortho(q4["1"][0], q4["1"][1], l2["1"][0], l2["1"][1])
+s6.wire_ortho(q5["5"][0], q5["5"][1], l2["1"][0], l2["1"][1])
+s6.wire_ortho(u2["25"][0], u2["25"][1], l2["1"][0], l2["1"][1])
+s6.wire_ortho(u2["23"][0], u2["23"][1], c38["1"][0], c38["1"][1])
+s6.wire_ortho(c38["2"][0], c38["2"][1], l2["1"][0], l2["1"][1])
+s6.wire_ortho(l2["2"][0], l2["2"][1], q7["5"][0], q7["5"][1])
+s6.wire_ortho(l2["2"][0], l2["2"][1], q6["1"][0], q6["1"][1])
+s6.wire_ortho(u2["16"][0], u2["16"][1], l2["2"][0], l2["2"][1])
+s6.wire_ortho(u2["18"][0], u2["18"][1], c39["1"][0], c39["1"][1])
+s6.wire_ortho(c39["2"][0], c39["2"][1], l2["2"][0], l2["2"][1])
+s6.wire_ortho(q5["1"][0], q5["1"][1], r36["1"][0], r36["1"][1])
+s6.wire_ortho(q7["1"][0], q7["1"][1], r36["1"][0], r36["1"][1])
+s6.wire_ortho(u2["14"][0], u2["14"][1], r36["1"][0], r36["1"][1])
+s6.wire_ortho(u2["13"][0], u2["13"][1], r36["2"][0], r36["2"][1])
 s6.wire_pwr(*r36["2"], "GND", side="right")
 s6.wire_pwr(*q6["5"], "+9V", side="right")
 s6.pwr_flag(*q6["5"])
@@ -1037,7 +1058,7 @@ for idx, (ref, sig) in enumerate([("R12", "I2C1_SCL"), ("R13", "I2C1_SDA")]):
 SHEETS.append(s10)
 
 # --- SHEET 11: Video, OSD & Hardware-Safe VTX Power ---
-s11 = SheetBuilder("11_Video_OSD_VTX_Power.kicad_sch", "11. Analog OSD (AT7456E), VTX eFuse & Safe DJI/Cam Power", 11)
+s11 = SheetBuilder("11_Video_OSD_VTX_Power.kicad_sch", "11. Video, AT7456E OSD & Safe VTX/Cam Power", 11)
 s11.box(15.24, 17.78, 200.66, 119.38, "U16 (+9V_VTX 4A eFuse) & U17 (+5V_CAM_SW 1.5A Switch) — NO VBAT!", cat="video")
 u16 = s11.comp("TPS259520DSGR", "U16", "TPS259520DSGR", 66.04, 60.96, "Package_SON:WSON-12_2x2mm_P0.45mm",
                "TPS259520DSGR", "Texas Instruments", "4A eFuse for +9V_VTX (OCP/SCP/Default-OFF)", "")
@@ -1135,7 +1156,7 @@ s12.wire_pwr(*c28["2"], "GND", side="down")
 SHEETS.append(s12)
 
 # --- SHEET 13: DroneCAN Interface (MCP2562FD-E/SN + CMC + 120R Jumper + PESD2CAN + TPs) ---
-s13 = SheetBuilder("13_CAN_Interface.kicad_sch", "13. DroneCAN Interface (MCP2562FD-E/SN + CMC + 120R + ESD)", 13)
+s13 = SheetBuilder("13_CAN_Interface.kicad_sch", "13. DroneCAN (MCP2562FD, 120R Term & ESD)", 13)
 s13.box(15.24, 25.40, 381.00, 165.10, "U12: Microchip MCP2562FD-E/SN + L4 CMC [OPT] + JP1 120R Term + PESD2CAN + J16", cat="comm")
 u12 = s13.comp("MCP2562FD-E/SN", "U12", "MCP2562FD-E/SN", 91.44, 83.82, "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
                "MCP2562FD-E/SN", "Microchip", "8 Mbps CAN FD / Classical CAN Transceiver", "https://www.lioncircuits.com/parts/MCP2562FD-E%2FSN")
@@ -1181,8 +1202,8 @@ s13.wire_pwr(*j16["4"], "GND", side="right")
 
 tp_canh = s13.comp("CONN_TP_1P", "TP7", "TP_CANH", 254.00, 134.62, "TestPoint:TestPoint_Pad_D1.0mm", "TP_1MM", "Custom", "CANH Test Point", "", in_bom=False)
 tp_canl = s13.comp("CONN_TP_1P", "TP8", "TP_CANL", 254.00, 152.40, "TestPoint:TestPoint_Pad_D1.0mm", "TP_1MM", "Custom", "CANL Test Point", "", in_bom=False)
-s13.wire(d5["1"][0], j16["2"][1], tp_canh["1"][0], tp_canh["1"][1])
-s13.wire(d5["2"][0], j16["3"][1], tp_canl["1"][0], tp_canl["1"][1])
+s13.wire_ortho(d5["1"][0], j16["2"][1], tp_canh["1"][0], tp_canh["1"][1])
+s13.wire_ortho(d5["2"][0], j16["3"][1], tp_canl["1"][0], tp_canl["1"][1])
 SHEETS.append(s13)
 
 # --- SHEET 14: LEDs & Buzzer ---
