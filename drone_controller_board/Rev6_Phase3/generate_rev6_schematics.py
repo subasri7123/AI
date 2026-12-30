@@ -96,8 +96,9 @@ def make_ic_symbol(name, ref_prefix, left_pins, right_pins, top_pins=None, botto
     pitch = 2.54
     n_lr = max(len(left_pins), len(right_pins), 2)
     n_tb = max(len(top_pins), len(bottom_pins), 0)
-    half_h = max(snap(((n_lr + 1) * pitch) / 2), 5.08)
-    half_w = max(snap(min_w / 2), snap(((n_tb + 2) * pitch) / 2))
+    has_tb = bool(top_pins or bottom_pins)
+    half_h = max(snap(((n_lr + 1) * pitch) / 2), 13.97 if has_tb else 5.08)
+    half_w = max(snap(min_w / 2), snap(((n_tb + 2) * pitch) / 2), 17.78 if has_tb else 10.16)
 
     pin_strs = []
     y0 = half_h - pitch
@@ -149,7 +150,7 @@ def make_power_symbol(name, val, is_gnd=False):
       (polyline (pts (xy 0 0) (xy 0 2.54))
         (stroke (width 0.254) (type default)) (fill (type none)))"""
         ty = 3.81
-    return f"""  (symbol "{name}" (power) (pin_names (offset 0)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+    return f"""  (symbol "{name}" (power) (pin_names (offset 0) hide) (exclude_from_sim no) (in_bom yes) (on_board yes)
     (property "Reference" "#PWR" (at 0 -3.81 0) (effects (font (size 1.27 1.27)) hide))
     (property "Value" "{val}" (at 0 {ty:.3f} 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
@@ -167,7 +168,7 @@ def make_power_symbol(name, val, is_gnd=False):
 
 def make_pwr_flag():
     SYMBOLS["PWR_FLAG"] = {"is_power": True, "pins": {"1": ("pwr", "power_out")}}
-    return """  (symbol "PWR_FLAG" (power) (pin_names (offset 0)) (exclude_from_sim no) (in_bom no) (on_board no)
+    return """  (symbol "PWR_FLAG" (power) (pin_names (offset 0) hide) (exclude_from_sim no) (in_bom no) (on_board no)
     (property "Reference" "#FLG" (at 0 2.54 0) (effects (font (size 1.27 1.27)) hide))
     (property "Value" "PWR_FLAG" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
@@ -510,7 +511,7 @@ class SheetBuilder:
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "{uid()}")
     (property "Reference" "#PWR{PWR_COUNTER[0]:03d}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "{name}" (at {x:.2f} {y + (3.81 if name != 'GND' else -3.81):.2f} 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "{name}" (at {x:.2f} {y + (-3.81 if name != 'GND' else 3.81):.2f} 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "{uid()}"))
@@ -523,7 +524,7 @@ class SheetBuilder:
     (exclude_from_sim no) (in_bom no) (on_board no) (dnp no)
     (uuid "{uid()}")
     (property "Reference" "#FLG{FLG_COUNTER[0]:02d}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "PWR_FLAG" (at {x:.2f} {y + 3.81:.2f} 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "PWR_FLAG" (at {x:.2f} {y - 3.81:.2f} 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "{uid()}"))
@@ -540,6 +541,13 @@ class SheetBuilder:
             val_just = " (justify left)"
             spec_pos = f"(at {x + hw + 1.27:.2f} {y + hh + 3.81:.2f} 0)"
             spec_just = " (justify left)"
+        elif lib_sym in ("R", "C", "L", "FB", "D", "TVS", "LED", "SW_SPST", "XTAL_2P") and angle in (90, 270):
+            ref_pos = f"(at {x + 2.54:.2f} {y:.2f} 0)"
+            ref_just = ""
+            val_pos = f"(at {x + 5.08:.2f} {y:.2f} 0)"
+            val_just = ""
+            spec_pos = f"(at {x + 7.62:.2f} {y:.2f} 0)"
+            spec_just = ""
         else:
             ref_pos = f"(at {x:.2f} {y - hh - 2.03:.2f} 0)"
             ref_just = ""

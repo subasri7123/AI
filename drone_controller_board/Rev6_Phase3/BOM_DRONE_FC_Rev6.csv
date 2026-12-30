@@ -64,11 +64,11 @@ R10,5.1k,RC0402FR-075K1L,Yageo,Resistor_SMD:R_0402_1005Metric,USB-C CC Pulldown,
 R11,5.1k,RC0402FR-075K1L,Yageo,Resistor_SMD:R_0402_1005Metric,USB-C CC Pulldown,,02_MCU_Clock_Debug.kicad_sch,
 J3,SWD_HDR,SWD_PADS_4P,Custom,Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical,4-Pin SWD Debug Pads,,02_MCU_Clock_Debug.kicad_sch,
 U7,ICM-42688-P,ICM-42688-P,TDK InvenSense,Sensor_Motion:TDK_LGA-14_2.5x3.0mm_P0.5mm,Primary 6-Axis MEMS Gyro/Accel,,03_Sensors_Blackbox.kicad_sch,https://www.lioncircuits.com/parts/ICM-42688-P
-C23,100nF/16V,CC0402KRX7R7BB104,Yageo/Samsung,Capacitor_SMD:C_0402_1005Metric,IMU1 Local Decoupling,,03_Sensors_Blackbox.kicad_sch,
-C24,2.2uF/10V,CL05A225MQ5NNNC,Yageo/Samsung,Capacitor_SMD:C_0402_1005Metric,IMU1 Local Decoupling,,03_Sensors_Blackbox.kicad_sch,
+C23,100nF/16V,CC0402KRX7R7BB104,Yageo,Capacitor_SMD:C_0402_1005Metric,IMU1 Local Decoupling,,03_Sensors_Blackbox.kicad_sch,
+C24,2.2uF/10V,CL05A225MQ5NNNC,Samsung,Capacitor_SMD:C_0402_1005Metric,IMU1 Local Decoupling,,03_Sensors_Blackbox.kicad_sch,
 U8,ICM-42688-P,ICM-42688-P,TDK InvenSense,Sensor_Motion:TDK_LGA-14_2.5x3.0mm_P0.5mm,Secondary 6-Axis MEMS Gyro/Accel,,03_Sensors_Blackbox.kicad_sch,https://www.lioncircuits.com/parts/ICM-42688-P
-C25,100nF/16V,CC0402KRX7R7BB104,Yageo/Samsung,Capacitor_SMD:C_0402_1005Metric,IMU2 Local Decoupling,,03_Sensors_Blackbox.kicad_sch,
-C26,2.2uF/10V,CL05A225MQ5NNNC,Yageo/Samsung,Capacitor_SMD:C_0402_1005Metric,IMU2 Local Decoupling,,03_Sensors_Blackbox.kicad_sch,
+C25,100nF/16V,CC0402KRX7R7BB104,Yageo,Capacitor_SMD:C_0402_1005Metric,IMU2 Local Decoupling,,03_Sensors_Blackbox.kicad_sch,
+C26,2.2uF/10V,CL05A225MQ5NNNC,Samsung,Capacitor_SMD:C_0402_1005Metric,IMU2 Local Decoupling,,03_Sensors_Blackbox.kicad_sch,
 U9,BMP390,BMP390,Bosch Sensortec,Package_LGA:Bosch_LGA-10_2x2mm_P0.5mm,High-Precision Barometer (I2C 0x76),,03_Sensors_Blackbox.kicad_sch,https://www.lioncircuits.com/parts/BMP390
 R3,4.7k,RC0402FR-074K7L,Yageo,Resistor_SMD:R_0402_1005Metric,I2C2 Pull-Up,,03_Sensors_Blackbox.kicad_sch,
 R4,4.7k,RC0402FR-074K7L,Yageo,Resistor_SMD:R_0402_1005Metric,I2C2 Pull-Up,,03_Sensors_Blackbox.kicad_sch,

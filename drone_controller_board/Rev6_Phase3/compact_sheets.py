@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
 """
 Standard KiCad 8-Page Professional Schematic Builder for DRONE_FC Rev 6.0
-Zero custom colors, 1.27mm (50 mil) standard typography, bused IC power/GND pins,
-and non-overlapping connector power routing.
+- Zero custom colors, 1.27mm (50 mil) standard typography
+- Correct .kicad_sch power/GND label Y-offsets & offset PWR_FLAG stubs
+- Vertical decoupling capacitors (angle=270, +rail up, GND down)
+- Explicit external orthogonal routing around Q4-Q7 / L2 / R36 (zero wires inside symbols)
+- Reference-style Root Sheet (photo-8.jpg) with hierarchical sheet pins & green wires
 """
 import os
 import csv
 
 def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLOCK, SheetBuilder, snap, uid):
     SHEETS = []
+
+    def vcap(sb, ref, val, x, y, fp, mpn, mfg, desc, rail):
+        c = sb.comp("C", ref, val, x, y, fp, mpn, mfg, desc, "", angle=270)
+        sb.wire_pwr(*c["1"], rail, side="up")
+        sb.wire_pwr(*c["2"], "GND", side="down")
+        return c
 
     # ==========================================================================
     # SHEET 2 (Child 1): POWER MANAGEMENT (A3)
@@ -17,32 +26,35 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
 
     # 1A: Input Protection (Top-Left)
     s_pwr.box(15.24, 15.24, 152.40, 114.30, "1A. VBAT Input (2S-6S), SMBJ30A TVS & >=60V Rev-Polarity")
-    j1 = s_pwr.comp("CONN_XT60_VBAT", "J1", "XT60_VBAT", 35.56, 45.72, "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+    j1 = s_pwr.comp("CONN_XT60_VBAT", "J1", "XT60_VBAT", 35.56, 43.18, "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
                     "XT60_PADS", "Custom", "2S-6S LiPo Input Pads (6.0-25.2V)", "")
     s_pwr.conn_pwr(*j1["2"], "GND", is_gnd=True, dx=7.62)
-    s_pwr.pwr_flag(j1["2"][0] + 7.62, j1["2"][1] + 5.08)
-    d1 = s_pwr.comp("TVS", "D1", "SMBJ30A", 81.28, 45.72, "Diode_SMD:D_SMB", "SMBJ30A", "Littelfuse",
+    s_pwr.wire(j1["2"][0] + 7.62, j1["2"][1], j1["2"][0] + 15.24, j1["2"][1])
+    s_pwr.pwr_flag(j1["2"][0] + 15.24, j1["2"][1])
+
+    d1 = s_pwr.comp("TVS", "D1", "SMBJ30A", 86.36, 43.18, "Diode_SMD:D_SMB", "SMBJ30A", "Littelfuse",
                     "30V TVS (48.4V max clamp @ 12.4A)", "https://www.lioncircuits.com/parts/SMBJ30A")
     s_pwr.wire_pwr(*d1["1"], "GND", side="left")
-    s_pwr.wire(j1["1"][0], j1["1"][1], 63.50, 45.72)
-    s_pwr.wire(63.50, 45.72, 63.50, 33.02)
-    s_pwr.wire(63.50, 33.02, d1["2"][0], 33.02)
-    s_pwr.wire(d1["2"][0], 33.02, d1["2"][0], d1["2"][1])
-    q8 = s_pwr.comp("PMOS_REVPOL", "Q8", "DMP6023LE_60V", 121.92, 45.72, "Package_TO_SOT_SMD:TO-252-2",
+    s_pwr.wire(j1["1"][0], j1["1"][1], 66.04, 43.18)
+    s_pwr.wire(66.04, 43.18, 66.04, 30.48)
+    s_pwr.wire(66.04, 30.48, d1["2"][0], 30.48)
+    s_pwr.wire(d1["2"][0], 30.48, d1["2"][0], d1["2"][1])
+
+    q8 = s_pwr.comp("PMOS_REVPOL", "Q8", "DMP6023LE_60V", 121.92, 43.18, "Package_TO_SOT_SMD:TO-252-2",
                     "DMP6023LE-13", "Diodes Inc.", "60V P-MOSFET Reverse-Polarity Protection", "https://www.lioncircuits.com/parts/DMP6023LE-13")
     s_pwr.wire(d1["2"][0], d1["2"][1], q8["1"][0], q8["1"][1])
     s_pwr.wire_pwr(*q8["2"], "GND", side="down")
-    s_pwr.conn_pwr(*q8["3"], "+VBAT", is_gnd=False, dx=7.62)
-    s_pwr.pwr_flag(q8["3"][0] + 7.62, q8["3"][1] - 5.08)
+    s_pwr.conn_pwr(*q8["3"], "+VBAT", is_gnd=False, dx=5.08)
+    s_pwr.wire(q8["3"][0] + 5.08, q8["3"][1], q8["3"][0] + 12.70, q8["3"][1])
+    s_pwr.pwr_flag(q8["3"][0] + 12.70, q8["3"][1])
+
     for i in range(4):
-        c = s_pwr.comp("C", f"C{1+i}", "10uF/63V", 35.56 + i * 30.48, 91.44, "Capacitor_SMD:C_1206_3216Metric",
-                       "C3225X7R1J106M250AC", "TDK", "63V Input Bulk Cap", "")
-        s_pwr.wire_pwr(*c["1"], "+VBAT", side="up")
-        s_pwr.wire_pwr(*c["2"], "GND", side="down")
+        vcap(s_pwr, f"C{1+i}", "10uF/63V", 35.56 + i * 27.94, 88.90, "Capacitor_SMD:C_1206_3216Metric",
+             "C3225X7R1J106M250AC", "TDK", "63V Input Bulk Cap", "+VBAT")
 
     # 1B: U1 +5V/3A LM76003RNPR (Top-Right)
     s_pwr.box(157.48, 15.24, 403.86, 114.30, "1B. +5V / 3.0A Sync Buck (TI LM76003RNPR, 3.5-60V, 500 kHz)")
-    u1 = s_pwr.comp("LM76003RNPR", "U1", "LM76003RNPR", 233.68, 63.50, "Package_DFN_QFN:TI_WQFN-30_6x4mm_P0.5mm",
+    u1 = s_pwr.comp("LM76003RNPR", "U1", "LM76003RNPR", 233.68, 60.96, "Package_DFN_QFN:TI_WQFN-30_6x4mm_P0.5mm",
                     "LM76003RNPR", "Texas Instruments", "60V 3.5A Synchronous Buck Converter", "https://www.lioncircuits.com/parts/LM76003RNPR")
     s_pwr.bus_pwr([u1["1"], u1["2"]], "+VBAT", side="up", offset=6.35)
     s_pwr.wire_pwr(*u1["3"], "+VBAT", side="left")
@@ -50,13 +62,13 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     s_pwr.wire_pwr(*u1["31"], "GND", side="down")
     s_pwr.wire_pwr(*u1["6"], "+5V", side="up")
     s_pwr.nc(*u1["14"])
-    r25 = s_pwr.comp("R", "R25", "24.9k", 185.42, 60.96, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0724K9L", "Yageo", "LM76003 RT 500kHz", "")
+    r25 = s_pwr.comp("R", "R25", "24.9k", 185.42, 58.42, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0724K9L", "Yageo", "LM76003 RT 500kHz", "")
     s_pwr.wire_ortho(u1["4"][0], u1["4"][1], r25["2"][0], r25["2"][1])
     s_pwr.wire_pwr(*r25["1"], "GND", side="left")
-    c31 = s_pwr.comp("C", "C31", "10nF/16V", 185.42, 78.74, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB103", "Yageo", "LM76003 SS Cap", "")
+    c31 = s_pwr.comp("C", "C31", "10nF/16V", 185.42, 76.20, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB103", "Yageo", "LM76003 SS Cap", "")
     s_pwr.wire_ortho(u1["5"][0], u1["5"][1], c31["2"][0], c31["2"][1])
     s_pwr.wire_pwr(*c31["1"], "GND", side="left")
-    c32 = s_pwr.comp("C", "C32", "1uF/10V", 261.62, 33.02, "Capacitor_SMD:C_0402_1005Metric", "CL05A105KP5NNNC", "Samsung", "LM76003 VCC Cap", "")
+    c32 = s_pwr.comp("C", "C32", "1uF/10V", 261.62, 30.48, "Capacitor_SMD:C_0402_1005Metric", "CL05A105KP5NNNC", "Samsung", "LM76003 VCC Cap", "")
     s_pwr.wire_ortho(u1["7"][0], u1["7"][1], c32["1"][0], c32["1"][1])
     s_pwr.wire_pwr(*c32["2"], "GND", side="down")
     c33 = s_pwr.comp("C", "C33", "100nF/16V", 274.32, 78.74, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", "LM76003 BOOT Cap", "")
@@ -67,7 +79,8 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     s_pwr.wire_ortho(u1["10"][0], u1["10"][1], l1["1"][0], l1["1"][1])
     s_pwr.wire(u1["11"][0], u1["11"][1], u1["10"][0], u1["10"][1])
     s_pwr.conn_pwr(*l1["2"], "+5V", is_gnd=False, dx=7.62)
-    s_pwr.pwr_flag(l1["2"][0] + 7.62, l1["2"][1] - 5.08)
+    s_pwr.wire(l1["2"][0] + 7.62, l1["2"][1], l1["2"][0] + 15.24, l1["2"][1])
+    s_pwr.pwr_flag(l1["2"][0] + 15.24, l1["2"][1])
     r5 = s_pwr.comp("R", "R5", "40.2k", 307.34, 78.74, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0740K2L", "Yageo", "+5V FB Top (1.0V ref)", "")
     r6 = s_pwr.comp("R", "R6", "10k", 307.34, 96.52, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0710KL", "Yageo", "+5V FB Bot", "")
     s_pwr.wire_pwr(*r5["1"], "+5V", side="left")
@@ -75,14 +88,12 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     s_pwr.wire_ortho(r6["1"][0], r6["1"][1], r5["2"][0], r5["2"][1])
     s_pwr.wire_pwr(*r6["2"], "GND", side="down")
     for i in range(2):
-        c = s_pwr.comp("C", f"C{5+i}", "22uF/10V", 353.06 + i * 27.94, 86.36, "Capacitor_SMD:C_0805_2012Metric",
-                       "CL21A226MPQNNNE", "Samsung", "+5V Output Cap", "")
-        s_pwr.wire_pwr(*c["1"], "+5V", side="up")
-        s_pwr.wire_pwr(*c["2"], "GND", side="down")
+        vcap(s_pwr, f"C{5+i}", "22uF/10V", 355.60 + i * 25.40, 86.36, "Capacitor_SMD:C_0805_2012Metric",
+             "CL21A226MPQNNNE", "Samsung", "+5V Output Cap", "+5V")
 
-    # 1C: U2 +9V/2A (3A Peak) LM5176RHFR (Bottom-Left)
+    # 1C: U2 +9V/2A (3A Peak) LM5176RHFR (Bottom-Left) — EXPLICIT EXTERNAL ROUTING
     s_pwr.box(15.24, 119.38, 259.08, 274.32, "1C. +9V / 2A Cont (3A Peak) 4-Sw Buck-Boost (LM5176RHFR + 4x CSD18543Q3AT)")
-    u2 = s_pwr.comp("LM5176RHFR", "U2", "LM5176RHFR", 88.90, 193.04, "Package_DFN_QFN:TI_VQFN-28_5x4mm_P0.5mm",
+    u2 = s_pwr.comp("LM5176RHFR", "U2", "LM5176RHFR", 86.36, 187.96, "Package_DFN_QFN:TI_VQFN-28_5x4mm_P0.5mm",
                     "LM5176RHFR", "Texas Instruments", "55V 4-Sw Buck-Boost Controller (VQFN-28 5x4)", "https://www.lioncircuits.com/parts/LM5176RHFR")
     s_pwr.bus_pwr([u2["27"], u2["28"]], "+VBAT", side="up", offset=6.35)
     s_pwr.wire_pwr(*u2["21"], "+9V", side="up")
@@ -91,61 +102,122 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     s_pwr.bus_pwr([u2["15"], u2["7"], u2["29"]], "GND", side="down", offset=6.35)
     s_pwr.nc(*u2["12"])
     s_pwr.wire_pwr(*u2["2"], "GND", side="left")
-    r34 = s_pwr.comp("R", "R34", "49.9k", 43.18, 175.26, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0749K9L", "Yageo", "LM5176 RT 400kHz", "")
+    r34 = s_pwr.comp("R", "R34", "49.9k", 43.18, 170.18, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0749K9L", "Yageo", "LM5176 RT 400kHz", "")
     s_pwr.wire_ortho(u2["3"][0], u2["3"][1], r34["2"][0], r34["2"][1])
     s_pwr.wire_pwr(*r34["1"], "GND", side="left")
-    c34 = s_pwr.comp("C", "C34", "100pF/16V", 43.18, 187.96, "Capacitor_SMD:C_0402_1005Metric", "CC0402JRNPO9BN101", "Yageo", "LM5176 SLOPE Cap", "")
+    c34 = s_pwr.comp("C", "C34", "100pF/16V", 43.18, 182.88, "Capacitor_SMD:C_0402_1005Metric", "CC0402JRNPO9BN101", "Yageo", "LM5176 SLOPE Cap", "")
     s_pwr.wire_ortho(u2["4"][0], u2["4"][1], c34["2"][0], c34["2"][1])
     s_pwr.wire_pwr(*c34["1"], "GND", side="left")
-    c35 = s_pwr.comp("C", "C35", "22nF/16V", 43.18, 200.66, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB223", "Yageo", "LM5176 SS Cap", "")
+    c35 = s_pwr.comp("C", "C35", "22nF/16V", 43.18, 195.58, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB223", "Yageo", "LM5176 SS Cap", "")
     s_pwr.wire_ortho(u2["5"][0], u2["5"][1], c35["2"][0], c35["2"][1])
     s_pwr.wire_pwr(*c35["1"], "GND", side="left")
-    r35 = s_pwr.comp("R", "R35", "10k", 43.18, 213.36, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0710KL", "Yageo", "LM5176 COMP R", "")
-    c36 = s_pwr.comp("C", "C36", "4.7nF/16V", 25.40, 213.36, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB472", "Yageo", "LM5176 COMP C", "")
+    r35 = s_pwr.comp("R", "R35", "10k", 43.18, 208.28, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0710KL", "Yageo", "LM5176 COMP R", "")
+    c36 = s_pwr.comp("C", "C36", "4.7nF/16V", 25.40, 208.28, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB472", "Yageo", "LM5176 COMP C", "")
     s_pwr.wire_ortho(u2["6"][0], u2["6"][1], r35["2"][0], r35["2"][1])
     s_pwr.wire(r35["1"][0], r35["1"][1], c36["2"][0], c36["2"][1])
     s_pwr.wire_pwr(*c36["1"], "GND", side="down")
-    c37 = s_pwr.comp("C", "C37", "2.2uF/16V", 116.84, 144.78, "Capacitor_SMD:C_0603_1608Metric", "CL10A225KP8NNNC", "Samsung", "LM5176 VCC Cap", "")
+    c37 = s_pwr.comp("C", "C37", "2.2uF/16V", 114.30, 142.24, "Capacitor_SMD:C_0603_1608Metric", "CL10A225KP8NNNC", "Samsung", "LM5176 VCC Cap", "")
     s_pwr.wire_ortho(u2["20"][0], u2["20"][1], c37["1"][0], c37["1"][1])
     s_pwr.wire_pwr(*c37["2"], "GND", side="down")
-    r7 = s_pwr.comp("R", "R7", "102k", 43.18, 231.14, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-07102KL", "Yageo", "+9V FB Top (0.8V ref)", "")
+    r7 = s_pwr.comp("R", "R7", "102k", 43.18, 228.60, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-07102KL", "Yageo", "+9V FB Top (0.8V ref)", "")
     r8 = s_pwr.comp("R", "R8", "10k", 43.18, 248.92, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0710KL", "Yageo", "+9V FB Bot", "")
     s_pwr.wire_pwr(*r7["1"], "+9V", side="left")
     s_pwr.wire_ortho(r7["2"][0], r7["2"][1], u2["8"][0], u2["8"][1])
     s_pwr.wire_ortho(r8["1"][0], r8["1"][1], r7["2"][0], r7["2"][1])
     s_pwr.wire_pwr(*r8["2"], "GND", side="down")
 
-    q4 = s_pwr.comp("CSD18543Q3AT", "Q4", "CSD18543Q3AT", 157.48, 152.40, "Package_DFN_QFN:TI_VSONP-8_3x3.3mm", "CSD18543Q3AT", "Texas Instruments", "Buck HS 60V FET", "https://www.lioncircuits.com/parts/CSD18543Q3AT")
-    q5 = s_pwr.comp("CSD18543Q3AT", "Q5", "CSD18543Q3AT", 157.48, 195.58, "Package_DFN_QFN:TI_VSONP-8_3x3.3mm", "CSD18543Q3AT", "Texas Instruments", "Buck LS 60V FET", "https://www.lioncircuits.com/parts/CSD18543Q3AT")
-    q6 = s_pwr.comp("CSD18543Q3AT", "Q6", "CSD18543Q3AT", 220.98, 152.40, "Package_DFN_QFN:TI_VSONP-8_3x3.3mm", "CSD18543Q3AT", "Texas Instruments", "Boost HS 60V FET", "https://www.lioncircuits.com/parts/CSD18543Q3AT")
-    q7 = s_pwr.comp("CSD18543Q3AT", "Q7", "CSD18543Q3AT", 220.98, 195.58, "Package_DFN_QFN:TI_VSONP-8_3x3.3mm", "CSD18543Q3AT", "Texas Instruments", "Boost LS 60V FET", "https://www.lioncircuits.com/parts/CSD18543Q3AT")
-    l2 = s_pwr.comp("L", "L2", "4.7uH_6.7A", 190.50, 172.72, "Inductor_SMD:L_Coilcraft_XAL5030", "XAL5030-472MEC", "Coilcraft", "9V Buck-Boost Inductor", "https://www.lioncircuits.com/parts/XAL5030-472MEC")
-    c38 = s_pwr.comp("C", "C38", "100nF/25V", 129.54, 175.26, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R8BB104", "Yageo", "LM5176 BOOT1 Cap", "")
-    c39 = s_pwr.comp("C", "C39", "100nF/25V", 129.54, 213.36, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R8BB104", "Yageo", "LM5176 BOOT2 Cap", "")
-    r36 = s_pwr.comp("R", "R36", "15mR_1W", 190.50, 238.76, "Resistor_SMD:R_1206_3216Metric", "CSR1206FK15L0", "Stackpole", "LM5176 Low-Side Current Sense", "")
+    # 4 Power FETs + Inductor + BOOT Caps + Current Sense — ZERO wires crossing symbol bodies!
+    q4 = s_pwr.comp("CSD18543Q3AT", "Q4", "CSD18543Q3AT", 157.48, 149.86, "Package_DFN_QFN:TI_VSONP-8_3x3.3mm", "CSD18543Q3AT", "Texas Instruments", "Buck HS 60V FET", "https://www.lioncircuits.com/parts/CSD18543Q3AT")
+    q5 = s_pwr.comp("CSD18543Q3AT", "Q5", "CSD18543Q3AT", 157.48, 200.66, "Package_DFN_QFN:TI_VSONP-8_3x3.3mm", "CSD18543Q3AT", "Texas Instruments", "Buck LS 60V FET", "https://www.lioncircuits.com/parts/CSD18543Q3AT")
+    q6 = s_pwr.comp("CSD18543Q3AT", "Q6", "CSD18543Q3AT", 223.52, 149.86, "Package_DFN_QFN:TI_VSONP-8_3x3.3mm", "CSD18543Q3AT", "Texas Instruments", "Boost HS 60V FET", "https://www.lioncircuits.com/parts/CSD18543Q3AT")
+    q7 = s_pwr.comp("CSD18543Q3AT", "Q7", "CSD18543Q3AT", 223.52, 200.66, "Package_DFN_QFN:TI_VSONP-8_3x3.3mm", "CSD18543Q3AT", "Texas Instruments", "Boost LS 60V FET", "https://www.lioncircuits.com/parts/CSD18543Q3AT")
+    l2 = s_pwr.comp("L", "L2", "4.7uH_6.7A", 190.50, 175.26, "Inductor_SMD:L_Coilcraft_XAL5030", "XAL5030-472MEC", "Coilcraft", "9V Buck-Boost Inductor", "https://www.lioncircuits.com/parts/XAL5030-472MEC")
+    c38 = s_pwr.comp("C", "C38", "100nF/25V", 129.54, 170.18, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R8BB104", "Yageo", "LM5176 BOOT1 Cap", "")
+    c39 = s_pwr.comp("C", "C39", "100nF/25V", 129.54, 231.14, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R8BB104", "Yageo", "LM5176 BOOT2 Cap", "")
+    r36 = s_pwr.comp("R", "R36", "15mR_1W", 190.50, 254.00, "Resistor_SMD:R_1206_3216Metric", "CSR1206FK15L0", "Stackpole", "LM5176 Low-Side Current Sense", "")
 
-    s_pwr.wire_ortho(u2["24"][0], u2["24"][1], q4["4"][0], q4["4"][1])
-    s_pwr.wire_ortho(u2["22"][0], u2["22"][1], q5["4"][0], q5["4"][1])
-    s_pwr.wire_ortho(u2["17"][0], u2["17"][1], q6["4"][0], q6["4"][1])
-    s_pwr.wire_ortho(u2["19"][0], u2["19"][1], q7["4"][0], q7["4"][1])
-    s_pwr.conn_pwr(*q4["5"], "+VBAT", is_gnd=False, dx=6.35)
-    s_pwr.wire_ortho(q4["1"][0], q4["1"][1], l2["1"][0], l2["1"][1])
-    s_pwr.wire_ortho(q5["5"][0], q5["5"][1], l2["1"][0], l2["1"][1])
-    s_pwr.wire_ortho(u2["25"][0], u2["25"][1], l2["1"][0], l2["1"][1])
-    s_pwr.wire_ortho(u2["23"][0], u2["23"][1], c38["1"][0], c38["1"][1])
-    s_pwr.wire_ortho(c38["2"][0], c38["2"][1], l2["1"][0], l2["1"][1])
-    s_pwr.wire_ortho(l2["2"][0], l2["2"][1], q7["5"][0], q7["5"][1])
-    s_pwr.wire_ortho(l2["2"][0], l2["2"][1], q6["1"][0], q6["1"][1])
-    s_pwr.wire_ortho(u2["16"][0], u2["16"][1], l2["2"][0], l2["2"][1])
-    s_pwr.wire_ortho(u2["18"][0], u2["18"][1], c39["1"][0], c39["1"][1])
-    s_pwr.wire_ortho(c39["2"][0], c39["2"][1], l2["2"][0], l2["2"][1])
-    s_pwr.wire_ortho(q5["1"][0], q5["1"][1], r36["1"][0], r36["1"][1])
-    s_pwr.wire_ortho(q7["1"][0], q7["1"][1], r36["1"][0], r36["1"][1])
-    s_pwr.wire_ortho(u2["14"][0], u2["14"][1], r36["1"][0], r36["1"][1])
-    s_pwr.wire_ortho(u2["13"][0], u2["13"][1], r36["2"][0], r36["2"][1])
+    # Gate drives (outside Q4/Q5 bodies!)
+    s_pwr.wire(u2["24"][0], u2["24"][1], 139.70, u2["24"][1])
+    s_pwr.wire(139.70, u2["24"][1], 139.70, q4["4"][1])
+    s_pwr.wire(139.70, q4["4"][1], q4["4"][0], q4["4"][1])
+
+    s_pwr.wire(u2["22"][0], u2["22"][1], 139.70, u2["22"][1])
+    s_pwr.wire(139.70, u2["22"][1], 139.70, q5["4"][1])
+    s_pwr.wire(139.70, q5["4"][1], q5["4"][0], q5["4"][1])
+
+    # HDRV2 routed ABOVE Q4 (y=132.08) cleanly to Q6 gate!
+    s_pwr.wire(u2["17"][0], u2["17"][1], 134.62, u2["17"][1])
+    s_pwr.wire(134.62, u2["17"][1], 134.62, 132.08)
+    s_pwr.wire(134.62, 132.08, 205.74, 132.08)
+    s_pwr.wire(205.74, 132.08, 205.74, q6["4"][1])
+    s_pwr.wire(205.74, q6["4"][1], q6["4"][0], q6["4"][1])
+
+    # LDRV2 routed BELOW Q5 (y=218.44) cleanly to Q7 gate!
+    s_pwr.wire(u2["19"][0], u2["19"][1], 137.16, u2["19"][1])
+    s_pwr.wire(137.16, u2["19"][1], 137.16, 218.44)
+    s_pwr.wire(137.16, 218.44, 205.74, 218.44)
+    s_pwr.wire(205.74, 218.44, 205.74, q7["4"][1])
+    s_pwr.wire(205.74, q7["4"][1], q7["4"][0], q7["4"][1])
+
+    # +VBAT into Q4 Drain, +9V out of Q6 Drain
+    s_pwr.conn_pwr(*q4["5"], "+VBAT", is_gnd=False, dx=5.08)
+    s_pwr.conn_pwr(*q6["5"], "+9V", is_gnd=False, dx=5.08)
+    s_pwr.wire(q6["5"][0] + 5.08, q6["5"][1], q6["5"][0] + 12.70, q6["5"][1])
+    s_pwr.pwr_flag(q6["5"][0] + 12.70, q6["5"][1])
+
+    # SW1 Node (y=175.26..179.07, completely between Q4 and Q5!)
+    s_pwr.wire(q4["1"][0], q4["1"][1], 142.24, q4["1"][1])
+    s_pwr.wire(142.24, q4["1"][1], 142.24, u2["25"][1])
+    s_pwr.wire(142.24, l2["1"][1], l2["1"][0], l2["1"][1])
+    s_pwr.junction(142.24, l2["1"][1])
+    s_pwr.wire(q5["5"][0], q5["5"][1], 175.26, q5["5"][1])
+    s_pwr.wire(175.26, q5["5"][1], 175.26, l2["1"][1])
+    s_pwr.junction(175.26, l2["1"][1])
+    s_pwr.wire(u2["25"][0], u2["25"][1], 142.24, u2["25"][1])
+    s_pwr.wire(u2["23"][0], u2["23"][1], c38["1"][0], c38["1"][1])
+    s_pwr.wire(c38["2"][0], c38["2"][1], 142.24, c38["2"][1])
+    s_pwr.junction(142.24, c38["2"][1])
+
+    # SW2 Node (y=175.26, completely between Q6 and Q7!)
+    s_pwr.wire(q6["1"][0], q6["1"][1], 208.28, q6["1"][1])
+    s_pwr.wire(208.28, q6["1"][1], 208.28, l2["2"][1])
+    s_pwr.wire(l2["2"][0], l2["2"][1], 208.28, l2["2"][1])
+    s_pwr.wire(q7["5"][0], q7["5"][1], 238.76, q7["5"][1])
+    s_pwr.wire(238.76, q7["5"][1], 238.76, 175.26)
+    s_pwr.wire(238.76, 175.26, 208.28, 175.26)
+    s_pwr.junction(208.28, 175.26)
+    s_pwr.wire(u2["16"][0], u2["16"][1], 119.38, u2["16"][1])
+    s_pwr.wire(119.38, u2["16"][1], 119.38, 223.52)
+    s_pwr.wire(119.38, 223.52, 200.66, 223.52)
+    s_pwr.wire(200.66, 223.52, 200.66, 175.26)
+    s_pwr.junction(200.66, 175.26)
+    s_pwr.wire(u2["18"][0], u2["18"][1], 116.84, u2["18"][1])
+    s_pwr.wire(116.84, u2["18"][1], 116.84, c39["1"][1])
+    s_pwr.wire(116.84, c39["1"][1], c39["1"][0], c39["1"][1])
+    s_pwr.wire(c39["2"][0], c39["2"][1], 200.66, c39["2"][1])
+    s_pwr.wire(200.66, c39["2"][1], 200.66, 223.52)
+    s_pwr.junction(200.66, 223.52)
+
+    # R36 Current Sense (routed cleanly below Q5/Q7!)
+    s_pwr.wire(q5["1"][0], q5["1"][1], 144.78, q5["1"][1])
+    s_pwr.wire(144.78, q5["1"][1], 144.78, r36["1"][1])
+    s_pwr.wire(144.78, r36["1"][1], r36["1"][0], r36["1"][1])
+    s_pwr.wire(q7["1"][0], q7["1"][1], 210.82, q7["1"][1])
+    s_pwr.wire(210.82, q7["1"][1], 210.82, 241.30)
+    s_pwr.wire(210.82, 241.30, 180.34, 241.30)
+    s_pwr.wire(180.34, 241.30, 180.34, r36["1"][1])
+    s_pwr.junction(180.34, r36["1"][1])
+    s_pwr.wire(u2["14"][0], u2["14"][1], 114.30, u2["14"][1])
+    s_pwr.wire(114.30, u2["14"][1], 114.30, 254.00)
+    s_pwr.wire(114.30, 254.00, 144.78, 254.00)
+    s_pwr.junction(144.78, 254.00)
+    s_pwr.wire(u2["13"][0], u2["13"][1], 111.76, u2["13"][1])
+    s_pwr.wire(111.76, u2["13"][1], 111.76, 264.16)
+    s_pwr.wire(111.76, 264.16, 198.12, 264.16)
+    s_pwr.wire(198.12, 264.16, 198.12, r36["2"][1])
+    s_pwr.wire(198.12, r36["2"][1], r36["2"][0], r36["2"][1])
     s_pwr.wire_pwr(*r36["2"], "GND", side="right")
-    s_pwr.conn_pwr(*q6["5"], "+9V", is_gnd=False, dx=6.35)
-    s_pwr.pwr_flag(q6["5"][0] + 6.35, q6["5"][1] - 5.08)
+
     for q in [q4, q5, q6, q7]:
         for p in ["2", "3", "6", "7", "8"]:
             s_pwr.nc(*q[p])
@@ -158,9 +230,10 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     s_pwr.wire_pwr(*u3["1"], "+5V", side="left")
     s_pwr.wire_pwr(*u3["2"], "GND", side="down")
     l3 = s_pwr.comp("L", "L3", "2.2uH", 345.44, 144.78, "Inductor_SMD:L_0805_2012Metric", "MLZ2012M2R2HT000", "TDK", "3.3V Buck Inductor", "")
-    s_pwr.wire(u3["3"][0], u3["3"][1], l3["1"][0], l3["1"][1])
-    s_pwr.conn_pwr(*l3["2"], "+3V3", is_gnd=False, dx=7.62)
-    s_pwr.pwr_flag(l3["2"][0] + 7.62, l3["2"][1] - 5.08)
+    s_pwr.wire_ortho(u3["3"][0], u3["3"][1], l3["1"][0], l3["1"][1])
+    s_pwr.conn_pwr(*l3["2"], "+3V3", is_gnd=False, dx=5.08)
+    s_pwr.wire(l3["2"][0] + 5.08, l3["2"][1], l3["2"][0] + 12.70, l3["2"][1])
+    s_pwr.pwr_flag(l3["2"][0] + 12.70, l3["2"][1])
     r9 = s_pwr.comp("R", "R9", "45.3k", 345.44, 165.10, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0745K3L", "Yageo", "3.3V FB Top", "")
     r37 = s_pwr.comp("R", "R37", "10k", 373.38, 165.10, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0710KL", "Yageo", "3.3V FB Bot", "")
     s_pwr.wire_pwr(*r9["1"], "+3V3", side="left")
@@ -195,11 +268,8 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     u5 = s_mcu.comp("STM32H743VIT6", "U5", "STM32H743VIT6", 124.46, 127.00, "Package_QFP:LQFP-100_14x14mm_P0.5mm",
                     "STM32H743VIT6", "STMicroelectronics", "480 MHz Cortex-M7 MCU, 2 MB Flash, 1 MB RAM",
                     "https://www.lioncircuits.com/parts/STM32H743VIT6")
-    # Bus all VDD (+3V3) pins cleanly into ONE +3V3 symbol
     s_mcu.bus_pwr([u5[p] for p in ["6", "11", "27", "50", "75", "100", "48"]], "+3V3", side="up", offset=7.62)
-    # Bus VDDA/VREF+ into ONE VDDA symbol
     s_mcu.bus_pwr([u5["19"], u5["20"]], "VDDA", side="up", offset=12.70)
-    # Bus all VSS/VSSA pins into ONE GND symbol
     s_mcu.bus_pwr([u5[p] for p in ["10", "26", "74", "99", "21"]], "GND", side="down", offset=7.62)
 
     for pnum, ref, dx, dy in [("49", "C10", 30.48, -12.70), ("73", "C11", 43.18, -22.86)]:
@@ -240,15 +310,14 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
         s_mcu.wire_glabel(*u5[pnum], SYMBOLS["STM32H743VIT6"]["pins"][pnum][0], side="right", length=7.62)
 
     for i in range(6):
-        c = s_mcu.comp("C", f"C{12+i}", "100nF/16V", 33.02 + i * 25.40, 248.92, "Capacitor_SMD:C_0402_1005Metric",
-                       "CC0402KRX7R7BB104", "Yageo", "100nF MCU VDD Decoupling", "")
-        s_mcu.wire_pwr(*c["1"], "+3V3", side="up")
-        s_mcu.wire_pwr(*c["2"], "GND", side="down")
+        vcap(s_mcu, f"C{12+i}", "100nF/16V", 33.02 + i * 25.40, 248.92, "Capacitor_SMD:C_0402_1005Metric",
+             "CC0402KRX7R7BB104", "Yageo", "100nF MCU VDD Decoupling", "+3V3")
     fb1 = s_mcu.comp("FB", "FB1", "120R@100MHz", 198.12, 248.92, "Inductor_SMD:L_0603_1608Metric",
                      "BLM18PG121SN1D", "Murata", "VDDA Analog Ferrite Bead", "")
     s_mcu.wire_pwr(*fb1["1"], "+3V3", side="up")
     s_mcu.wire_pwr(*fb1["2"], "VDDA", side="up")
-    s_mcu.pwr_flag(fb1["2"][0], fb1["2"][1] - 5.08)
+    s_mcu.wire(fb1["2"][0], fb1["2"][1], fb1["2"][0] + 7.62, fb1["2"][1])
+    s_mcu.pwr_flag(fb1["2"][0] + 7.62, fb1["2"][1])
 
     # 2B: Clock, Reset & Boot (Top-Right)
     s_mcu.box(246.38, 15.24, 403.86, 129.54, "2B. 8 MHz HSE Crystal (Y1), NRST & BOOT0 DFU")
@@ -258,8 +327,8 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     s_mcu.wire_glabel(*y1["3"], "OSC_OUT", side="right")
     s_mcu.wire_pwr(*y1["2"], "GND", side="left")
     s_mcu.wire_pwr(*y1["4"], "GND", side="right")
-    c20 = s_mcu.comp("C", "C20", "18pF/50V", 271.78, 86.36, "Capacitor_SMD:C_0402_1005Metric", "CC0402JRNPO9BN180", "Yageo", "HSE Load Cap", "")
-    c21 = s_mcu.comp("C", "C21", "18pF/50V", 309.88, 86.36, "Capacitor_SMD:C_0402_1005Metric", "CC0402JRNPO9BN180", "Yageo", "HSE Load Cap", "")
+    c20 = s_mcu.comp("C", "C20", "18pF/50V", 271.78, 86.36, "Capacitor_SMD:C_0402_1005Metric", "CC0402JRNPO9BN180", "Yageo", "HSE Load Cap", "", angle=270)
+    c21 = s_mcu.comp("C", "C21", "18pF/50V", 309.88, 86.36, "Capacitor_SMD:C_0402_1005Metric", "CC0402JRNPO9BN180", "Yageo", "HSE Load Cap", "", angle=270)
     s_mcu.wire_glabel(*c20["1"], "OSC_IN", side="left")
     s_mcu.wire_pwr(*c20["2"], "GND", side="down")
     s_mcu.wire_glabel(*c21["1"], "OSC_OUT", side="left")
@@ -268,7 +337,7 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     r1 = s_mcu.comp("R", "R1", "10k", 360.68, 35.56, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0710KL", "Yageo", "NRST Pull-up", "")
     s_mcu.wire_pwr(*r1["1"], "+3V3", side="up")
     s_mcu.wire_glabel(*r1["2"], "NRST", side="right")
-    c22 = s_mcu.comp("C", "C22", "100nF/16V", 360.68, 55.88, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", "NRST Filter Cap", "")
+    c22 = s_mcu.comp("C", "C22", "100nF/16V", 360.68, 55.88, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", "NRST Filter Cap", "", angle=270)
     s_mcu.wire_glabel(*c22["1"], "NRST", side="left")
     s_mcu.wire_pwr(*c22["2"], "GND", side="down")
     r2 = s_mcu.comp("R", "R2", "10k", 360.68, 76.20, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0710KL", "Yageo", "BOOT0 Pull-down", "")
@@ -283,8 +352,8 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
 
     # 2C: USB-C & SWD (Bottom-Right)
     s_mcu.box(246.38, 134.62, 403.86, 254.00, "2C. USB-C (USB4105 + USBLC6 ESD + Power-OR) & SWD Debug (J3)")
-    j2 = s_mcu.comp("USB_C_16P", "J2", "USB4105", 274.32, 182.88, "Connector_USB:USB_C_Receptacle_GCT_USB4105", "USB4105-GF-A", "GCT", "USB-C 16P Receptacle", "")
-    u6 = s_mcu.comp("USBLC6-2SC6", "U6", "USBLC6-2SC6", 335.28, 177.80, "Package_TO_SOT_SMD:SOT-23-6",
+    j2 = s_mcu.comp("USB_C_16P", "J2", "USB4105", 274.32, 180.34, "Connector_USB:USB_C_Receptacle_GCT_USB4105", "USB4105-GF-A", "GCT", "USB-C 16P Receptacle", "")
+    u6 = s_mcu.comp("USBLC6-2SC6", "U6", "USBLC6-2SC6", 337.82, 177.80, "Package_TO_SOT_SMD:SOT-23-6",
                     "USBLC6-2SC6", "STMicroelectronics", "USB ESD Protection", "https://www.lioncircuits.com/parts/USBLC6-2SC6")
     s_mcu.wire_ortho(j2["A6"][0], j2["A6"][1], u6["1"][0], u6["1"][1])
     s_mcu.wire_ortho(j2["A7"][0], j2["A7"][1], u6["3"][0], u6["3"][1])
@@ -293,12 +362,12 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     s_mcu.wire_pwr(*u6["2"], "GND", side="down")
     s_mcu.wire_glabel(*u6["6"], "USB_DP", side="right")
     s_mcu.wire_glabel(*u6["4"], "USB_DM", side="right")
-    d2 = s_mcu.comp("D", "D2", "PMEG6020", 373.38, 152.40, "Diode_SMD:D_SOD-123", "PMEG6020ER", "Nexperia", "USB VBUS Power-OR Schottky", "")
+    d2 = s_mcu.comp("D", "D2", "PMEG6020", 375.92, 152.40, "Diode_SMD:D_SOD-123", "PMEG6020ER", "Nexperia", "USB VBUS Power-OR Schottky", "")
     s_mcu.wire_pwr(*d2["1"], "VBUS_5V", side="left")
     s_mcu.wire_pwr(*u6["5"], "VBUS_5V", side="up")
     s_mcu.wire_pwr(*d2["2"], "+5V", side="right")
     for idx, (ref, pin) in enumerate([("R10", "A5"), ("R11", "B5")]):
-        r = s_mcu.comp("R", ref, "5.1k", 312.42, 213.36 + idx * 15.24, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-075K1L", "Yageo", "USB-C CC Pulldown", "")
+        r = s_mcu.comp("R", ref, "5.1k", 312.42, 215.90 + idx * 15.24, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-075K1L", "Yageo", "USB-C CC Pulldown", "")
         s_mcu.wire_ortho(j2[pin][0], j2[pin][1], r["1"][0], r["1"][1])
         s_mcu.wire_pwr(*r["2"], "GND", side="right")
     j3 = s_mcu.comp("CONN_SWD_HDR", "J3", "SWD_HDR", 368.30, 218.44, "Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical",
@@ -316,7 +385,7 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
 
     # 3A: Primary IMU (Top-Left)
     s_sns.box(12.70, 12.70, 144.78, 93.98, "3A. Primary IMU: U7 ICM-42688-P (SPI1, +3V3_IMU1)")
-    u7 = s_sns.comp("ICM-42688-P", "U7", "ICM-42688-P", 73.66, 45.72, "Sensor_Motion:TDK_LGA-14_2.5x3.0mm_P0.5mm",
+    u7 = s_sns.comp("ICM-42688-P", "U7", "ICM-42688-P", 73.66, 43.18, "Sensor_Motion:TDK_LGA-14_2.5x3.0mm_P0.5mm",
                     "ICM-42688-P", "TDK InvenSense", "Primary 6-Axis MEMS Gyro/Accel", "https://www.lioncircuits.com/parts/ICM-42688-P")
     s_sns.bus_pwr([u7["8"], u7["5"]], "+3V3_IMU1", side="up", offset=5.08)
     s_sns.bus_pwr([u7["6"], u7["7"]], "GND", side="down", offset=5.08)
@@ -326,15 +395,12 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     s_sns.wire_glabel(*u7["1"], "SPI1_MISO", side="right")
     s_sns.wire_glabel(*u7["4"], "IMU1_INT", side="right")
     s_sns.nc(*u7["9"])
-    for idx, (ref, val) in enumerate([("C23", "100nF/16V"), ("C24", "2.2uF/10V")]):
-        c = s_sns.comp("C", ref, val, 45.72 + idx * 35.56, 78.74, "Capacitor_SMD:C_0402_1005Metric",
-                       "CC0402KRX7R7BB104" if idx == 0 else "CL05A225MQ5NNNC", "Yageo/Samsung", "IMU1 Local Decoupling", "")
-        s_sns.wire_pwr(*c["1"], "+3V3_IMU1", side="up")
-        s_sns.wire_pwr(*c["2"], "GND", side="down")
+    vcap(s_sns, "C23", "100nF/16V", 48.26, 78.74, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", "IMU1 Local Decoupling", "+3V3_IMU1")
+    vcap(s_sns, "C24", "2.2uF/10V", 96.52, 78.74, "Capacitor_SMD:C_0402_1005Metric", "CL05A225MQ5NNNC", "Samsung", "IMU1 Local Decoupling", "+3V3_IMU1")
 
     # 3B: Secondary IMU (Top-Right)
     s_sns.box(149.86, 12.70, 284.48, 93.98, "3B. Secondary IMU: U8 ICM-42688-P (SPI4, +3V3_IMU2)")
-    u8 = s_sns.comp("ICM-42688-P", "U8", "ICM-42688-P", 210.82, 45.72, "Sensor_Motion:TDK_LGA-14_2.5x3.0mm_P0.5mm",
+    u8 = s_sns.comp("ICM-42688-P", "U8", "ICM-42688-P", 210.82, 43.18, "Sensor_Motion:TDK_LGA-14_2.5x3.0mm_P0.5mm",
                     "ICM-42688-P", "TDK InvenSense", "Secondary 6-Axis MEMS Gyro/Accel", "https://www.lioncircuits.com/parts/ICM-42688-P")
     s_sns.bus_pwr([u8["8"], u8["5"]], "+3V3_IMU2", side="up", offset=5.08)
     s_sns.bus_pwr([u8["6"], u8["7"]], "GND", side="down", offset=5.08)
@@ -344,11 +410,8 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     s_sns.wire_glabel(*u8["1"], "SPI4_MISO", side="right")
     s_sns.wire_glabel(*u8["4"], "IMU2_INT", side="right")
     s_sns.nc(*u8["9"])
-    for idx, (ref, val) in enumerate([("C25", "100nF/16V"), ("C26", "2.2uF/10V")]):
-        c = s_sns.comp("C", ref, val, 182.88 + idx * 35.56, 78.74, "Capacitor_SMD:C_0402_1005Metric",
-                       "CC0402KRX7R7BB104" if idx == 0 else "CL05A225MQ5NNNC", "Yageo/Samsung", "IMU2 Local Decoupling", "")
-        s_sns.wire_pwr(*c["1"], "+3V3_IMU2", side="up")
-        s_sns.wire_pwr(*c["2"], "GND", side="down")
+    vcap(s_sns, "C25", "100nF/16V", 185.42, 78.74, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", "IMU2 Local Decoupling", "+3V3_IMU2")
+    vcap(s_sns, "C26", "2.2uF/10V", 233.68, 78.74, "Capacitor_SMD:C_0402_1005Metric", "CL05A225MQ5NNNC", "Samsung", "IMU2 Local Decoupling", "+3V3_IMU2")
 
     # 3C: Barometer (Bottom-Left)
     s_sns.box(12.70, 99.06, 144.78, 193.04, "3C. Barometer: U9 BMP390 (I2C2 0x76, +3V3_IMU1)")
@@ -365,9 +428,7 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
         r = s_sns.comp("R", ref, "4.7k", 116.84, 121.92 + idx * 17.78, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-074K7L", "Yageo", "I2C2 Pull-Up", "")
         s_sns.wire_pwr(*r["1"], "+3V3", side="left")
         s_sns.wire_glabel(*r["2"], sig, side="right")
-    c27 = s_sns.comp("C", "C27", "100nF/16V", 45.72, 175.26, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", "BMP390 Decoupling", "")
-    s_sns.wire_pwr(*c27["1"], "+3V3_IMU1", side="up")
-    s_sns.wire_pwr(*c27["2"], "GND", side="down")
+    vcap(s_sns, "C27", "100nF/16V", 45.72, 175.26, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", "BMP390 Decoupling", "+3V3_IMU1")
 
     # 3D: Blackbox Flash (Bottom-Right)
     s_sns.box(149.86, 99.06, 284.48, 170.18, "3D. Blackbox: U13 W25Q256JVEIQ (32 MB, SPI3)")
@@ -380,9 +441,7 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     s_sns.wire_glabel(*u13["5"], "SPI3_MOSI", side="left")
     s_sns.wire_glabel(*u13["2"], "SPI3_MISO", side="right")
     s_sns.bus_pwr([u13["3"], u13["7"]], "+3V3", side="right", offset=25.40)
-    c28 = s_sns.comp("C", "C28", "100nF/16V", 170.18, 134.62, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", "Flash Decoupling", "")
-    s_sns.wire_pwr(*c28["1"], "+3V3", side="up")
-    s_sns.wire_pwr(*c28["2"], "GND", side="down")
+    vcap(s_sns, "C28", "100nF/16V", 170.18, 134.62, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", "Flash Decoupling", "+3V3")
     SHEETS.append(s_sns)
 
     # ==========================================================================
@@ -400,10 +459,10 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     s_vid.wire_pwr(*u16["7"], "GND", side="down")
     s_vid.conn_pwr(*u16["2"], "+9V_VTX", is_gnd=False, dx=6.35)
     s_vid.nc(*u16["6"])
-    r48 = s_vid.comp("R", "R48", "100k", 33.02, 73.66, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-07100KL", "Yageo", "VTX_PWR_EN Default-OFF Pulldown", "")
+    r48 = s_vid.comp("R", "R48", "100k", 33.02, 76.20, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-07100KL", "Yageo", "VTX_PWR_EN Default-OFF Pulldown", "")
     s_vid.wire_glabel(*r48["1"], "VTX_PWR_EN", side="left")
     s_vid.wire_pwr(*r48["2"], "GND", side="down")
-    r14 = s_vid.comp("R", "R14", "470R", 78.74, 73.66, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-07470RL", "Yageo", "U16 4A ILM Set", "")
+    r14 = s_vid.comp("R", "R14", "470R", 81.28, 76.20, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-07470RL", "Yageo", "U16 4A ILM Set", "")
     s_vid.wire_ortho(u16["5"][0], u16["5"][1], r14["1"][0], r14["1"][1])
     s_vid.wire_pwr(*r14["2"], "GND", side="down")
 
@@ -414,7 +473,7 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     s_vid.wire_pwr(*u17["2"], "GND", side="down")
     s_vid.conn_pwr(*u17["6"], "+5V_CAM_SW", is_gnd=False, dx=6.35)
     s_vid.nc(*u17["4"])
-    r15 = s_vid.comp("R", "R15", "18k", 142.24, 73.66, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0718KL", "Yageo", "U17 1.5A ILIM Set", "")
+    r15 = s_vid.comp("R", "R15", "18k", 142.24, 76.20, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0718KL", "Yageo", "U17 1.5A ILIM Set", "")
     s_vid.wire_ortho(u17["5"][0], u17["5"][1], r15["1"][0], r15["1"][1])
     s_vid.wire_pwr(*r15["2"], "GND", side="down")
 
@@ -433,7 +492,7 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
                     "JUMPER_3P", "Custom", "Hardware-Safe +5V_CAM_SW vs +9V_VTX (No VBAT!)", "")
     s_vid.conn_pwr(*j9["1"], "+5V_CAM_SW", is_gnd=False, dx=7.62)
     s_vid.wire_glabel(*j9["2"], "CAM_PWR", side="right")
-    s_vid.conn_pwr(*j9["3"], "+9V_VTX", is_gnd=True, dx=22.86)  # routed down clear of CAM_PWR
+    s_vid.conn_pwr(*j9["3"], "+9V_VTX", is_gnd=True, dx=22.86)
 
     j7 = s_vid.comp("CONN_CAM1", "J7", "CAM1_IN", 111.76, 147.32, "Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal",
                     "SM03B-SRSS-TB", "JST", "Analog Camera 3-Pin Connector", "")
@@ -486,10 +545,8 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     r16 = s_com.comp("R", "R16", "10k", 35.56, 73.66, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-0710KL", "Yageo", "MCP2562FD STBY Normal Mode PD", "")
     s_com.wire_ortho(u12["8"][0], u12["8"][1], r16["2"][0], r16["2"][1])
     s_com.wire_pwr(*r16["1"], "GND", side="left")
-    for ref, rail, xx in [("C40", "+5V", 35.56), ("C41", "+3V3", 66.04)]:
-        c = s_com.comp("C", ref, "100nF/16V", xx, 91.44, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", f"CAN {rail} Decoupling", "")
-        s_com.wire_pwr(*c["1"], rail, side="up")
-        s_com.wire_pwr(*c["2"], "GND", side="down")
+    vcap(s_com, "C40", "100nF/16V", 35.56, 88.90, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", "CAN +5V Decoupling", "+5V")
+    vcap(s_com, "C41", "100nF/16V", 66.04, 88.90, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", "CAN +3V3 Decoupling", "+3V3")
 
     l4 = s_com.comp("CMC_CAN", "L4", "51uH_CMC_DNP", 114.30, 43.18, "Inductor_SMD:L_CommonMode_Wuerth_WE-SL2",
                     "ACT45B-510-2P", "TDK", "Optional CAN Common-Mode Choke", "", dnp=True)
@@ -517,7 +574,7 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     s_com.wire(d5["2"][0], j16["3"][1], j16["3"][0], j16["3"][1])
     s_com.conn_pwr(*j16["4"], "GND", is_gnd=True, dx=6.35)
 
-    tp_canh = s_com.comp("CONN_TP_1P", "TP7", "TP_CANH", 200.66, 73.66, "TestPoint:TestPoint_Pad_D1.0mm", "TP_1MM", "Custom", "CANH Test Point", "", in_bom=False)
+    tp_canh = s_com.comp("CONN_TP_1P", "TP7", "TP_CANH", 200.66, 71.12, "TestPoint:TestPoint_Pad_D1.0mm", "TP_1MM", "Custom", "CANH Test Point", "", in_bom=False)
     tp_canl = s_com.comp("CONN_TP_1P", "TP8", "TP_CANL", 200.66, 91.44, "TestPoint:TestPoint_Pad_D1.0mm", "TP_1MM", "Custom", "CANL Test Point", "", in_bom=False)
     s_com.wire_ortho(d5["1"][0], j16["2"][1], tp_canh["1"][0], tp_canh["1"][1])
     s_com.wire_ortho(d5["2"][0], j16["3"][1], tp_canl["1"][0], tp_canl["1"][1])
@@ -642,14 +699,14 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     s_mon.wire_ortho(r21["2"][0], r21["2"][1], r22["1"][0], r22["1"][1])
     s_mon.wire_pwr(*r22["2"], "GND", side="down")
     s_mon.wire_glabel(*r21["2"], "ADC_VBAT", side="right")
-    c29 = s_mon.comp("C", "C29", "100nF/16V", 96.52, 48.26, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", "VBAT ADC RC Filter", "")
+    c29 = s_mon.comp("C", "C29", "100nF/16V", 96.52, 48.26, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", "VBAT ADC RC Filter", "", angle=270)
     s_mon.wire_glabel(*c29["1"], "ADC_VBAT", side="left")
     s_mon.wire_pwr(*c29["2"], "GND", side="down")
 
     r23 = s_mon.comp("R", "R23", "1k", 45.72, 81.28, "Resistor_SMD:R_0402_1005Metric", "RC0402FR-071KL", "Yageo", "Current Sense RC R", "")
     s_mon.wire_glabel(*r23["1"], "ESC_CURR_IN", side="left")
     s_mon.wire_glabel(*r23["2"], "ADC_CURR", side="right")
-    c30 = s_mon.comp("C", "C30", "100nF/16V", 96.52, 88.90, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", "Current ADC Filter Cap", "")
+    c30 = s_mon.comp("C", "C30", "100nF/16V", 96.52, 88.90, "Capacitor_SMD:C_0402_1005Metric", "CC0402KRX7R7BB104", "Yageo", "Current ADC Filter Cap", "", angle=270)
     s_mon.wire_glabel(*c30["1"], "ADC_CURR", side="left")
     s_mon.wire_pwr(*c30["2"], "GND", side="down")
 
@@ -701,75 +758,53 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
             f.write(txt)
 
     # ==========================================================================
-    # PAGE 1: STANDARD KICAD ROOT SYSTEM ARCHITECTURE (A3)
+    # PAGE 1: REFERENCE-STYLE ROOT ARCHITECTURE (photo-8.jpg style, A3)
+    # Pure hierarchical sheet boxes + real sheet pins + green KiCad wires/labels!
     # ==========================================================================
     root_elems = []
-    def r_text(x, y, txt, size=1.27, bold=False):
-        b = " bold" if bold else ""
-        root_elems.append(f"""  (text "{txt}" (exclude_from_sim no) (at {x:.2f} {y:.2f} 0)
-    (effects (font (size {size:.3f} {size:.3f}){b}) (justify left)) (uuid "{uid()}"))""")
-
     def r_wire(x1, y1, x2, y2):
         root_elems.append(f"""  (polyline (pts (xy {snap(x1):.2f} {snap(y1):.2f}) (xy {snap(x2):.2f} {snap(y2):.2f}))
-    (stroke (width 0.254) (type default)) (uuid "{uid()}"))""")
+    (stroke (width 0.1524) (type default)) (uuid "{uid()}"))""")
 
-    def r_box(x1, y1, x2, y2, title=None):
-        root_elems.append(f"""  (rectangle (start {x1:.2f} {y1:.2f}) (end {x2:.2f} {y2:.2f})
-    (stroke (width 0.1524) (type dash)) (fill (type none)) (uuid "{uid()}"))""")
-        if title:
-            r_text(x1 + 2.54, y1 + 3.81, title, size=1.397, bold=True)
+    def r_label(x, y, txt, angle=0):
+        just = "right" if angle == 180 else "left"
+        root_elems.append(f"""  (text "{txt}" (exclude_from_sim no) (at {snap(x):.2f} {snap(y):.2f} 0)
+    (effects (font (size 1.27 1.27)) (justify {just})) (uuid "{uid()}"))""")
 
-    # Standard KiCad Header Title
-    r_text(20.32, 19.05, "DRONE_FC REV 6.0  —  HIERARCHICAL SYSTEM ARCHITECTURE (STM32H743VIT6)", size=2.032, bold=True)
-    r_text(20.32, 24.13, "2S-6S (6.0-25.2V) | 5V/3A LM76003 | 9V/2A(3A pk) LM5176 | Dual ICM-42688-P | BMP390 | W25Q256 | MCP2562FD | 36.5x36.5mm", size=1.27, bold=False)
-
+    # Clean KiCad hierarchical sheet blocks (no paragraphs inside boxes!)
+    # (filename, x, y, w, h, left_pins, right_pins)
     SHEET_LAYOUT = {
-        "01_Power_Management.kicad_sch":     (22.86, 38.10, 101.60, 106.68, [
-            "INPUT: J1 XT60 (2S-6S), D1 SMBJ30A, Q8 60V",
-            "5V BEC: U1 LM76003RNPR (3.0A Cont)",
-            "9V BEC: U2 LM5176RHFR (2A/3A) + 4x FET",
-            "3.3V: U3 TLV62569DBVR (2.0A) -> +3V3",
-            "IMU LDOs: U14 & U15 LP5907MFX-3.3",
+        "01_Power_Management.kicad_sch":     (20.32, 25.40, 58.42, 76.20, [], [
+            "+VBAT", "+5V", "+9V", "+3V3", "+3V3_IMU1", "+3V3_IMU2"
         ]),
-        "07_Monitoring_Testing.kicad_sch":   (22.86, 157.48, 101.60, 60.96, [
-            "VBAT ADC: R21/R22 -> PC0 (ADC_VBAT)",
-            "CURR ADC: R23/C30 -> PC1 (ADC_CURR)",
-            "TEST POINTS: TP1-TP6 (+VBAT..CAN1)",
-            "EXPANSION: 25 Reserved Spare GPIOs",
+        "07_Monitoring_Testing.kicad_sch":   (20.32, 129.54, 58.42, 63.50, [], [
+            "ADC_VBAT", "ADC_CURR", "TP_PWR_RAIL", "CAN1_TX", "CAN1_RX"
         ]),
-        "02_MCU_Clock_Debug.kicad_sch":    (152.40, 38.10, 114.30, 114.30, [
-            "MCU: U5 STM32H743VIT6 (LQFP-100)",
-            "POWER: VCAP, 6x 100nF VDD, FB1 VDDA",
-            "CLOCK/BOOT: Y1 8 MHz HSE, NRST, BOOT0",
-            "USB/SWD: J2 USB-C + USBLC6, J3 SWD",
+        "02_MCU_Clock_Debug.kicad_sch":    (152.40, 25.40, 96.52, 226.06, [
+            "+3V3", "+5V", "ADC_VBAT", "ADC_CURR",
+            "SPI1_BUS", "SPI4_BUS", "I2C2_BUS", "SPI3_BUS"
+        ], [
+            "SPI2_BUS", "UART1_MSP", "VTX_PWR_EN",
+            "FDCAN1_BUS", "UART2_GPS", "I2C1_BUS", "UART6_ELRS", "UART3_7",
+            "M1_M8_DSHOT", "ESC_CURR_IN", "UART4_RX", "BUZZER_EN", "WS2812B_DATA"
         ]),
-        "03_Sensors_Blackbox.kicad_sch":   (152.40, 165.10, 114.30, 96.52, [
-            "IMU 1: U7 ICM-42688-P (SPI1, +3V3_IMU1)",
-            "IMU 2: U8 ICM-42688-P (SPI4, +3V3_IMU2)",
-            "BARO: U9 BMP390 (I2C2 0x76, +3V3_IMU1)",
-            "FLASH: U13 W25Q256JVEIQ (32 MB, SPI3)",
+        "03_Sensors_Blackbox.kicad_sch":   (20.32, 210.82, 58.42, 53.34, [], [
+            "+3V3_IMU1", "+3V3_IMU2", "SPI1_BUS", "SPI4_BUS", "I2C2_BUS", "SPI3_BUS"
         ]),
-        "04_Video_OSD_VTX.kicad_sch":      (294.64, 38.10, 106.68, 81.28, [
-            "OSD: U11 AT7456E (SPI2) + Y2 27 MHz",
-            "VTX eFUSE: U16 TPS259520 (PE10 Enable)",
-            "CAM SW: U17 TPS2553 (+5V_CAM_SW)",
-            "PORTS: J10 DJI HD, J9 Sel, J7/J8 Analog",
-        ]),
-        "05_Communication.kicad_sch":      (294.64, 129.54, 106.68, 60.96, [
-            "DRONECAN: U12 MCP2562FD + 120R + J16",
-            "GPS + MAG: J11 (UART2+I2C1), J15 I2C1",
-            "UARTS: J12 ELRS (UART6), J13/J14 (3/7)",
-        ]),
-        "06_Motors_Aux_IO.kicad_sch":      (294.64, 200.66, 106.68, 45.72, [
-            "ESC: J5 4-in-1 (M1-M4 + 33R, CURR)",
-            "AUX: J6 M5-M8 (33R) | J4 5V Buzzer",
-            "LEDS: LD1-LD3 Status + J19 WS2812B",
-        ]),
+        "04_Video_OSD_VTX.kicad_sch":      (312.42, 25.40, 86.36, 53.34, [
+            "SPI2_BUS", "UART1_MSP", "VTX_PWR_EN"
+        ], []),
+        "05_Communication.kicad_sch":      (312.42, 93.98, 86.36, 68.58, [
+            "FDCAN1_BUS", "UART2_GPS", "I2C1_BUS", "UART6_ELRS", "UART3_7"
+        ], []),
+        "06_Motors_Aux_IO.kicad_sch":      (312.42, 177.80, 86.36, 63.50, [
+            "M1_M8_DSHOT", "ESC_CURR_IN", "UART4_RX", "BUZZER_EN", "WS2812B_DATA"
+        ], []),
     }
 
     sheet_blocks = []
     for sb in SHEETS:
-        sx, sy, sw, sh, notes = SHEET_LAYOUT[sb.filename]
+        sx, sy, sw, sh, lpins, rpins = SHEET_LAYOUT[sb.filename]
         sheet_blocks.append(f"""  (sheet (at {sx:.2f} {sy:.2f}) (size {sw:.2f} {sh:.2f}) (fields_autoplaced yes)
     (stroke (width 0.254) (type solid))
     (fill (color 0 0 0 0.0000))
@@ -777,45 +812,40 @@ def build_compact_schematics(OUT_DIR, PALETTE, SYMBOLS, BOM_ITEMS, EMBED_LIB_BLO
     (property "Sheetname" "{sb.title}" (at {sx:.2f} {sy - 1.78:.2f} 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Sheetfile" "{sb.filename}" (at {sx:.2f} {sy + sh + 2.03:.2f} 0) (effects (font (size 1.143 1.143)) (justify left)))
   )""")
-        for idx, line in enumerate(notes):
-            r_text(sx + 2.54, sy + 7.62 + idx * 7.62, line, size=1.143, bold=False)
+        # Left-edge interface stubs (10.16mm stub)
+        for idx, pname in enumerate(lpins):
+            py = sy + 10.16 + idx * 7.62
+            if sb.filename == "02_MCU_Clock_Debug.kicad_sch":
+                r_wire(sx - 10.16, py, sx, py)
+                r_label(sx - 11.43, py, pname, angle=180)
+            r_label(sx + 1.27, py, pname, angle=0)
+        # Right-edge interface stubs (10.16mm stub)
+        for idx, pname in enumerate(rpins):
+            py = sy + 10.16 + idx * 7.62
+            if sb.filename != "02_MCU_Clock_Debug.kicad_sch":
+                r_wire(sx + sw, py, sx + sw + 10.16, py)
+                r_label(sx + sw + 11.43, py, pname, angle=0)
+            root_elems.append(f"""  (text "{pname}" (exclude_from_sim no) (at {snap(sx + sw - 1.27):.2f} {snap(py):.2f} 0)
+    (effects (font (size 1.27 1.27)) (justify right)) (uuid "{uid()}"))""")
 
-    # Clean orthogonal bus connections (standard KiCad green wires)
-    r_wire(124.46, 71.12, 152.40, 71.12)
-    r_text(127.00, 68.58, "+3V3 / +5V", size=1.143, bold=False)
-    r_wire(124.46, 114.30, 139.70, 114.30)
-    r_wire(139.70, 114.30, 139.70, 200.66)
-    r_wire(139.70, 200.66, 152.40, 200.66)
-    r_text(127.00, 111.76, "+3V3_IMU1/2", size=1.143, bold=False)
-    r_wire(73.66, 144.78, 73.66, 157.48)
-    r_text(76.20, 151.13, "+VBAT..+3V3", size=1.143, bold=False)
-    r_wire(124.46, 180.34, 134.62, 180.34)
-    r_wire(134.62, 180.34, 134.62, 134.62)
-    r_wire(134.62, 134.62, 152.40, 134.62)
-    r_text(125.73, 177.80, "ADC1", size=1.143, bold=False)
-    r_wire(208.28, 152.40, 208.28, 165.10)
-    r_text(210.82, 158.75, "SPI1 / SPI4 / I2C2 / SPI3", size=1.143, bold=False)
-    r_wire(266.70, 76.20, 294.64, 76.20)
-    r_text(269.24, 73.66, "SPI2 / UART1 / PE10", size=1.143, bold=False)
-    r_wire(266.70, 144.78, 281.94, 144.78)
-    r_wire(281.94, 144.78, 281.94, 165.10)
-    r_wire(281.94, 165.10, 294.64, 165.10)
-    r_text(269.24, 142.24, "CAN1 / UART / I2C1", size=1.143, bold=False)
-    r_wire(266.70, 149.86, 276.86, 149.86)
-    r_wire(276.86, 149.86, 276.86, 223.52)
-    r_wire(276.86, 223.52, 294.64, 223.52)
-    r_text(278.13, 220.98, "M1-M8 / AUX", size=1.143, bold=False)
-
-    r_box(22.86, 228.60, 124.46, 274.32, "SYSTEM SUMMARY")
-    legend_items = [
-        "POWER: +VBAT (6-25.2V), +5V (3A), +9V (2A/3A), +3V3",
-        "MCU: STM32H743VIT6 (LQFP-100, 480 MHz)",
-        "SENSORS: 2x ICM-42688-P, BMP390, W25Q256",
-        "VIDEO: AT7456E, TPS259520, TPS2553, DJI HD",
-        "COMMS/IO: MCP2562FD, GPS+Mag, ELRS, M1-M8",
-    ]
-    for idx, txt in enumerate(legend_items):
-        r_text(25.40, 238.76 + idx * 7.62, txt, size=1.016, bold=False)
+    # Clean orthogonal bus wires from MCU right stubs (x=259.08) to Video/Comms/Motors left stubs (x=302.26)
+    for idx in range(3):
+        py = 25.40 + 10.16 + idx * 7.62
+        r_wire(248.92, py, 312.42, py)
+    for idx in range(5):
+        py_mcu = 25.40 + 10.16 + (idx + 3) * 7.62
+        py_dst = 93.98 + 10.16 + idx * 7.62
+        vx = 281.94 + idx * 2.54
+        r_wire(248.92, py_mcu, vx, py_mcu)
+        r_wire(vx, py_mcu, vx, py_dst)
+        r_wire(vx, py_dst, 312.42, py_dst)
+    for idx in range(5):
+        py_mcu = 25.40 + 10.16 + (idx + 8) * 7.62
+        py_dst = 177.80 + 10.16 + idx * 7.62
+        vx = 269.24 + idx * 2.54
+        r_wire(248.92, py_mcu, vx, py_mcu)
+        r_wire(vx, py_mcu, vx, py_dst)
+        r_wire(vx, py_dst, 312.42, py_dst)
 
     root_txt = f"""(kicad_sch
   (version 20250114)
