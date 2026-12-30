@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/antigravity/subasri7123/AI/drone_controller_board/Rev6_Phase3/DRONE_FC_Rev6.kicad_sch")
-		(date "2026-12-30T11:33:45")
+		(date "2026-12-30T14:04:56")
 		(tool "Eeschema 10.0.9-10.0.9~ubuntu24.04.1")
 		(sheet
 			(number "1")
@@ -55,7 +55,7 @@
 		(sheet
 			(number "2")
 			(name "/01. Power Management (2S-6S)/")
-			(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+			(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			(title_block
 				(title "DRONE_FC Rev 6.0 — 01. Power Management (2S-6S)")
 				(company "DRONE_FC Aerospace Engineering")
@@ -103,7 +103,7 @@
 		(sheet
 			(number "3")
 			(name "/07. ADC, Test Points & Spare GPIO/")
-			(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
+			(tstamps "/b243f679-ba45-42c1-b612-5c1c19bcd140/")
 			(title_block
 				(title "DRONE_FC Rev 6.0 — 07. ADC, Test Points & Spare GPIO")
 				(company "DRONE_FC Aerospace Engineering")
@@ -151,7 +151,7 @@
 		(sheet
 			(number "4")
 			(name "/02. MCU, Clock, USB-C & SWD/")
-			(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+			(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			(title_block
 				(title "DRONE_FC Rev 6.0 — 02. MCU, Clock, USB-C & SWD")
 				(company "DRONE_FC Aerospace Engineering")
@@ -199,7 +199,7 @@
 		(sheet
 			(number "5")
 			(name "/03. Dual IMUs, Baro & Flash/")
-			(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
+			(tstamps "/b8fb1148-6231-42f3-9188-33771c0ddbdf/")
 			(title_block
 				(title "DRONE_FC Rev 6.0 — 03. Dual IMUs, Baro & Flash")
 				(company "DRONE_FC Aerospace Engineering")
@@ -247,7 +247,7 @@
 		(sheet
 			(number "6")
 			(name "/04. Video, OSD & VTX Power/")
-			(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
+			(tstamps "/3e32d10d-2949-4325-92f5-c1e19689b290/")
 			(title_block
 				(title "DRONE_FC Rev 6.0 — 04. Video, OSD & VTX Power")
 				(company "DRONE_FC Aerospace Engineering")
@@ -295,7 +295,7 @@
 		(sheet
 			(number "7")
 			(name "/05. DroneCAN, GPS & UARTs/")
-			(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+			(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			(title_block
 				(title "DRONE_FC Rev 6.0 — 05. DroneCAN, GPS & UARTs")
 				(company "DRONE_FC Aerospace Engineering")
@@ -343,7 +343,7 @@
 		(sheet
 			(number "8")
 			(name "/06. ESC, Motors, Buzzer & LEDs/")
-			(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+			(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			(title_block
 				(title "DRONE_FC Rev 6.0 — 06. ESC, Motors, Buzzer & LEDs")
 				(company "DRONE_FC Aerospace Engineering")
@@ -394,17 +394,19 @@
 			(ref "C1")
 			(value "10uF/63V")
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "63V Input Bulk Cap")
 			(fields
 				(field
 					(name "MPN") "C3225X7R1J106M250AC")
+				(field
+					(name "Manufacturer") "TDK")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "63V Input Bulk Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -416,6 +418,10 @@
 				(value "C3225X7R1J106M250AC")
 			)
 			(property
+				(name "Manufacturer")
+				(value "TDK")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -425,9 +431,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "db4233e8-625d-4223-aeb1-4d9fefe1c89d")
+			(tstamps "3cd2000d-d66a-4983-aef6-43cbff55b192")
 			(units
 				(unit
 					(name "A")
@@ -446,17 +452,19 @@
 			(ref "C2")
 			(value "10uF/63V")
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "63V Input Bulk Cap")
 			(fields
 				(field
 					(name "MPN") "C3225X7R1J106M250AC")
+				(field
+					(name "Manufacturer") "TDK")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "63V Input Bulk Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -468,6 +476,10 @@
 				(value "C3225X7R1J106M250AC")
 			)
 			(property
+				(name "Manufacturer")
+				(value "TDK")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -477,9 +489,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "486c4441-7538-4cfc-8bd4-2e2f6677e13d")
+			(tstamps "1d883748-c115-43db-8987-ffc59f8b2a96")
 			(units
 				(unit
 					(name "A")
@@ -498,17 +510,19 @@
 			(ref "C3")
 			(value "10uF/63V")
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "63V Input Bulk Cap")
 			(fields
 				(field
 					(name "MPN") "C3225X7R1J106M250AC")
+				(field
+					(name "Manufacturer") "TDK")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "63V Input Bulk Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -520,6 +534,10 @@
 				(value "C3225X7R1J106M250AC")
 			)
 			(property
+				(name "Manufacturer")
+				(value "TDK")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -529,9 +547,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "effc0f6d-250a-4ccb-932f-ab802d4b793d")
+			(tstamps "e6746f4b-0a7d-442e-a5db-db198c4433c0")
 			(units
 				(unit
 					(name "A")
@@ -550,17 +568,19 @@
 			(ref "C4")
 			(value "10uF/63V")
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(description "63V Input Bulk Cap")
 			(fields
 				(field
 					(name "MPN") "C3225X7R1J106M250AC")
+				(field
+					(name "Manufacturer") "TDK")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "63V Input Bulk Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -572,6 +592,10 @@
 				(value "C3225X7R1J106M250AC")
 			)
 			(property
+				(name "Manufacturer")
+				(value "TDK")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -581,9 +605,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "0c2003bb-2236-4e8e-bd75-1e6288ce6788")
+			(tstamps "168f24d3-99bb-4292-a973-cee823abfb0f")
 			(units
 				(unit
 					(name "A")
@@ -602,17 +626,19 @@
 			(ref "C5")
 			(value "22uF/10V")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "+5V Output Cap")
 			(fields
 				(field
 					(name "MPN") "CL21A226MPQNNNE")
+				(field
+					(name "Manufacturer") "Samsung")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "+5V Output Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -624,6 +650,10 @@
 				(value "CL21A226MPQNNNE")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -633,9 +663,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "5cf1a002-0fdb-4340-92dc-dcebfd8dac5a")
+			(tstamps "29963b7f-4cfd-4d3f-8e56-bf1724ad7cb2")
 			(units
 				(unit
 					(name "A")
@@ -654,17 +684,19 @@
 			(ref "C6")
 			(value "22uF/10V")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "+5V Output Cap")
 			(fields
 				(field
 					(name "MPN") "CL21A226MPQNNNE")
+				(field
+					(name "Manufacturer") "Samsung")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "+5V Output Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -676,6 +708,10 @@
 				(value "CL21A226MPQNNNE")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -685,9 +721,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "7815f4ae-d5b0-4ac2-9a46-256a8cfa0e2a")
+			(tstamps "ea647528-715c-4b27-8444-ca6f39bb3b32")
 			(units
 				(unit
 					(name "A")
@@ -706,17 +742,19 @@
 			(ref "C31")
 			(value "10nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "LM76003 SS Cap")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB103")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LM76003 SS Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -728,6 +766,10 @@
 				(value "CC0402KRX7R7BB103")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -737,9 +779,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "61e03950-22ed-4642-9f33-e0e313df35e6")
+			(tstamps "46dedab3-f7fa-4144-897b-e721ad01ef47")
 			(units
 				(unit
 					(name "A")
@@ -758,17 +800,19 @@
 			(ref "C32")
 			(value "1uF/10V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "LM76003 VCC Cap")
 			(fields
 				(field
 					(name "MPN") "CL05A105KP5NNNC")
+				(field
+					(name "Manufacturer") "Samsung")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LM76003 VCC Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -780,6 +824,10 @@
 				(value "CL05A105KP5NNNC")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -789,9 +837,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "93ece378-877d-4dac-8133-83707dd8e099")
+			(tstamps "093e154a-0f28-4092-8dfc-62b3ba3258b6")
 			(units
 				(unit
 					(name "A")
@@ -810,17 +858,19 @@
 			(ref "C33")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "LM76003 BOOT Cap")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LM76003 BOOT Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -832,6 +882,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -841,9 +895,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "19ef6120-4b15-4460-b328-3f7084860f66")
+			(tstamps "6c25c3ac-6d79-4cdc-b4c3-f05076c05d68")
 			(units
 				(unit
 					(name "A")
@@ -862,17 +916,19 @@
 			(ref "C34")
 			(value "100pF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "LM5176 SLOPE Cap")
 			(fields
 				(field
 					(name "MPN") "CC0402JRNPO9BN101")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LM5176 SLOPE Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -884,6 +940,10 @@
 				(value "CC0402JRNPO9BN101")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -893,9 +953,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "5fcf48cb-db53-486f-8240-acdf270459a6")
+			(tstamps "2662bac8-b0c9-49e1-bcef-7757159bf717")
 			(units
 				(unit
 					(name "A")
@@ -914,17 +974,19 @@
 			(ref "C35")
 			(value "22nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "LM5176 SS Cap")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB223")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LM5176 SS Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -936,6 +998,10 @@
 				(value "CC0402KRX7R7BB223")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -945,9 +1011,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "196e6877-a28c-4659-aa6f-8262ff841f3e")
+			(tstamps "f0c3a003-5cf9-44d1-b0d6-38d0d57461c7")
 			(units
 				(unit
 					(name "A")
@@ -966,17 +1032,19 @@
 			(ref "C36")
 			(value "4.7nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "LM5176 COMP C")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB472")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LM5176 COMP C")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -988,6 +1056,10 @@
 				(value "CC0402KRX7R7BB472")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -997,9 +1069,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "8957f2a1-f5c9-4fab-abb0-ddf9519c4c49")
+			(tstamps "25f89a13-2b79-4890-bdd6-9268be75a2b6")
 			(units
 				(unit
 					(name "A")
@@ -1018,17 +1090,19 @@
 			(ref "C37")
 			(value "2.2uF/16V")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "LM5176 VCC Cap")
 			(fields
 				(field
 					(name "MPN") "CL10A225KP8NNNC")
+				(field
+					(name "Manufacturer") "Samsung")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LM5176 VCC Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1040,6 +1114,10 @@
 				(value "CL10A225KP8NNNC")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1049,9 +1127,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "f1c54991-fdff-4343-aed0-54ffbbc33717")
+			(tstamps "bb184ce2-3e20-4da2-822a-33eb3007bcee")
 			(units
 				(unit
 					(name "A")
@@ -1070,17 +1148,19 @@
 			(ref "C38")
 			(value "100nF/25V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "LM5176 BOOT1 Cap")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R8BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LM5176 BOOT1 Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1092,6 +1172,10 @@
 				(value "CC0402KRX7R8BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1101,9 +1185,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "f2447a7d-d25c-4061-8d66-963b1f662544")
+			(tstamps "de8b3ee1-b576-4b7f-8f89-aafd5b510e3f")
 			(units
 				(unit
 					(name "A")
@@ -1122,17 +1206,19 @@
 			(ref "C39")
 			(value "100nF/25V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "LM5176 BOOT2 Cap")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R8BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LM5176 BOOT2 Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1144,6 +1230,10 @@
 				(value "CC0402KRX7R8BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1153,9 +1243,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "e72b9146-562a-4764-8abb-7eb684b7da51")
+			(tstamps "006dab32-2624-4859-81f6-b0ae11016f96")
 			(units
 				(unit
 					(name "A")
@@ -1175,16 +1265,18 @@
 			(value "SMBJ30A")
 			(footprint "Diode_SMD:D_SMB")
 			(datasheet "https://www.lioncircuits.com/parts/SMBJ30A")
+			(description "30V TVS (48.4V max clamp @ 12.4A)")
 			(fields
 				(field
 					(name "MPN") "SMBJ30A")
+				(field
+					(name "Manufacturer") "Littelfuse")
 				(field
 					(name "Footprint") "Diode_SMD:D_SMB")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/SMBJ30A")
 				(field
-					(name "Description")
-				)
+					(name "Description") "30V TVS (48.4V max clamp @ 12.4A)")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1196,6 +1288,10 @@
 				(value "SMBJ30A")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Littelfuse")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1205,9 +1301,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "f8cc5202-7969-42ea-a76e-8860f7c45d2a")
+			(tstamps "80b98562-cd10-4a34-b296-95997606e8cb")
 			(units
 				(unit
 					(name "A")
@@ -1226,17 +1322,21 @@
 			(ref "J1")
 			(value "XT60_VBAT")
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+			(description "2S-6S LiPo Input Pads (6.0-25.2V)")
 			(fields
 				(field
 					(name "MPN") "XT60_PADS")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "2S-6S LiPo Pads")
 				(field
 					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "2S-6S LiPo Input Pads (6.0-25.2V)")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1248,6 +1348,14 @@
 				(value "XT60_PADS")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "2S-6S LiPo Pads")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1257,9 +1365,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "e477acad-b6b2-4579-8792-bec95e041646")
+			(tstamps "2799ae85-da58-4aba-81d1-d349f08ed43a")
 			(units
 				(unit
 					(name "A")
@@ -1279,16 +1387,18 @@
 			(value "4.7uH_6.7A")
 			(footprint "Inductor_SMD:L_Coilcraft_XAL5030")
 			(datasheet "https://www.lioncircuits.com/parts/XAL5030-472MEC")
+			(description "4.7uH 5.9A RMS / 6.7A Sat Inductor")
 			(fields
 				(field
 					(name "MPN") "XAL5030-472MEC")
+				(field
+					(name "Manufacturer") "Coilcraft")
 				(field
 					(name "Footprint") "Inductor_SMD:L_Coilcraft_XAL5030")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/XAL5030-472MEC")
 				(field
-					(name "Description")
-				)
+					(name "Description") "4.7uH 5.9A RMS / 6.7A Sat Inductor")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1300,6 +1410,10 @@
 				(value "XAL5030-472MEC")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Coilcraft")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1309,9 +1423,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "725c5d04-620b-4030-9195-56ebd4a57ec2")
+			(tstamps "6b89f66f-a55a-49d3-96ce-ab76d2781e27")
 			(units
 				(unit
 					(name "A")
@@ -1331,16 +1445,18 @@
 			(value "4.7uH_6.7A")
 			(footprint "Inductor_SMD:L_Coilcraft_XAL5030")
 			(datasheet "https://www.lioncircuits.com/parts/XAL5030-472MEC")
+			(description "9V Buck-Boost Inductor")
 			(fields
 				(field
 					(name "MPN") "XAL5030-472MEC")
+				(field
+					(name "Manufacturer") "Coilcraft")
 				(field
 					(name "Footprint") "Inductor_SMD:L_Coilcraft_XAL5030")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/XAL5030-472MEC")
 				(field
-					(name "Description")
-				)
+					(name "Description") "9V Buck-Boost Inductor")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1352,6 +1468,10 @@
 				(value "XAL5030-472MEC")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Coilcraft")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1361,9 +1481,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "228223f7-78c4-4f7e-9afb-9927470d3c26")
+			(tstamps "98337713-72e9-4b8f-88b4-76e354a352ee")
 			(units
 				(unit
 					(name "A")
@@ -1382,17 +1502,19 @@
 			(ref "L3")
 			(value "2.2uH")
 			(footprint "Inductor_SMD:L_0805_2012Metric")
+			(description "3.3V Buck Inductor")
 			(fields
 				(field
 					(name "MPN") "MLZ2012M2R2HT000")
+				(field
+					(name "Manufacturer") "TDK")
 				(field
 					(name "Footprint") "Inductor_SMD:L_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "3.3V Buck Inductor")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1404,6 +1526,10 @@
 				(value "MLZ2012M2R2HT000")
 			)
 			(property
+				(name "Manufacturer")
+				(value "TDK")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1413,9 +1539,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "bb587177-1eb4-453d-b523-526837c8b482")
+			(tstamps "d63b1d72-ace5-4e7a-b095-1491a98757a2")
 			(units
 				(unit
 					(name "A")
@@ -1435,16 +1561,20 @@
 			(value "CSD18543Q3AT")
 			(footprint "Package_DFN_QFN:TI_VSONP-8_3x3.3mm")
 			(datasheet "https://www.lioncircuits.com/parts/CSD18543Q3AT")
+			(description "Buck HS 60V FET")
 			(fields
 				(field
 					(name "MPN") "CSD18543Q3AT")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+				(field
+					(name "Spec") "60V 15.6mR VSONP")
 				(field
 					(name "Footprint") "Package_DFN_QFN:TI_VSONP-8_3x3.3mm")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/CSD18543Q3AT")
 				(field
-					(name "Description")
-				)
+					(name "Description") "Buck HS 60V FET")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1456,6 +1586,14 @@
 				(value "CSD18543Q3AT")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "Spec")
+				(value "60V 15.6mR VSONP")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1465,9 +1603,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "d39442d6-1e0e-4b5f-8a6f-96b6cd2075e3")
+			(tstamps "00674f48-ff05-44b5-895f-cd0ddda1dea7")
 			(units
 				(unit
 					(name "A")
@@ -1505,16 +1643,20 @@
 			(value "CSD18543Q3AT")
 			(footprint "Package_DFN_QFN:TI_VSONP-8_3x3.3mm")
 			(datasheet "https://www.lioncircuits.com/parts/CSD18543Q3AT")
+			(description "Buck LS 60V FET")
 			(fields
 				(field
 					(name "MPN") "CSD18543Q3AT")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+				(field
+					(name "Spec") "60V 15.6mR VSONP")
 				(field
 					(name "Footprint") "Package_DFN_QFN:TI_VSONP-8_3x3.3mm")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/CSD18543Q3AT")
 				(field
-					(name "Description")
-				)
+					(name "Description") "Buck LS 60V FET")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1526,6 +1668,14 @@
 				(value "CSD18543Q3AT")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "Spec")
+				(value "60V 15.6mR VSONP")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1535,9 +1685,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "03fecd4f-7ad9-4158-9a9a-1cfff8bdbbb7")
+			(tstamps "65e68cbf-b39c-4f87-9050-4a1f0e979df1")
 			(units
 				(unit
 					(name "A")
@@ -1575,16 +1725,20 @@
 			(value "CSD18543Q3AT")
 			(footprint "Package_DFN_QFN:TI_VSONP-8_3x3.3mm")
 			(datasheet "https://www.lioncircuits.com/parts/CSD18543Q3AT")
+			(description "Boost HS 60V FET")
 			(fields
 				(field
 					(name "MPN") "CSD18543Q3AT")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+				(field
+					(name "Spec") "60V 15.6mR VSONP")
 				(field
 					(name "Footprint") "Package_DFN_QFN:TI_VSONP-8_3x3.3mm")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/CSD18543Q3AT")
 				(field
-					(name "Description")
-				)
+					(name "Description") "Boost HS 60V FET")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1596,6 +1750,14 @@
 				(value "CSD18543Q3AT")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "Spec")
+				(value "60V 15.6mR VSONP")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1605,9 +1767,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "406b989f-e857-451c-8f9d-5525c3028797")
+			(tstamps "fb3a11fa-cc05-4dc6-bca9-4d64ab407558")
 			(units
 				(unit
 					(name "A")
@@ -1645,16 +1807,20 @@
 			(value "CSD18543Q3AT")
 			(footprint "Package_DFN_QFN:TI_VSONP-8_3x3.3mm")
 			(datasheet "https://www.lioncircuits.com/parts/CSD18543Q3AT")
+			(description "Boost LS 60V FET")
 			(fields
 				(field
 					(name "MPN") "CSD18543Q3AT")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+				(field
+					(name "Spec") "60V 15.6mR VSONP")
 				(field
 					(name "Footprint") "Package_DFN_QFN:TI_VSONP-8_3x3.3mm")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/CSD18543Q3AT")
 				(field
-					(name "Description")
-				)
+					(name "Description") "Boost LS 60V FET")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1666,6 +1832,14 @@
 				(value "CSD18543Q3AT")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "Spec")
+				(value "60V 15.6mR VSONP")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1675,9 +1849,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "9153ca13-294a-478b-8ef0-627b7dc7dcd7")
+			(tstamps "524fc4a6-54de-4194-9691-7949c2b20abf")
 			(units
 				(unit
 					(name "A")
@@ -1715,16 +1889,20 @@
 			(value "DMP6023LE_60V")
 			(footprint "Package_TO_SOT_SMD:TO-252-2")
 			(datasheet "https://www.lioncircuits.com/parts/DMP6023LE-13")
+			(description "60V P-MOSFET Reverse-Polarity Protection")
 			(fields
 				(field
 					(name "MPN") "DMP6023LE-13")
+				(field
+					(name "Manufacturer") "Diodes Inc.")
+				(field
+					(name "Spec") "60V Rev-Pol")
 				(field
 					(name "Footprint") "Package_TO_SOT_SMD:TO-252-2")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/DMP6023LE-13")
 				(field
-					(name "Description")
-				)
+					(name "Description") "60V P-MOSFET Reverse-Polarity Protection")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1736,6 +1914,14 @@
 				(value "DMP6023LE-13")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Diodes Inc.")
+			)
+			(property
+				(name "Spec")
+				(value "60V Rev-Pol")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1745,9 +1931,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "faba932d-6ef6-4320-a2ac-f983720088fc")
+			(tstamps "35f9f6fb-e1d5-465e-a2be-8d44be943a3c")
 			(units
 				(unit
 					(name "A")
@@ -1769,17 +1955,19 @@
 			(ref "R5")
 			(value "40.2k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "+5V FB Top (1.0V ref)")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0740K2L")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "+5V FB Top (1.0V ref)")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1791,6 +1979,10 @@
 				(value "RC0402FR-0740K2L")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1800,9 +1992,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "fc5b24d0-ef19-4026-9485-5254ac188830")
+			(tstamps "5872d8ac-daf6-4a1c-8577-6bc11f8ec940")
 			(units
 				(unit
 					(name "A")
@@ -1821,17 +2013,19 @@
 			(ref "R6")
 			(value "10k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "+5V FB Bot")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0710KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "+5V FB Bot")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1843,6 +2037,10 @@
 				(value "RC0402FR-0710KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1852,9 +2050,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "0aa3074d-c2aa-4812-93be-e40485faa9f7")
+			(tstamps "859cd512-d1ea-4ea3-ae54-7a2570f215e9")
 			(units
 				(unit
 					(name "A")
@@ -1873,17 +2071,19 @@
 			(ref "R7")
 			(value "102k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "+9V FB Top (0.8V ref)")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-07102KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "+9V FB Top (0.8V ref)")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1895,6 +2095,10 @@
 				(value "RC0402FR-07102KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1904,9 +2108,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "2bc492d1-f6dd-4320-8c06-d23e6b0cd3b1")
+			(tstamps "599847ab-71be-47bb-80e2-2ec96f5e70c6")
 			(units
 				(unit
 					(name "A")
@@ -1925,17 +2129,19 @@
 			(ref "R8")
 			(value "10k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "+9V FB Bot")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0710KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "+9V FB Bot")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1947,6 +2153,10 @@
 				(value "RC0402FR-0710KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -1956,9 +2166,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "f3901b1c-f4d2-44ac-aa3f-4acc52b655df")
+			(tstamps "ade089f1-e5df-4229-8aa7-fba5136903bd")
 			(units
 				(unit
 					(name "A")
@@ -1977,17 +2187,19 @@
 			(ref "R9")
 			(value "45.3k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "3.3V FB Top")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0745K3L")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "3.3V FB Top")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -1999,6 +2211,10 @@
 				(value "RC0402FR-0745K3L")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -2008,9 +2224,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "a855525d-5574-4c16-a75a-646acd19a499")
+			(tstamps "bdf5e182-9f90-49df-a3da-52d60dbf96d2")
 			(units
 				(unit
 					(name "A")
@@ -2029,17 +2245,19 @@
 			(ref "R25")
 			(value "24.9k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "LM76003 RT 500kHz")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0724K9L")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LM76003 RT 500kHz")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2051,6 +2269,10 @@
 				(value "RC0402FR-0724K9L")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -2060,9 +2282,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "d3c3111a-12a4-4ca7-9dd0-c951a6d6b865")
+			(tstamps "3e6439c8-bd47-4e80-869f-77ab39200527")
 			(units
 				(unit
 					(name "A")
@@ -2081,17 +2303,19 @@
 			(ref "R34")
 			(value "49.9k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "LM5176 RT 400kHz")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0749K9L")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LM5176 RT 400kHz")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2103,6 +2327,10 @@
 				(value "RC0402FR-0749K9L")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -2112,9 +2340,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "e906bfa9-399e-4cf2-9560-d0cb6420dccd")
+			(tstamps "e442c9b6-5fa8-4a18-bd95-429c6220fe95")
 			(units
 				(unit
 					(name "A")
@@ -2133,17 +2361,19 @@
 			(ref "R35")
 			(value "10k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "LM5176 COMP R")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0710KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LM5176 COMP R")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2155,6 +2385,10 @@
 				(value "RC0402FR-0710KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -2164,9 +2398,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "67fd00b5-9d84-4dfd-856a-f07be22a0448")
+			(tstamps "8dd0e561-6f61-40bf-b89e-c8994a9c31a8")
 			(units
 				(unit
 					(name "A")
@@ -2185,17 +2419,19 @@
 			(ref "R36")
 			(value "15mR_1W")
 			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(description "LM5176 Low-Side Current Sense")
 			(fields
 				(field
 					(name "MPN") "CSR1206FK15L0")
+				(field
+					(name "Manufacturer") "Stackpole")
 				(field
 					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LM5176 Low-Side Current Sense")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2207,6 +2443,10 @@
 				(value "CSR1206FK15L0")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Stackpole")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -2216,9 +2456,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "e2ddcd5a-281a-48d7-b20c-1983390b4fe5")
+			(tstamps "26a9b370-ee27-4738-a0b7-c606b000c89d")
 			(units
 				(unit
 					(name "A")
@@ -2237,17 +2477,19 @@
 			(ref "R37")
 			(value "10k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "3.3V FB Bot")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0710KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "3.3V FB Bot")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2259,6 +2501,10 @@
 				(value "RC0402FR-0710KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -2268,9 +2514,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "547d29ab-4775-4db1-bc7f-8b6ced64232c")
+			(tstamps "0ae96450-97ec-4507-9aa6-b6d2cb281a4b")
 			(units
 				(unit
 					(name "A")
@@ -2290,16 +2536,20 @@
 			(value "LM76003RNPR")
 			(footprint "Package_DFN_QFN:TI_WQFN-30_6x4mm_P0.5mm")
 			(datasheet "https://www.lioncircuits.com/parts/LM76003RNPR")
+			(description "60V 3.5A Synchronous Buck Converter")
 			(fields
 				(field
 					(name "MPN") "LM76003RNPR")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+				(field
+					(name "Spec") "3.5-60V 3.5A Sync Buck")
 				(field
 					(name "Footprint") "Package_DFN_QFN:TI_WQFN-30_6x4mm_P0.5mm")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/LM76003RNPR")
 				(field
-					(name "Description")
-				)
+					(name "Description") "60V 3.5A Synchronous Buck Converter")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2311,6 +2561,14 @@
 				(value "LM76003RNPR")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "Spec")
+				(value "3.5-60V 3.5A Sync Buck")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -2320,9 +2578,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "611e6fb5-09a9-4adb-bccd-178a6e4e8c87")
+			(tstamps "76558e67-7fbd-4d47-abb6-49527ae18d81")
 			(units
 				(unit
 					(name "A")
@@ -2378,16 +2636,20 @@
 			(value "LM5176RHFR")
 			(footprint "Package_DFN_QFN:TI_VQFN-28_5x4mm_P0.5mm")
 			(datasheet "https://www.lioncircuits.com/parts/LM5176RHFR")
+			(description "55V 4-Sw Buck-Boost Controller (VQFN-28 5x4)")
 			(fields
 				(field
 					(name "MPN") "LM5176RHFR")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+				(field
+					(name "Spec") "55V 4-Sw Sync Buck-Boost")
 				(field
 					(name "Footprint") "Package_DFN_QFN:TI_VQFN-28_5x4mm_P0.5mm")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/LM5176RHFR")
 				(field
-					(name "Description")
-				)
+					(name "Description") "55V 4-Sw Buck-Boost Controller (VQFN-28 5x4)")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2399,6 +2661,14 @@
 				(value "LM5176RHFR")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "Spec")
+				(value "55V 4-Sw Sync Buck-Boost")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -2408,9 +2678,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "0eba54e6-3a70-44ec-afee-5f8ec0e29250")
+			(tstamps "46d6633d-c426-4acd-9721-2bde1c6fdef9")
 			(units
 				(unit
 					(name "A")
@@ -2508,16 +2778,20 @@
 			(value "TLV62569DBVR")
 			(footprint "Package_TO_SOT_SMD:SOT-23-5")
 			(datasheet "https://www.lioncircuits.com/parts/TLV62569DBVR")
+			(description "3.3V 2A Sync Mini-Buck (95% eff)")
 			(fields
 				(field
 					(name "MPN") "TLV62569DBVR")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+				(field
+					(name "Spec") "2A 95% Sync Buck")
 				(field
 					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/TLV62569DBVR")
 				(field
-					(name "Description")
-				)
+					(name "Description") "3.3V 2A Sync Mini-Buck (95% eff)")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2529,6 +2803,14 @@
 				(value "TLV62569DBVR")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "Spec")
+				(value "2A 95% Sync Buck")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -2538,9 +2820,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "678aaa8e-c43c-4b78-ab94-852a25daecc0")
+			(tstamps "3f9b62cf-eb4e-40bc-a033-5ca3f4e796e5")
 			(units
 				(unit
 					(name "A")
@@ -2569,16 +2851,20 @@
 			(value "LP5907MFX-3.3")
 			(footprint "Package_TO_SOT_SMD:SOT-23-5")
 			(datasheet "https://www.lioncircuits.com/parts/LP5907MFX-3.3%2FNOPB")
+			(description "IMU1 Ultra-Low-Noise 3.3V LDO")
 			(fields
 				(field
 					(name "MPN") "LP5907MFX-3.3/NOPB")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+				(field
+					(name "Spec") "Ultra-Low-Noise LDO")
 				(field
 					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/LP5907MFX-3.3%2FNOPB")
 				(field
-					(name "Description")
-				)
+					(name "Description") "IMU1 Ultra-Low-Noise 3.3V LDO")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2590,6 +2876,14 @@
 				(value "LP5907MFX-3.3/NOPB")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "Spec")
+				(value "Ultra-Low-Noise LDO")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -2599,9 +2893,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "0c53f93f-6755-4e5a-a0c9-27b366f93978")
+			(tstamps "8de1ffe0-aeb4-4871-a56c-6a6a276b19ac")
 			(units
 				(unit
 					(name "A")
@@ -2630,16 +2924,20 @@
 			(value "LP5907MFX-3.3")
 			(footprint "Package_TO_SOT_SMD:SOT-23-5")
 			(datasheet "https://www.lioncircuits.com/parts/LP5907MFX-3.3%2FNOPB")
+			(description "IMU2 Ultra-Low-Noise 3.3V LDO")
 			(fields
 				(field
 					(name "MPN") "LP5907MFX-3.3/NOPB")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+				(field
+					(name "Spec") "Ultra-Low-Noise LDO")
 				(field
 					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/LP5907MFX-3.3%2FNOPB")
 				(field
-					(name "Description")
-				)
+					(name "Description") "IMU2 Ultra-Low-Noise 3.3V LDO")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2651,6 +2949,14 @@
 				(value "LP5907MFX-3.3/NOPB")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "Spec")
+				(value "Ultra-Low-Noise LDO")
+			)
+			(property
 				(name "Sheetname")
 				(value "01. Power Management (2S-6S)")
 			)
@@ -2660,9 +2966,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
+				(tstamps "/cf293a3c-026a-49d5-8b4a-cb16c4d7e5d3/")
 			)
-			(tstamps "140af6af-2f9e-459d-8c60-97cc0eb3a7f1")
+			(tstamps "988f8b2f-dc0c-4957-b31b-8c547cab6bfa")
 			(units
 				(unit
 					(name "A")
@@ -2690,17 +2996,19 @@
 			(ref "C29")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "VBAT ADC RC Filter")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "VBAT ADC RC Filter")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2712,6 +3020,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "07. ADC, Test Points & Spare GPIO")
 			)
@@ -2721,9 +3033,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
+				(tstamps "/b243f679-ba45-42c1-b612-5c1c19bcd140/")
 			)
-			(tstamps "75b50f07-1da6-4836-9d4f-7c6d5cf54b5b")
+			(tstamps "85fcf838-4c67-4d65-94c5-2a1dbe18a888")
 			(units
 				(unit
 					(name "A")
@@ -2742,17 +3054,19 @@
 			(ref "C30")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "Current ADC Filter Cap")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Current ADC Filter Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2764,6 +3078,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "07. ADC, Test Points & Spare GPIO")
 			)
@@ -2773,9 +3091,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
+				(tstamps "/b243f679-ba45-42c1-b612-5c1c19bcd140/")
 			)
-			(tstamps "22b9626b-f306-4243-bf5b-a7bae89969a9")
+			(tstamps "0f6d9659-915e-42ab-8df4-85f4c581289c")
 			(units
 				(unit
 					(name "A")
@@ -2794,17 +3112,19 @@
 			(ref "R21")
 			(value "10k_1%")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "VBAT Divider Top")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0710KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "VBAT Divider Top")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2816,6 +3136,10 @@
 				(value "RC0402FR-0710KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "07. ADC, Test Points & Spare GPIO")
 			)
@@ -2825,9 +3149,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
+				(tstamps "/b243f679-ba45-42c1-b612-5c1c19bcd140/")
 			)
-			(tstamps "96ed2300-6dae-4fe2-914e-03f2c7ab0119")
+			(tstamps "9ae23e85-c82c-497b-be47-d59bdd08e1ba")
 			(units
 				(unit
 					(name "A")
@@ -2846,17 +3170,19 @@
 			(ref "R22")
 			(value "1.27k_1%")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "VBAT Divider Bot")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-071K27L")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "VBAT Divider Bot")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2868,6 +3194,10 @@
 				(value "RC0402FR-071K27L")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "07. ADC, Test Points & Spare GPIO")
 			)
@@ -2877,9 +3207,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
+				(tstamps "/b243f679-ba45-42c1-b612-5c1c19bcd140/")
 			)
-			(tstamps "73821eac-4142-45ad-985b-e5bceeb4d744")
+			(tstamps "5bd08ba3-891f-4538-ae1b-ab9426be0b0e")
 			(units
 				(unit
 					(name "A")
@@ -2898,17 +3228,19 @@
 			(ref "R23")
 			(value "1k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Current Sense RC R")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-071KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Current Sense RC R")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2920,6 +3252,10 @@
 				(value "RC0402FR-071KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "07. ADC, Test Points & Spare GPIO")
 			)
@@ -2929,9 +3265,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
+				(tstamps "/b243f679-ba45-42c1-b612-5c1c19bcd140/")
 			)
-			(tstamps "7d2f1238-4d75-4b3f-8a1a-2e9aac586f2c")
+			(tstamps "da830e32-f99d-43e3-a29a-dbda5f56d0b6")
 			(units
 				(unit
 					(name "A")
@@ -2950,17 +3286,21 @@
 			(ref "TP1")
 			(value "+VBAT")
 			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(description "Test Point +VBAT")
 			(fields
 				(field
 					(name "MPN") "TP_1MM")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "1.0mm Test Point")
 				(field
 					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Test Point +VBAT")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -2970,6 +3310,14 @@
 			(property
 				(name "MPN")
 				(value "TP_1MM")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "1.0mm Test Point")
 			)
 			(property
 				(name "Sheetname")
@@ -2984,9 +3332,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
+				(tstamps "/b243f679-ba45-42c1-b612-5c1c19bcd140/")
 			)
-			(tstamps "f4e0ddb0-219d-40db-8968-7a540fa0754b")
+			(tstamps "74b6879d-e301-4e4d-a434-aaf3ad982b70")
 			(units
 				(unit
 					(name "A")
@@ -3002,17 +3350,21 @@
 			(ref "TP2")
 			(value "+5V")
 			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(description "Test Point +5V")
 			(fields
 				(field
 					(name "MPN") "TP_1MM")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "1.0mm Test Point")
 				(field
 					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Test Point +5V")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3022,6 +3374,14 @@
 			(property
 				(name "MPN")
 				(value "TP_1MM")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "1.0mm Test Point")
 			)
 			(property
 				(name "Sheetname")
@@ -3036,9 +3396,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
+				(tstamps "/b243f679-ba45-42c1-b612-5c1c19bcd140/")
 			)
-			(tstamps "317e091e-9346-401d-b676-289ccdf1d42c")
+			(tstamps "4eeff17f-70b3-450b-8183-9bf6adf626cb")
 			(units
 				(unit
 					(name "A")
@@ -3054,17 +3414,21 @@
 			(ref "TP3")
 			(value "+9V")
 			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(description "Test Point +9V")
 			(fields
 				(field
 					(name "MPN") "TP_1MM")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "1.0mm Test Point")
 				(field
 					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Test Point +9V")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3074,6 +3438,14 @@
 			(property
 				(name "MPN")
 				(value "TP_1MM")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "1.0mm Test Point")
 			)
 			(property
 				(name "Sheetname")
@@ -3088,9 +3460,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
+				(tstamps "/b243f679-ba45-42c1-b612-5c1c19bcd140/")
 			)
-			(tstamps "1de00162-7704-4d13-93be-9f3b96441e4a")
+			(tstamps "feb09c7a-b6d1-4510-8f42-dbcd2022b2b9")
 			(units
 				(unit
 					(name "A")
@@ -3106,17 +3478,21 @@
 			(ref "TP4")
 			(value "+3V3")
 			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(description "Test Point +3V3")
 			(fields
 				(field
 					(name "MPN") "TP_1MM")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "1.0mm Test Point")
 				(field
 					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Test Point +3V3")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3126,6 +3502,14 @@
 			(property
 				(name "MPN")
 				(value "TP_1MM")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "1.0mm Test Point")
 			)
 			(property
 				(name "Sheetname")
@@ -3140,9 +3524,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
+				(tstamps "/b243f679-ba45-42c1-b612-5c1c19bcd140/")
 			)
-			(tstamps "df654801-e83e-4392-b340-b59bbc3b46e6")
+			(tstamps "e1c42262-e93c-4513-b651-f89c1371ed9d")
 			(units
 				(unit
 					(name "A")
@@ -3158,17 +3542,21 @@
 			(ref "TP5")
 			(value "CAN1_TX")
 			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(description "Test Point CAN1_TX")
 			(fields
 				(field
 					(name "MPN") "TP_1MM")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "1.0mm Test Point")
 				(field
 					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Test Point CAN1_TX")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3178,6 +3566,14 @@
 			(property
 				(name "MPN")
 				(value "TP_1MM")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "1.0mm Test Point")
 			)
 			(property
 				(name "Sheetname")
@@ -3192,9 +3588,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
+				(tstamps "/b243f679-ba45-42c1-b612-5c1c19bcd140/")
 			)
-			(tstamps "4126f396-b80d-4de1-984d-5069ac2baf56")
+			(tstamps "be8857a3-b13c-46fd-84e4-2a5813152d7b")
 			(units
 				(unit
 					(name "A")
@@ -3210,17 +3606,21 @@
 			(ref "TP6")
 			(value "CAN1_RX")
 			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(description "Test Point CAN1_RX")
 			(fields
 				(field
 					(name "MPN") "TP_1MM")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "1.0mm Test Point")
 				(field
 					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Test Point CAN1_RX")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3230,6 +3630,14 @@
 			(property
 				(name "MPN")
 				(value "TP_1MM")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "1.0mm Test Point")
 			)
 			(property
 				(name "Sheetname")
@@ -3244,9 +3652,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
+				(tstamps "/b243f679-ba45-42c1-b612-5c1c19bcd140/")
 			)
-			(tstamps "bbd3970a-1e63-4d4d-b76f-a5adddf262e6")
+			(tstamps "3df89d21-7064-48f2-b8cc-83efcf7e39d7")
 			(units
 				(unit
 					(name "A")
@@ -3262,17 +3670,19 @@
 			(ref "C10")
 			(value "2.2uF/10V")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "2.2uF VCAP Core LDO Cap")
 			(fields
 				(field
 					(name "MPN") "CL10A225KP8NNNC")
+				(field
+					(name "Manufacturer") "Samsung")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "2.2uF VCAP Core LDO Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3284,6 +3694,10 @@
 				(value "CL10A225KP8NNNC")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -3293,9 +3707,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "a19c3a12-8523-4cac-948a-c27f15fa4f69")
+			(tstamps "2b5b90ee-3e54-42ce-bcc1-1cc6bfb066c8")
 			(units
 				(unit
 					(name "A")
@@ -3314,17 +3728,19 @@
 			(ref "C11")
 			(value "2.2uF/10V")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "2.2uF VCAP Core LDO Cap")
 			(fields
 				(field
 					(name "MPN") "CL10A225KP8NNNC")
+				(field
+					(name "Manufacturer") "Samsung")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "2.2uF VCAP Core LDO Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3336,6 +3752,10 @@
 				(value "CL10A225KP8NNNC")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -3345,9 +3765,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "17bc9753-5100-4b72-9ce5-f481652493ab")
+			(tstamps "e5fe21f5-dd1d-4774-b744-5aad86fb4c47")
 			(units
 				(unit
 					(name "A")
@@ -3366,17 +3786,19 @@
 			(ref "C12")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "100nF MCU VDD Decoupling")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "100nF MCU VDD Decoupling")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3388,6 +3810,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -3397,9 +3823,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "45981033-69a0-4a1c-87c5-ce5dda25004e")
+			(tstamps "ccfc0df5-c241-451d-8831-57f1296ac782")
 			(units
 				(unit
 					(name "A")
@@ -3418,17 +3844,19 @@
 			(ref "C13")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "100nF MCU VDD Decoupling")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "100nF MCU VDD Decoupling")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3440,6 +3868,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -3449,9 +3881,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "bd75f0b4-93de-4fa8-b719-f3dcdead5696")
+			(tstamps "fb0141ff-138e-4f73-817e-256e6d88787e")
 			(units
 				(unit
 					(name "A")
@@ -3470,17 +3902,19 @@
 			(ref "C14")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "100nF MCU VDD Decoupling")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "100nF MCU VDD Decoupling")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3492,6 +3926,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -3501,9 +3939,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "0888aa4c-c08c-4196-99de-cb6e39c2076f")
+			(tstamps "19248a6b-e7b6-459b-9bb9-58e176c0a1aa")
 			(units
 				(unit
 					(name "A")
@@ -3522,17 +3960,19 @@
 			(ref "C15")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "100nF MCU VDD Decoupling")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "100nF MCU VDD Decoupling")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3544,6 +3984,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -3553,9 +3997,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "a066a546-d8dc-4403-b914-705cec7f491f")
+			(tstamps "3348c6a9-22a5-484b-93c1-aadecf8c0186")
 			(units
 				(unit
 					(name "A")
@@ -3574,17 +4018,19 @@
 			(ref "C16")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "100nF MCU VDD Decoupling")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "100nF MCU VDD Decoupling")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3596,6 +4042,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -3605,9 +4055,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "22744391-98fc-4cea-81e4-1b86e3b45368")
+			(tstamps "e77cdb06-d4aa-48f7-bb8d-861651a2974b")
 			(units
 				(unit
 					(name "A")
@@ -3626,17 +4076,19 @@
 			(ref "C17")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "100nF MCU VDD Decoupling")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "100nF MCU VDD Decoupling")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3648,6 +4100,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -3657,9 +4113,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "41e843b6-0fec-427b-a851-2c3e3116ee10")
+			(tstamps "b98573c7-d6ea-453e-83ef-f92c6d10f903")
 			(units
 				(unit
 					(name "A")
@@ -3678,17 +4134,19 @@
 			(ref "C20")
 			(value "18pF/50V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "HSE Load Cap")
 			(fields
 				(field
 					(name "MPN") "CC0402JRNPO9BN180")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "HSE Load Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3700,6 +4158,10 @@
 				(value "CC0402JRNPO9BN180")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -3709,9 +4171,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "7a965c24-14b1-43d7-a8f6-f79b921e203e")
+			(tstamps "2d353850-37f6-409a-9fce-78fcf887dc5c")
 			(units
 				(unit
 					(name "A")
@@ -3730,17 +4192,19 @@
 			(ref "C21")
 			(value "18pF/50V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "HSE Load Cap")
 			(fields
 				(field
 					(name "MPN") "CC0402JRNPO9BN180")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "HSE Load Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3752,6 +4216,10 @@
 				(value "CC0402JRNPO9BN180")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -3761,9 +4229,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "5338a48e-60ca-42aa-a651-ed089acceaee")
+			(tstamps "69386125-ef70-48ae-90e6-3ef6cf593f2e")
 			(units
 				(unit
 					(name "A")
@@ -3782,17 +4250,19 @@
 			(ref "C22")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "NRST Filter Cap")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "NRST Filter Cap")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3804,6 +4274,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -3813,9 +4287,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "e6795aff-bf1b-453d-b0e2-816ea43ec9a8")
+			(tstamps "7b391c74-72ab-417e-bad1-c65b550d9a49")
 			(units
 				(unit
 					(name "A")
@@ -3834,17 +4308,19 @@
 			(ref "D2")
 			(value "PMEG6020")
 			(footprint "Diode_SMD:D_SOD-123")
+			(description "USB VBUS Power-OR Schottky")
 			(fields
 				(field
 					(name "MPN") "PMEG6020ER")
+				(field
+					(name "Manufacturer") "Nexperia")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-123")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "USB VBUS Power-OR Schottky")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3856,6 +4332,10 @@
 				(value "PMEG6020ER")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Nexperia")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -3865,9 +4345,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "801ca1ad-0e6c-46dc-8f22-925cd5c11260")
+			(tstamps "0272d158-c9c9-4c50-9985-4ee0b35c6303")
 			(units
 				(unit
 					(name "A")
@@ -3886,17 +4366,19 @@
 			(ref "FB1")
 			(value "120R@100MHz")
 			(footprint "Inductor_SMD:L_0603_1608Metric")
+			(description "VDDA Analog Ferrite Bead")
 			(fields
 				(field
 					(name "MPN") "BLM18PG121SN1D")
+				(field
+					(name "Manufacturer") "Murata")
 				(field
 					(name "Footprint") "Inductor_SMD:L_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "VDDA Analog Ferrite Bead")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3908,6 +4390,10 @@
 				(value "BLM18PG121SN1D")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -3917,9 +4403,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "60217e52-0844-4151-bed2-03def8c63ded")
+			(tstamps "ef4464a3-bf89-4881-805a-962a3b1860dc")
 			(units
 				(unit
 					(name "A")
@@ -3938,17 +4424,21 @@
 			(ref "J2")
 			(value "USB4105")
 			(footprint "Connector_USB:USB_C_Receptacle_GCT_USB4105")
+			(description "USB-C 16P Receptacle")
 			(fields
 				(field
 					(name "MPN") "USB4105-GF-A")
+				(field
+					(name "Manufacturer") "GCT")
+				(field
+					(name "Spec") "USB4105 16P")
 				(field
 					(name "Footprint") "Connector_USB:USB_C_Receptacle_GCT_USB4105")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "USB-C 16P Receptacle")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -3960,6 +4450,14 @@
 				(value "USB4105-GF-A")
 			)
 			(property
+				(name "Manufacturer")
+				(value "GCT")
+			)
+			(property
+				(name "Spec")
+				(value "USB4105 16P")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -3969,9 +4467,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "b19ac114-8008-4b33-a71e-caf9b3329865")
+			(tstamps "e1f63622-8750-46e9-a757-112d9f29e996")
 			(units
 				(unit
 					(name "A")
@@ -4005,17 +4503,21 @@
 			(ref "J3")
 			(value "SWD_HDR")
 			(footprint "Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical")
+			(description "4-Pin SWD Debug Pads")
 			(fields
 				(field
 					(name "MPN") "SWD_PADS_4P")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "1.27mm 4P Pads")
 				(field
 					(name "Footprint") "Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "4-Pin SWD Debug Pads")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -4027,6 +4529,14 @@
 				(value "SWD_PADS_4P")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "1.27mm 4P Pads")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -4036,9 +4546,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "79db0495-4404-424c-ae6c-8923946d6982")
+			(tstamps "b6e7bff4-bf79-4125-996e-b8f6d089552c")
 			(units
 				(unit
 					(name "A")
@@ -4063,17 +4573,19 @@
 			(ref "R1")
 			(value "10k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "NRST Pull-up")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0710KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "NRST Pull-up")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -4085,6 +4597,10 @@
 				(value "RC0402FR-0710KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -4094,9 +4610,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "d64a3ac5-52ca-499c-b8b7-d7185f92c892")
+			(tstamps "248bd9a5-feb0-4121-92bc-560c0601b643")
 			(units
 				(unit
 					(name "A")
@@ -4115,17 +4631,19 @@
 			(ref "R2")
 			(value "10k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "BOOT0 Pull-down")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0710KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "BOOT0 Pull-down")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -4137,6 +4655,10 @@
 				(value "RC0402FR-0710KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -4146,9 +4668,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "62c57c82-1b1e-40ba-b78b-78f2d63426a8")
+			(tstamps "e9282af6-6b59-4ab9-9431-cb425298af06")
 			(units
 				(unit
 					(name "A")
@@ -4167,17 +4689,19 @@
 			(ref "R10")
 			(value "5.1k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "USB-C CC Pulldown")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-075K1L")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "USB-C CC Pulldown")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -4189,6 +4713,10 @@
 				(value "RC0402FR-075K1L")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -4198,9 +4726,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "b1d2a550-e18f-4cfe-98d9-f0a37c7d50a3")
+			(tstamps "79615d3f-4d76-4b53-ac68-6a8f792fe70f")
 			(units
 				(unit
 					(name "A")
@@ -4219,17 +4747,19 @@
 			(ref "R11")
 			(value "5.1k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "USB-C CC Pulldown")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-075K1L")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "USB-C CC Pulldown")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -4241,6 +4771,10 @@
 				(value "RC0402FR-075K1L")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -4250,9 +4784,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "50b58c05-2dcc-4e40-9996-e2b92881ef44")
+			(tstamps "9a0cd09e-02eb-4b57-95b1-eeb02f8869c2")
 			(units
 				(unit
 					(name "A")
@@ -4271,17 +4805,19 @@
 			(ref "R24")
 			(value "10k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "BOOT1 Pull-down")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0710KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "BOOT1 Pull-down")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -4293,6 +4829,10 @@
 				(value "RC0402FR-0710KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -4302,9 +4842,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "d1ded682-57b9-45c3-ad84-faa7cb03cf3c")
+			(tstamps "43af370c-ed38-4a11-b3ac-3d87d66e3569")
 			(units
 				(unit
 					(name "A")
@@ -4323,17 +4863,19 @@
 			(ref "SW1")
 			(value "BOOT_BTN")
 			(footprint "Button_Switch_SMD:SW_SPST_PTS820")
+			(description "DFU Boot Button")
 			(fields
 				(field
 					(name "MPN") "PTS820J20SMTRLFS")
+				(field
+					(name "Manufacturer") "C&K")
 				(field
 					(name "Footprint") "Button_Switch_SMD:SW_SPST_PTS820")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "DFU Boot Button")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -4345,6 +4887,10 @@
 				(value "PTS820J20SMTRLFS")
 			)
 			(property
+				(name "Manufacturer")
+				(value "C&K")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -4354,9 +4900,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "dfcbc6aa-efcc-4fde-bd37-0527e064350e")
+			(tstamps "f766a7f3-d208-430e-aaa1-87d07d61e8a9")
 			(units
 				(unit
 					(name "A")
@@ -4376,16 +4922,18 @@
 			(value "STM32H743VIT6")
 			(footprint "Package_QFP:LQFP-100_14x14mm_P0.5mm")
 			(datasheet "https://www.lioncircuits.com/parts/STM32H743VIT6")
+			(description "480 MHz Cortex-M7 MCU, 2 MB Flash, 1 MB RAM")
 			(fields
 				(field
 					(name "MPN") "STM32H743VIT6")
+				(field
+					(name "Manufacturer") "STMicroelectronics")
 				(field
 					(name "Footprint") "Package_QFP:LQFP-100_14x14mm_P0.5mm")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/STM32H743VIT6")
 				(field
-					(name "Description")
-				)
+					(name "Description") "480 MHz Cortex-M7 MCU, 2 MB Flash, 1 MB RAM")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -4397,6 +4945,10 @@
 				(value "STM32H743VIT6")
 			)
 			(property
+				(name "Manufacturer")
+				(value "STMicroelectronics")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -4406,9 +4958,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "7f12a279-0035-44a9-9619-075be5f004e5")
+			(tstamps "1d0ccd57-ecdd-4a43-a055-9a714c82b429")
 			(units
 				(unit
 					(name "A")
@@ -4722,16 +5274,20 @@
 			(value "USBLC6-2SC6")
 			(footprint "Package_TO_SOT_SMD:SOT-23-6")
 			(datasheet "https://www.lioncircuits.com/parts/USBLC6-2SC6")
+			(description "USB ESD Protection")
 			(fields
 				(field
 					(name "MPN") "USBLC6-2SC6")
+				(field
+					(name "Manufacturer") "STMicroelectronics")
+				(field
+					(name "Spec") "USB ESD")
 				(field
 					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/USBLC6-2SC6")
 				(field
-					(name "Description")
-				)
+					(name "Description") "USB ESD Protection")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -4743,6 +5299,14 @@
 				(value "USBLC6-2SC6")
 			)
 			(property
+				(name "Manufacturer")
+				(value "STMicroelectronics")
+			)
+			(property
+				(name "Spec")
+				(value "USB ESD")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -4752,9 +5316,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "dea44ee8-7be1-45ca-a0e8-8bf8327bd294")
+			(tstamps "63293fd0-e240-4d3c-b213-c35ba3bf445d")
 			(units
 				(unit
 					(name "A")
@@ -4785,17 +5349,19 @@
 			(ref "Y1")
 			(value "8MHz_10ppm")
 			(footprint "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
+			(description "8 MHz MCU HSE Crystal")
 			(fields
 				(field
 					(name "MPN") "ABM8G-8.000MHZ-4Y-T3")
+				(field
+					(name "Manufacturer") "Abracon")
 				(field
 					(name "Footprint") "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "8 MHz MCU HSE Crystal")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -4807,6 +5373,10 @@
 				(value "ABM8G-8.000MHZ-4Y-T3")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Abracon")
+			)
+			(property
 				(name "Sheetname")
 				(value "02. MCU, Clock, USB-C & SWD")
 			)
@@ -4816,9 +5386,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
+				(tstamps "/e490bc58-5b16-459f-9193-0999b5ec9b86/")
 			)
-			(tstamps "16407af2-5bda-4deb-9118-4477aa4e23b5")
+			(tstamps "34d52c76-56e0-4488-be06-79bd35072d00")
 			(units
 				(unit
 					(name "A")
@@ -4843,17 +5413,19 @@
 			(ref "C23")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "IMU1 Local Decoupling")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo/Samsung")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "IMU1 Local Decoupling")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -4865,6 +5437,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo/Samsung")
+			)
+			(property
 				(name "Sheetname")
 				(value "03. Dual IMUs, Baro & Flash")
 			)
@@ -4874,9 +5450,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
+				(tstamps "/b8fb1148-6231-42f3-9188-33771c0ddbdf/")
 			)
-			(tstamps "844b79d2-14e9-401a-bfed-c68017e1a579")
+			(tstamps "98f4c0aa-ebf7-4205-b08f-ddad94fcbb7b")
 			(units
 				(unit
 					(name "A")
@@ -4895,17 +5471,19 @@
 			(ref "C24")
 			(value "2.2uF/10V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "IMU1 Local Decoupling")
 			(fields
 				(field
 					(name "MPN") "CL05A225MQ5NNNC")
+				(field
+					(name "Manufacturer") "Yageo/Samsung")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "IMU1 Local Decoupling")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -4917,6 +5495,10 @@
 				(value "CL05A225MQ5NNNC")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo/Samsung")
+			)
+			(property
 				(name "Sheetname")
 				(value "03. Dual IMUs, Baro & Flash")
 			)
@@ -4926,9 +5508,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
+				(tstamps "/b8fb1148-6231-42f3-9188-33771c0ddbdf/")
 			)
-			(tstamps "95bc78e6-c55c-4f19-bcc7-c5432021a5f2")
+			(tstamps "d4694258-9c5c-48f0-821d-3911007555ae")
 			(units
 				(unit
 					(name "A")
@@ -4947,17 +5529,19 @@
 			(ref "C25")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "IMU2 Local Decoupling")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo/Samsung")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "IMU2 Local Decoupling")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -4969,6 +5553,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo/Samsung")
+			)
+			(property
 				(name "Sheetname")
 				(value "03. Dual IMUs, Baro & Flash")
 			)
@@ -4978,9 +5566,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
+				(tstamps "/b8fb1148-6231-42f3-9188-33771c0ddbdf/")
 			)
-			(tstamps "f159e749-6c40-4460-bf62-beab46c98c9f")
+			(tstamps "e3c73c33-dbaa-44b2-a925-8d88cd0de083")
 			(units
 				(unit
 					(name "A")
@@ -4999,17 +5587,19 @@
 			(ref "C26")
 			(value "2.2uF/10V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "IMU2 Local Decoupling")
 			(fields
 				(field
 					(name "MPN") "CL05A225MQ5NNNC")
+				(field
+					(name "Manufacturer") "Yageo/Samsung")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "IMU2 Local Decoupling")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5021,6 +5611,10 @@
 				(value "CL05A225MQ5NNNC")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo/Samsung")
+			)
+			(property
 				(name "Sheetname")
 				(value "03. Dual IMUs, Baro & Flash")
 			)
@@ -5030,9 +5624,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
+				(tstamps "/b8fb1148-6231-42f3-9188-33771c0ddbdf/")
 			)
-			(tstamps "483227c9-acec-408b-9db4-9b8ee62feb56")
+			(tstamps "8ce87988-44d9-4a66-866f-45610250901a")
 			(units
 				(unit
 					(name "A")
@@ -5051,17 +5645,19 @@
 			(ref "C27")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "BMP390 Decoupling")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "BMP390 Decoupling")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5073,6 +5669,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "03. Dual IMUs, Baro & Flash")
 			)
@@ -5082,9 +5682,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
+				(tstamps "/b8fb1148-6231-42f3-9188-33771c0ddbdf/")
 			)
-			(tstamps "a60cc54e-3a9f-4058-8e04-910d0fb8d68c")
+			(tstamps "af803488-4f7d-4d28-a9a9-dff76c70df6e")
 			(units
 				(unit
 					(name "A")
@@ -5103,17 +5703,19 @@
 			(ref "C28")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "Flash Decoupling")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Flash Decoupling")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5125,6 +5727,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "03. Dual IMUs, Baro & Flash")
 			)
@@ -5134,9 +5740,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
+				(tstamps "/b8fb1148-6231-42f3-9188-33771c0ddbdf/")
 			)
-			(tstamps "a9842517-30c9-4197-a7c4-bd28e3e0146b")
+			(tstamps "3685225e-1426-4609-bf0b-b49599d5ff4e")
 			(units
 				(unit
 					(name "A")
@@ -5155,17 +5761,19 @@
 			(ref "R3")
 			(value "4.7k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "I2C2 Pull-Up")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-074K7L")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "I2C2 Pull-Up")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5177,6 +5785,10 @@
 				(value "RC0402FR-074K7L")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "03. Dual IMUs, Baro & Flash")
 			)
@@ -5186,9 +5798,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
+				(tstamps "/b8fb1148-6231-42f3-9188-33771c0ddbdf/")
 			)
-			(tstamps "2606c71d-5e80-4b8c-b421-9c5f76a64e7c")
+			(tstamps "d06a746e-0f39-4ad2-b4e1-60fd964f131f")
 			(units
 				(unit
 					(name "A")
@@ -5207,17 +5819,19 @@
 			(ref "R4")
 			(value "4.7k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "I2C2 Pull-Up")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-074K7L")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "I2C2 Pull-Up")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5229,6 +5843,10 @@
 				(value "RC0402FR-074K7L")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "03. Dual IMUs, Baro & Flash")
 			)
@@ -5238,9 +5856,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
+				(tstamps "/b8fb1148-6231-42f3-9188-33771c0ddbdf/")
 			)
-			(tstamps "389847a2-a088-498c-8a85-c734091cd927")
+			(tstamps "d955ef1e-e4a7-46f8-952e-33060151cc15")
 			(units
 				(unit
 					(name "A")
@@ -5260,16 +5878,20 @@
 			(value "ICM-42688-P")
 			(footprint "Sensor_Motion:TDK_LGA-14_2.5x3.0mm_P0.5mm")
 			(datasheet "https://www.lioncircuits.com/parts/ICM-42688-P")
+			(description "Primary 6-Axis MEMS Gyro/Accel")
 			(fields
 				(field
 					(name "MPN") "ICM-42688-P")
+				(field
+					(name "Manufacturer") "TDK InvenSense")
+				(field
+					(name "Spec") "6-Axis MEMS IMU")
 				(field
 					(name "Footprint") "Sensor_Motion:TDK_LGA-14_2.5x3.0mm_P0.5mm")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/ICM-42688-P")
 				(field
-					(name "Description")
-				)
+					(name "Description") "Primary 6-Axis MEMS Gyro/Accel")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5281,6 +5903,14 @@
 				(value "ICM-42688-P")
 			)
 			(property
+				(name "Manufacturer")
+				(value "TDK InvenSense")
+			)
+			(property
+				(name "Spec")
+				(value "6-Axis MEMS IMU")
+			)
+			(property
 				(name "Sheetname")
 				(value "03. Dual IMUs, Baro & Flash")
 			)
@@ -5290,9 +5920,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
+				(tstamps "/b8fb1148-6231-42f3-9188-33771c0ddbdf/")
 			)
-			(tstamps "3dce6df2-e0ff-4fa5-9da4-4a643ab4601a")
+			(tstamps "a6cd5e21-668d-4323-bc84-0d5706060034")
 			(units
 				(unit
 					(name "A")
@@ -5336,16 +5966,20 @@
 			(value "ICM-42688-P")
 			(footprint "Sensor_Motion:TDK_LGA-14_2.5x3.0mm_P0.5mm")
 			(datasheet "https://www.lioncircuits.com/parts/ICM-42688-P")
+			(description "Secondary 6-Axis MEMS Gyro/Accel")
 			(fields
 				(field
 					(name "MPN") "ICM-42688-P")
+				(field
+					(name "Manufacturer") "TDK InvenSense")
+				(field
+					(name "Spec") "6-Axis MEMS IMU")
 				(field
 					(name "Footprint") "Sensor_Motion:TDK_LGA-14_2.5x3.0mm_P0.5mm")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/ICM-42688-P")
 				(field
-					(name "Description")
-				)
+					(name "Description") "Secondary 6-Axis MEMS Gyro/Accel")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5357,6 +5991,14 @@
 				(value "ICM-42688-P")
 			)
 			(property
+				(name "Manufacturer")
+				(value "TDK InvenSense")
+			)
+			(property
+				(name "Spec")
+				(value "6-Axis MEMS IMU")
+			)
+			(property
 				(name "Sheetname")
 				(value "03. Dual IMUs, Baro & Flash")
 			)
@@ -5366,9 +6008,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
+				(tstamps "/b8fb1148-6231-42f3-9188-33771c0ddbdf/")
 			)
-			(tstamps "a5f62533-dd38-4877-b7aa-340c838c3f84")
+			(tstamps "4958ce9e-27e5-4112-9099-69d1851996d6")
 			(units
 				(unit
 					(name "A")
@@ -5412,16 +6054,20 @@
 			(value "BMP390")
 			(footprint "Package_LGA:Bosch_LGA-10_2x2mm_P0.5mm")
 			(datasheet "https://www.lioncircuits.com/parts/BMP390")
+			(description "High-Precision Barometer (I2C 0x76)")
 			(fields
 				(field
 					(name "MPN") "BMP390")
+				(field
+					(name "Manufacturer") "Bosch Sensortec")
+				(field
+					(name "Spec") "Barometer (0x76)")
 				(field
 					(name "Footprint") "Package_LGA:Bosch_LGA-10_2x2mm_P0.5mm")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/BMP390")
 				(field
-					(name "Description")
-				)
+					(name "Description") "High-Precision Barometer (I2C 0x76)")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5433,6 +6079,14 @@
 				(value "BMP390")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Bosch Sensortec")
+			)
+			(property
+				(name "Spec")
+				(value "Barometer (0x76)")
+			)
+			(property
 				(name "Sheetname")
 				(value "03. Dual IMUs, Baro & Flash")
 			)
@@ -5442,9 +6096,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
+				(tstamps "/b8fb1148-6231-42f3-9188-33771c0ddbdf/")
 			)
-			(tstamps "6e096043-0c1f-4faf-bb61-7e7185575756")
+			(tstamps "2f84589a-b3f6-4edd-8678-77ed2395ce93")
 			(units
 				(unit
 					(name "A")
@@ -5487,17 +6141,21 @@
 			(ref "U13")
 			(value "W25Q256JVEIQ")
 			(footprint "Package_SON:Winbond_WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm")
+			(description "256Mbit (32MB) SPI NOR Blackbox Flash")
 			(fields
 				(field
 					(name "MPN") "W25Q256JVEIQ")
+				(field
+					(name "Manufacturer") "Winbond")
+				(field
+					(name "Spec") "32MB SPI NOR Flash")
 				(field
 					(name "Footprint") "Package_SON:Winbond_WSON-8-1EP_8x6mm_P1.27mm_EP3.4x4.3mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "256Mbit (32MB) SPI NOR Blackbox Flash")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5509,6 +6167,14 @@
 				(value "W25Q256JVEIQ")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Winbond")
+			)
+			(property
+				(name "Spec")
+				(value "32MB SPI NOR Flash")
+			)
+			(property
 				(name "Sheetname")
 				(value "03. Dual IMUs, Baro & Flash")
 			)
@@ -5518,9 +6184,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
+				(tstamps "/b8fb1148-6231-42f3-9188-33771c0ddbdf/")
 			)
-			(tstamps "b96b97da-7e83-4d0a-8c98-9fd036f23b95")
+			(tstamps "dd242018-3e55-4731-a24c-d09dc8371990")
 			(units
 				(unit
 					(name "A")
@@ -5560,17 +6226,21 @@
 			(ref "J7")
 			(value "CAM1_IN")
 			(footprint "Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal")
+			(description "Analog Camera 3-Pin Connector")
 			(fields
 				(field
 					(name "MPN") "SM03B-SRSS-TB")
+				(field
+					(name "Manufacturer") "JST")
+				(field
+					(name "Spec") "JST-SH 1.0mm 3P")
 				(field
 					(name "Footprint") "Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Analog Camera 3-Pin Connector")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5582,6 +6252,14 @@
 				(value "SM03B-SRSS-TB")
 			)
 			(property
+				(name "Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "Spec")
+				(value "JST-SH 1.0mm 3P")
+			)
+			(property
 				(name "Sheetname")
 				(value "04. Video, OSD & VTX Power")
 			)
@@ -5591,9 +6269,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
+				(tstamps "/3e32d10d-2949-4325-92f5-c1e19689b290/")
 			)
-			(tstamps "268c11d8-f4c8-4afc-ae51-d16ebec594a7")
+			(tstamps "57b11174-e99e-4897-99df-cb2d20695978")
 			(units
 				(unit
 					(name "A")
@@ -5615,17 +6293,21 @@
 			(ref "J8")
 			(value "ANALOG_VTX")
 			(footprint "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal")
+			(description "Analog VTX 4-Pin Connector")
 			(fields
 				(field
 					(name "MPN") "SM04B-SRSS-TB")
+				(field
+					(name "Manufacturer") "JST")
+				(field
+					(name "Spec") "JST-SH 1.0mm 4P")
 				(field
 					(name "Footprint") "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Analog VTX 4-Pin Connector")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5637,6 +6319,14 @@
 				(value "SM04B-SRSS-TB")
 			)
 			(property
+				(name "Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "Spec")
+				(value "JST-SH 1.0mm 4P")
+			)
+			(property
 				(name "Sheetname")
 				(value "04. Video, OSD & VTX Power")
 			)
@@ -5646,9 +6336,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
+				(tstamps "/3e32d10d-2949-4325-92f5-c1e19689b290/")
 			)
-			(tstamps "639b8baa-9578-420f-b41b-8e7ad9914005")
+			(tstamps "049dc05e-c2c7-43d1-959f-660958ae746a")
 			(units
 				(unit
 					(name "A")
@@ -5673,17 +6363,21 @@
 			(ref "J9")
 			(value "CAM_PWR_SEL")
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+			(description "Hardware-Safe +5V_CAM_SW vs +9V_VTX (No VBAT!)")
 			(fields
 				(field
 					(name "MPN") "JUMPER_3P")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "3P Solder Jumper")
 				(field
 					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Hardware-Safe +5V_CAM_SW vs +9V_VTX (No VBAT!)")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5695,6 +6389,14 @@
 				(value "JUMPER_3P")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "3P Solder Jumper")
+			)
+			(property
 				(name "Sheetname")
 				(value "04. Video, OSD & VTX Power")
 			)
@@ -5704,9 +6406,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
+				(tstamps "/3e32d10d-2949-4325-92f5-c1e19689b290/")
 			)
-			(tstamps "0580b486-8c82-4f40-ac0d-9dab029a7109")
+			(tstamps "e7c18bc3-3975-4df4-9089-1fb78f02fdf4")
 			(units
 				(unit
 					(name "A")
@@ -5728,17 +6430,21 @@
 			(ref "J10")
 			(value "DJI_HD_VTX_6P")
 			(footprint "Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal")
+			(description "DJI O3/O4 Pro/O4 Lite 6-Pin (+9V_VTX)")
 			(fields
 				(field
 					(name "MPN") "SM06B-SRSS-TB")
+				(field
+					(name "Manufacturer") "JST")
+				(field
+					(name "Spec") "JST-SH 1.0mm 6P")
 				(field
 					(name "Footprint") "Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "DJI O3/O4 Pro/O4 Lite 6-Pin (+9V_VTX)")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5750,6 +6456,14 @@
 				(value "SM06B-SRSS-TB")
 			)
 			(property
+				(name "Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "Spec")
+				(value "JST-SH 1.0mm 6P")
+			)
+			(property
 				(name "Sheetname")
 				(value "04. Video, OSD & VTX Power")
 			)
@@ -5759,9 +6473,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
+				(tstamps "/3e32d10d-2949-4325-92f5-c1e19689b290/")
 			)
-			(tstamps "57b77bbb-a76e-49d4-b606-846e661938a6")
+			(tstamps "db758b56-1683-45fe-887a-291a659c90ac")
 			(units
 				(unit
 					(name "A")
@@ -5792,17 +6506,19 @@
 			(ref "R14")
 			(value "470R")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "U16 4A ILM Set")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-07470RL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "U16 4A ILM Set")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5814,6 +6530,10 @@
 				(value "RC0402FR-07470RL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "04. Video, OSD & VTX Power")
 			)
@@ -5823,9 +6543,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
+				(tstamps "/3e32d10d-2949-4325-92f5-c1e19689b290/")
 			)
-			(tstamps "d830bc7f-3c72-41ce-9497-da9a5485f35a")
+			(tstamps "28327ed7-7183-4fb1-802e-b9750e62d085")
 			(units
 				(unit
 					(name "A")
@@ -5844,17 +6564,19 @@
 			(ref "R15")
 			(value "18k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "U17 1.5A ILIM Set")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0718KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "U17 1.5A ILIM Set")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5866,6 +6588,10 @@
 				(value "RC0402FR-0718KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "04. Video, OSD & VTX Power")
 			)
@@ -5875,9 +6601,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
+				(tstamps "/3e32d10d-2949-4325-92f5-c1e19689b290/")
 			)
-			(tstamps "7294ce96-171b-4fca-a54e-96fa884fe2b7")
+			(tstamps "24b9cb1f-04f3-4ef7-b192-b52b5b256008")
 			(units
 				(unit
 					(name "A")
@@ -5896,17 +6622,19 @@
 			(ref "R48")
 			(value "100k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "VTX_PWR_EN Default-OFF Pulldown")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-07100KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "VTX_PWR_EN Default-OFF Pulldown")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5918,6 +6646,10 @@
 				(value "RC0402FR-07100KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "04. Video, OSD & VTX Power")
 			)
@@ -5927,9 +6659,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
+				(tstamps "/3e32d10d-2949-4325-92f5-c1e19689b290/")
 			)
-			(tstamps "15ca5b5b-ab46-4189-ab6f-76cdba3f73d7")
+			(tstamps "27f565df-d3b3-4285-906d-2333819f2c83")
 			(units
 				(unit
 					(name "A")
@@ -5949,16 +6681,20 @@
 			(value "AT7456E")
 			(footprint "Package_SO:HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.85x5.4mm")
 			(datasheet "https://www.lioncircuits.com/parts/AT7456E")
+			(description "Analog OSD IC (MAX7456 Compatible)")
 			(fields
 				(field
 					(name "MPN") "AT7456E")
+				(field
+					(name "Manufacturer") "Analog Devices")
+				(field
+					(name "Spec") "Analog OSD (MAX7456)")
 				(field
 					(name "Footprint") "Package_SO:HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.85x5.4mm")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/AT7456E")
 				(field
-					(name "Description")
-				)
+					(name "Description") "Analog OSD IC (MAX7456 Compatible)")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -5970,6 +6706,14 @@
 				(value "AT7456E")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Analog Devices")
+			)
+			(property
+				(name "Spec")
+				(value "Analog OSD (MAX7456)")
+			)
+			(property
 				(name "Sheetname")
 				(value "04. Video, OSD & VTX Power")
 			)
@@ -5979,9 +6723,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
+				(tstamps "/3e32d10d-2949-4325-92f5-c1e19689b290/")
 			)
-			(tstamps "d1e89643-9229-4d22-b455-01426f5fe25b")
+			(tstamps "e322f20b-e1a0-4387-a422-3c50a7f0fe1c")
 			(units
 				(unit
 					(name "A")
@@ -6057,17 +6801,21 @@
 			(ref "U16")
 			(value "TPS259520DSGR")
 			(footprint "Package_SON:WSON-12_2x2mm_P0.45mm")
+			(description "4A eFuse for +9V_VTX (OCP/SCP/Default-OFF)")
 			(fields
 				(field
 					(name "MPN") "TPS259520DSGR")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+				(field
+					(name "Spec") "4A eFuse (+9V_VTX)")
 				(field
 					(name "Footprint") "Package_SON:WSON-12_2x2mm_P0.45mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "4A eFuse for +9V_VTX (OCP/SCP/Default-OFF)")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6079,6 +6827,14 @@
 				(value "TPS259520DSGR")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "Spec")
+				(value "4A eFuse (+9V_VTX)")
+			)
+			(property
 				(name "Sheetname")
 				(value "04. Video, OSD & VTX Power")
 			)
@@ -6088,9 +6844,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
+				(tstamps "/3e32d10d-2949-4325-92f5-c1e19689b290/")
 			)
-			(tstamps "f37772aa-bf8b-4286-8997-d5dfd758c2c5")
+			(tstamps "44c03355-d25a-4e64-be43-08833f08d0ba")
 			(units
 				(unit
 					(name "A")
@@ -6125,16 +6881,20 @@
 			(value "TPS2553DBVR-1")
 			(footprint "Package_TO_SOT_SMD:SOT-23-6")
 			(datasheet "https://www.lioncircuits.com/parts/TPS2553DBVR-1")
+			(description "1.5A Cur-Lim Switch (+5V_CAM_SW)")
 			(fields
 				(field
 					(name "MPN") "TPS2553DBVR-1")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+				(field
+					(name "Spec") "1.5A Cur-Lim SW")
 				(field
 					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/TPS2553DBVR-1")
 				(field
-					(name "Description")
-				)
+					(name "Description") "1.5A Cur-Lim Switch (+5V_CAM_SW)")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6146,6 +6906,14 @@
 				(value "TPS2553DBVR-1")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "Spec")
+				(value "1.5A Cur-Lim SW")
+			)
+			(property
 				(name "Sheetname")
 				(value "04. Video, OSD & VTX Power")
 			)
@@ -6155,9 +6923,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
+				(tstamps "/3e32d10d-2949-4325-92f5-c1e19689b290/")
 			)
-			(tstamps "b25cac3b-6483-4409-aaae-421d39301445")
+			(tstamps "6963721a-61be-4f77-a683-8b4af7d07f80")
 			(units
 				(unit
 					(name "A")
@@ -6188,17 +6956,19 @@
 			(ref "Y2")
 			(value "27MHz")
 			(footprint "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
+			(description "27 MHz OSD Crystal")
 			(fields
 				(field
 					(name "MPN") "ABM8-27.000MHZ-B2-T")
+				(field
+					(name "Manufacturer") "Abracon")
 				(field
 					(name "Footprint") "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "27 MHz OSD Crystal")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6210,6 +6980,10 @@
 				(value "ABM8-27.000MHZ-B2-T")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Abracon")
+			)
+			(property
 				(name "Sheetname")
 				(value "04. Video, OSD & VTX Power")
 			)
@@ -6219,9 +6993,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
+				(tstamps "/3e32d10d-2949-4325-92f5-c1e19689b290/")
 			)
-			(tstamps "db958782-94b9-45cf-8206-6617b4c5f5d4")
+			(tstamps "e47c9255-5079-400d-a5da-b4e77f11aba2")
 			(units
 				(unit
 					(name "A")
@@ -6240,17 +7014,19 @@
 			(ref "C40")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "CAN +5V Decoupling")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "CAN +5V Decoupling")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6262,6 +7038,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "05. DroneCAN, GPS & UARTs")
 			)
@@ -6271,9 +7051,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "f4969746-7081-462e-bf29-f74c48c99da6")
+			(tstamps "8550283e-86db-4870-bfdf-5f55d7580445")
 			(units
 				(unit
 					(name "A")
@@ -6292,17 +7072,19 @@
 			(ref "C41")
 			(value "100nF/16V")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "CAN +3V3 Decoupling")
 			(fields
 				(field
 					(name "MPN") "CC0402KRX7R7BB104")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "CAN +3V3 Decoupling")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6314,6 +7096,10 @@
 				(value "CC0402KRX7R7BB104")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "05. DroneCAN, GPS & UARTs")
 			)
@@ -6323,9 +7109,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "261a1862-418b-49b2-9ce3-95ad607402ca")
+			(tstamps "4cefaa36-c6ea-4686-bf05-2d6b8190eef8")
 			(units
 				(unit
 					(name "A")
@@ -6344,17 +7130,21 @@
 			(ref "D5")
 			(value "PESD2CAN")
 			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(description "Dual CAN ESD Protection")
 			(fields
 				(field
 					(name "MPN") "PESD2CAN,215")
+				(field
+					(name "Manufacturer") "Nexperia")
+				(field
+					(name "Spec") "CAN ESD")
 				(field
 					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Dual CAN ESD Protection")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6366,6 +7156,14 @@
 				(value "PESD2CAN,215")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Nexperia")
+			)
+			(property
+				(name "Spec")
+				(value "CAN ESD")
+			)
+			(property
 				(name "Sheetname")
 				(value "05. DroneCAN, GPS & UARTs")
 			)
@@ -6375,9 +7173,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "2b07e9e5-0828-47ac-bb48-2ea96d396af4")
+			(tstamps "94ec9897-c86b-4112-90c3-d1c1809e726d")
 			(units
 				(unit
 					(name "A")
@@ -6399,17 +7197,21 @@
 			(ref "J11")
 			(value "GPS_MAG_6P")
 			(footprint "Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal")
+			(description "GPS + Ext Mag 6-Pin JST-GH")
 			(fields
 				(field
 					(name "MPN") "SM06B-GHS-TB")
+				(field
+					(name "Manufacturer") "JST")
+				(field
+					(name "Spec") "JST-GH 1.25mm 6P")
 				(field
 					(name "Footprint") "Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "GPS + Ext Mag 6-Pin JST-GH")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6421,6 +7223,14 @@
 				(value "SM06B-GHS-TB")
 			)
 			(property
+				(name "Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "Spec")
+				(value "JST-GH 1.25mm 6P")
+			)
+			(property
 				(name "Sheetname")
 				(value "05. DroneCAN, GPS & UARTs")
 			)
@@ -6430,9 +7240,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "1edbe380-ee32-43a7-9e18-1ef9de0676e7")
+			(tstamps "65dd19bd-610c-478b-be08-5e5129e3dd5e")
 			(units
 				(unit
 					(name "A")
@@ -6463,17 +7273,21 @@
 			(ref "J12")
 			(value "RC_RX_ELRS")
 			(footprint "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal")
+			(description "ELRS / CRSF Receiver 4-Pin")
 			(fields
 				(field
 					(name "MPN") "SM04B-SRSS-TB")
+				(field
+					(name "Manufacturer") "JST")
+				(field
+					(name "Spec") "JST-SH 1.0mm 4P")
 				(field
 					(name "Footprint") "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "ELRS / CRSF Receiver 4-Pin")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6485,6 +7299,14 @@
 				(value "SM04B-SRSS-TB")
 			)
 			(property
+				(name "Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "Spec")
+				(value "JST-SH 1.0mm 4P")
+			)
+			(property
 				(name "Sheetname")
 				(value "05. DroneCAN, GPS & UARTs")
 			)
@@ -6494,9 +7316,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "c99fea75-e198-4311-ae5a-2fc4031ac991")
+			(tstamps "b00d1e62-f979-4247-8224-f03db1e8a9bc")
 			(units
 				(unit
 					(name "A")
@@ -6521,17 +7343,21 @@
 			(ref "J13")
 			(value "TELEM_UART3")
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
+			(description "Telemetry UART3 Pads")
 			(fields
 				(field
 					(name "MPN") "PADS_1x04")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "2.54mm 4P Pads")
 				(field
 					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Telemetry UART3 Pads")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6543,6 +7369,14 @@
 				(value "PADS_1x04")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "2.54mm 4P Pads")
+			)
+			(property
 				(name "Sheetname")
 				(value "05. DroneCAN, GPS & UARTs")
 			)
@@ -6552,9 +7386,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "8f04baad-e30c-4700-a12d-512ca086b03d")
+			(tstamps "69e9037b-9693-4147-bbf7-52e0d779f47b")
 			(units
 				(unit
 					(name "A")
@@ -6579,17 +7413,21 @@
 			(ref "J14")
 			(value "SPARE_UART7")
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
+			(description "Spare UART7 Pads")
 			(fields
 				(field
 					(name "MPN") "PADS_1x04")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "2.54mm 4P Pads")
 				(field
 					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Spare UART7 Pads")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6601,6 +7439,14 @@
 				(value "PADS_1x04")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "2.54mm 4P Pads")
+			)
+			(property
 				(name "Sheetname")
 				(value "05. DroneCAN, GPS & UARTs")
 			)
@@ -6610,9 +7456,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "55a8c5cb-46b8-4511-873a-bb9d34fc55a5")
+			(tstamps "8aade233-7528-4465-b687-c31d5975be89")
 			(units
 				(unit
 					(name "A")
@@ -6637,17 +7483,21 @@
 			(ref "J15")
 			(value "I2C1_EXP")
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
+			(description "I2C1 Expansion Pads")
 			(fields
 				(field
 					(name "MPN") "PADS_1x04")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "2.54mm 4P Pads")
 				(field
 					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "I2C1 Expansion Pads")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6659,6 +7509,14 @@
 				(value "PADS_1x04")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "2.54mm 4P Pads")
+			)
+			(property
 				(name "Sheetname")
 				(value "05. DroneCAN, GPS & UARTs")
 			)
@@ -6668,9 +7526,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "229009a3-8d7e-4f71-87f5-80250726f320")
+			(tstamps "cff87e28-141c-4f65-af83-538e1d3006ca")
 			(units
 				(unit
 					(name "A")
@@ -6695,17 +7553,21 @@
 			(ref "J16")
 			(value "DRONECAN_4P")
 			(footprint "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal")
+			(description "Pixhawk DroneCAN 4-Pin Connector")
 			(fields
 				(field
 					(name "MPN") "SM04B-GHS-TB")
+				(field
+					(name "Manufacturer") "JST")
+				(field
+					(name "Spec") "JST-GH 1.25mm 4P")
 				(field
 					(name "Footprint") "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Pixhawk DroneCAN 4-Pin Connector")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6717,6 +7579,14 @@
 				(value "SM04B-GHS-TB")
 			)
 			(property
+				(name "Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "Spec")
+				(value "JST-GH 1.25mm 4P")
+			)
+			(property
 				(name "Sheetname")
 				(value "05. DroneCAN, GPS & UARTs")
 			)
@@ -6726,9 +7596,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "b014574f-d07c-47c9-b617-89b7444349fd")
+			(tstamps "03e905d0-934b-4975-89b2-7a5b53fc3108")
 			(units
 				(unit
 					(name "A")
@@ -6753,17 +7623,21 @@
 			(ref "JP1")
 			(value "TERM_120R")
 			(footprint "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm")
+			(description "Selectable 120R Termination Jumper")
 			(fields
 				(field
 					(name "MPN") "SJ_2P_OPEN")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "2P Solder Jumper")
 				(field
 					(name "Footprint") "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Selectable 120R Termination Jumper")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6775,6 +7649,14 @@
 				(value "SJ_2P_OPEN")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "2P Solder Jumper")
+			)
+			(property
 				(name "Sheetname")
 				(value "05. DroneCAN, GPS & UARTs")
 			)
@@ -6784,9 +7666,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "030316b3-29d5-4c8d-bbf2-cd4b68c4e7cf")
+			(tstamps "8d4d679c-0c21-48ca-919d-cfefc15d16a3")
 			(units
 				(unit
 					(name "A")
@@ -6805,17 +7687,21 @@
 			(ref "L4")
 			(value "51uH_CMC_DNP")
 			(footprint "Inductor_SMD:L_CommonMode_Wuerth_WE-SL2")
+			(description "Optional CAN Common-Mode Choke")
 			(fields
 				(field
 					(name "MPN") "ACT45B-510-2P")
+				(field
+					(name "Manufacturer") "TDK")
+				(field
+					(name "Spec") "CAN CMC [OPT]")
 				(field
 					(name "Footprint") "Inductor_SMD:L_CommonMode_Wuerth_WE-SL2")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Optional CAN Common-Mode Choke")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6825,6 +7711,14 @@
 			(property
 				(name "MPN")
 				(value "ACT45B-510-2P")
+			)
+			(property
+				(name "Manufacturer")
+				(value "TDK")
+			)
+			(property
+				(name "Spec")
+				(value "CAN CMC [OPT]")
 			)
 			(property
 				(name "Sheetname")
@@ -6839,9 +7733,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "0d3a5e02-28c9-43b2-a2d4-1e11b801053c")
+			(tstamps "409bd375-1284-4d81-ba67-a5372e79dc0d")
 			(units
 				(unit
 					(name "A")
@@ -6866,17 +7760,19 @@
 			(ref "R12")
 			(value "4.7k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "I2C1 Pull-Up")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-074K7L")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "I2C1 Pull-Up")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6888,6 +7784,10 @@
 				(value "RC0402FR-074K7L")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "05. DroneCAN, GPS & UARTs")
 			)
@@ -6897,9 +7797,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "b6f1c764-eaa1-4074-a07b-d55761003fe8")
+			(tstamps "19265d41-c361-47b9-8aa4-e37af6223160")
 			(units
 				(unit
 					(name "A")
@@ -6918,17 +7818,19 @@
 			(ref "R13")
 			(value "4.7k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "I2C1 Pull-Up")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-074K7L")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "I2C1 Pull-Up")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6940,6 +7842,10 @@
 				(value "RC0402FR-074K7L")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "05. DroneCAN, GPS & UARTs")
 			)
@@ -6949,9 +7855,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "680145f8-a5ef-4644-82b8-07400665ee2c")
+			(tstamps "fa0da158-c9f0-4cbd-b93b-becc2ed8494c")
 			(units
 				(unit
 					(name "A")
@@ -6970,17 +7876,19 @@
 			(ref "R16")
 			(value "10k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "MCP2562FD STBY Normal Mode PD")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0710KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "MCP2562FD STBY Normal Mode PD")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -6992,6 +7900,10 @@
 				(value "RC0402FR-0710KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "05. DroneCAN, GPS & UARTs")
 			)
@@ -7001,9 +7913,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "00c1db64-eb8c-4bcb-a055-823d097701c8")
+			(tstamps "4466bf59-0102-450d-bde9-8c42f657674e")
 			(units
 				(unit
 					(name "A")
@@ -7022,17 +7934,19 @@
 			(ref "R38")
 			(value "120R")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "CAN 120R Termination")
 			(fields
 				(field
 					(name "MPN") "RC0603FR-07120RL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "CAN 120R Termination")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7044,6 +7958,10 @@
 				(value "RC0603FR-07120RL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "05. DroneCAN, GPS & UARTs")
 			)
@@ -7053,9 +7971,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "51f8d258-e838-42f4-9295-3bde56ef1d60")
+			(tstamps "9c117c22-ec18-40ed-8bee-759060bab47b")
 			(units
 				(unit
 					(name "A")
@@ -7074,17 +7992,21 @@
 			(ref "TP7")
 			(value "TP_CANH")
 			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(description "CANH Test Point")
 			(fields
 				(field
 					(name "MPN") "TP_1MM")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "1.0mm Test Point")
 				(field
 					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "CANH Test Point")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7094,6 +8016,14 @@
 			(property
 				(name "MPN")
 				(value "TP_1MM")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "1.0mm Test Point")
 			)
 			(property
 				(name "Sheetname")
@@ -7108,9 +8038,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "b566ea42-4898-416e-bd2b-50d895197a06")
+			(tstamps "59314018-b6a7-48de-803a-d15814bb849c")
 			(units
 				(unit
 					(name "A")
@@ -7126,17 +8056,21 @@
 			(ref "TP8")
 			(value "TP_CANL")
 			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(description "CANL Test Point")
 			(fields
 				(field
 					(name "MPN") "TP_1MM")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "1.0mm Test Point")
 				(field
 					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "CANL Test Point")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7146,6 +8080,14 @@
 			(property
 				(name "MPN")
 				(value "TP_1MM")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "1.0mm Test Point")
 			)
 			(property
 				(name "Sheetname")
@@ -7160,9 +8102,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "7c8ab633-1c15-4bf1-a4a9-9907fc9dbbcc")
+			(tstamps "d6df4112-9442-47e1-859c-dacf46f32066")
 			(units
 				(unit
 					(name "A")
@@ -7179,16 +8121,20 @@
 			(value "MCP2562FD-E/SN")
 			(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
 			(datasheet "https://www.lioncircuits.com/parts/MCP2562FD-E%2FSN")
+			(description "8 Mbps CAN FD / Classical CAN Transceiver")
 			(fields
 				(field
 					(name "MPN") "MCP2562FD-E/SN")
+				(field
+					(name "Manufacturer") "Microchip")
+				(field
+					(name "Spec") "8Mbps CAN FD / DroneCAN")
 				(field
 					(name "Footprint") "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
 				(field
 					(name "Datasheet") "https://www.lioncircuits.com/parts/MCP2562FD-E%2FSN")
 				(field
-					(name "Description")
-				)
+					(name "Description") "8 Mbps CAN FD / Classical CAN Transceiver")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7200,6 +8146,14 @@
 				(value "MCP2562FD-E/SN")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Microchip")
+			)
+			(property
+				(name "Spec")
+				(value "8Mbps CAN FD / DroneCAN")
+			)
+			(property
 				(name "Sheetname")
 				(value "05. DroneCAN, GPS & UARTs")
 			)
@@ -7209,9 +8163,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
+				(tstamps "/a2f7c6d8-97be-44b3-8b6f-bc8f9cd9ecc3/")
 			)
-			(tstamps "15bace7e-9018-4518-8482-ce9591f0bd42")
+			(tstamps "8e7be8ba-1436-4045-b0d7-779ea1c90aa3")
 			(units
 				(unit
 					(name "A")
@@ -7248,17 +8202,21 @@
 			(ref "J4")
 			(value "BUZZER_5V")
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+			(description "Active 5V Buzzer Pads")
 			(fields
 				(field
 					(name "MPN") "PADS_1x02")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "2.54mm 2P Pads")
 				(field
 					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Active 5V Buzzer Pads")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7270,6 +8228,14 @@
 				(value "PADS_1x02")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "2.54mm 2P Pads")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -7279,9 +8245,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "ef461854-8199-4421-85d2-e121bd71e585")
+			(tstamps "008433dd-ffae-4fbf-80b7-f4075414b10f")
 			(units
 				(unit
 					(name "A")
@@ -7300,17 +8266,21 @@
 			(ref "J5")
 			(value "4IN1_ESC_8P")
 			(footprint "Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal")
+			(description "4-in-1 ESC 8-Pin Connector")
 			(fields
 				(field
 					(name "MPN") "SM08B-SRSS-TB")
+				(field
+					(name "Manufacturer") "JST")
+				(field
+					(name "Spec") "JST-SH 1.0mm 8P")
 				(field
 					(name "Footprint") "Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "4-in-1 ESC 8-Pin Connector")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7322,6 +8292,14 @@
 				(value "SM08B-SRSS-TB")
 			)
 			(property
+				(name "Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "Spec")
+				(value "JST-SH 1.0mm 8P")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -7331,9 +8309,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "98fb7985-2da7-4dc7-8d0c-7f1724468b79")
+			(tstamps "4b6ab35b-9ba3-4b5c-acfb-e87b94ea504f")
 			(units
 				(unit
 					(name "A")
@@ -7370,17 +8348,21 @@
 			(ref "J6")
 			(value "AUX_M5_M8")
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
+			(description "Aux Motor Outputs M5-M8")
 			(fields
 				(field
 					(name "MPN") "PADS_1x04")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "2.54mm 4P Pads")
 				(field
 					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Aux Motor Outputs M5-M8")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7392,6 +8374,14 @@
 				(value "PADS_1x04")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "2.54mm 4P Pads")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -7401,9 +8391,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "ba9d402e-7301-48ca-876a-43fd6c9aa327")
+			(tstamps "c88442ef-df14-442b-858a-05ee773699d2")
 			(units
 				(unit
 					(name "A")
@@ -7428,17 +8418,21 @@
 			(ref "J19")
 			(value "WS2812B_LED")
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+			(description "WS2812B Addressable LED Pads")
 			(fields
 				(field
 					(name "MPN") "PADS_1x03")
+				(field
+					(name "Manufacturer") "Custom")
+				(field
+					(name "Spec") "2.54mm 3P Pads")
 				(field
 					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "WS2812B Addressable LED Pads")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7450,6 +8444,14 @@
 				(value "PADS_1x03")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Custom")
+			)
+			(property
+				(name "Spec")
+				(value "2.54mm 3P Pads")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -7459,9 +8461,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "364459c5-f8fa-403d-8989-b588b0db2ef9")
+			(tstamps "ea0b74ed-7cfd-4a55-af2a-addc3e15cefb")
 			(units
 				(unit
 					(name "A")
@@ -7483,17 +8485,19 @@
 			(ref "LD1")
 			(value "LED_0603")
 			(footprint "LED_SMD:LED_0603_1608Metric")
+			(description "Status LED")
 			(fields
 				(field
 					(name "MPN") "LTST-C190GKT")
+				(field
+					(name "Manufacturer") "Lite-On")
 				(field
 					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Status LED")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7505,6 +8509,10 @@
 				(value "LTST-C190GKT")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Lite-On")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -7514,9 +8522,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "69173557-fb98-41f3-9292-1cd9f8242057")
+			(tstamps "ff41a48e-7c5a-4ddb-b048-d0847d4db310")
 			(units
 				(unit
 					(name "A")
@@ -7535,17 +8543,19 @@
 			(ref "LD2")
 			(value "LED_0603")
 			(footprint "LED_SMD:LED_0603_1608Metric")
+			(description "Status LED")
 			(fields
 				(field
 					(name "MPN") "LTST-C190GKT")
+				(field
+					(name "Manufacturer") "Lite-On")
 				(field
 					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Status LED")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7557,6 +8567,10 @@
 				(value "LTST-C190GKT")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Lite-On")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -7566,9 +8580,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "f6fe7794-bcf0-472b-b366-03187ea8bb47")
+			(tstamps "c6cfbee8-3fbb-42ee-86b4-17dcc882139a")
 			(units
 				(unit
 					(name "A")
@@ -7587,17 +8601,19 @@
 			(ref "LD3")
 			(value "LED_0603")
 			(footprint "LED_SMD:LED_0603_1608Metric")
+			(description "Status LED")
 			(fields
 				(field
 					(name "MPN") "LTST-C190GKT")
+				(field
+					(name "Manufacturer") "Lite-On")
 				(field
 					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Status LED")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7609,6 +8625,10 @@
 				(value "LTST-C190GKT")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Lite-On")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -7618,9 +8638,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "595de97b-9a83-436e-9fd4-a307e1950462")
+			(tstamps "2152ce13-86ed-4c79-912f-a5e18816ff31")
 			(units
 				(unit
 					(name "A")
@@ -7639,17 +8659,19 @@
 			(ref "Q1")
 			(value "2N7002")
 			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(description "Buzzer Low-Side NMOS")
 			(fields
 				(field
 					(name "MPN") "2N7002")
+				(field
+					(name "Manufacturer") "onsemi")
 				(field
 					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Buzzer Low-Side NMOS")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7661,6 +8683,10 @@
 				(value "2N7002")
 			)
 			(property
+				(name "Manufacturer")
+				(value "onsemi")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -7670,9 +8696,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "df3a5853-6e83-4a49-8430-046117a244d2")
+			(tstamps "4954ecc0-8a31-41d3-9baf-35535bdf6926")
 			(units
 				(unit
 					(name "A")
@@ -7694,17 +8720,19 @@
 			(ref "R17")
 			(value "1k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Buzzer Gate R")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-071KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "Buzzer Gate R")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7716,6 +8744,10 @@
 				(value "RC0402FR-071KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -7725,9 +8757,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "d361c7a2-fdbc-4486-845a-e67aa010e9fb")
+			(tstamps "073ce334-ed6c-40e8-8a3d-3993558e4b93")
 			(units
 				(unit
 					(name "A")
@@ -7746,17 +8778,19 @@
 			(ref "R18")
 			(value "1k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "LED Current Limit")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-071KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LED Current Limit")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7768,6 +8802,10 @@
 				(value "RC0402FR-071KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -7777,9 +8815,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "8d0b5286-1b0b-4de5-9e0f-17a6b68d7104")
+			(tstamps "27b70e64-5686-4c04-846c-85f2a97e8e86")
 			(units
 				(unit
 					(name "A")
@@ -7798,17 +8836,19 @@
 			(ref "R19")
 			(value "1k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "LED Current Limit")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-071KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LED Current Limit")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7820,6 +8860,10 @@
 				(value "RC0402FR-071KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -7829,9 +8873,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "116acae8-7ad8-4c0b-8f4f-eb22153556a6")
+			(tstamps "7c2dbc24-4a0d-4bba-82c1-c2ba3f735d09")
 			(units
 				(unit
 					(name "A")
@@ -7850,17 +8894,19 @@
 			(ref "R20")
 			(value "1k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "LED Current Limit")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-071KL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "LED Current Limit")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7872,6 +8918,10 @@
 				(value "RC0402FR-071KL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -7881,9 +8931,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "eb568e42-6fd5-412a-8fa7-aa8fd96354ae")
+			(tstamps "490d8d0a-5e88-4657-8c27-5a976d7d0058")
 			(units
 				(unit
 					(name "A")
@@ -7902,17 +8952,19 @@
 			(ref "R26")
 			(value "33R")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "DShot Series Damping")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0733RL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "DShot Series Damping")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7924,6 +8976,10 @@
 				(value "RC0402FR-0733RL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -7933,9 +8989,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "c732fc40-90bd-4645-9bc8-b454cefa724c")
+			(tstamps "86aab251-9b2c-4875-82c3-ddb903b08f74")
 			(units
 				(unit
 					(name "A")
@@ -7954,17 +9010,19 @@
 			(ref "R27")
 			(value "33R")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "DShot Series Damping")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0733RL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "DShot Series Damping")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -7976,6 +9034,10 @@
 				(value "RC0402FR-0733RL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -7985,9 +9047,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "8b76476f-83e5-4201-99e1-812491c70a56")
+			(tstamps "a3f48311-66ea-4022-a4ec-23680570a34e")
 			(units
 				(unit
 					(name "A")
@@ -8006,17 +9068,19 @@
 			(ref "R28")
 			(value "33R")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "DShot Series Damping")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0733RL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "DShot Series Damping")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -8028,6 +9092,10 @@
 				(value "RC0402FR-0733RL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -8037,9 +9105,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "9df803d7-0aad-4bc6-acc8-e3853a17ca7b")
+			(tstamps "0606a16a-95fe-47d4-a370-b56b940e2302")
 			(units
 				(unit
 					(name "A")
@@ -8058,17 +9126,19 @@
 			(ref "R29")
 			(value "33R")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "DShot Series Damping")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0733RL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "DShot Series Damping")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -8080,6 +9150,10 @@
 				(value "RC0402FR-0733RL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -8089,9 +9163,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "398b769c-7c5b-44bb-9c78-190281724e80")
+			(tstamps "f5a97057-96c0-48b7-a2dd-faac5d2b5e56")
 			(units
 				(unit
 					(name "A")
@@ -8110,17 +9184,19 @@
 			(ref "R30")
 			(value "33R")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "DShot Series Damping")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0733RL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "DShot Series Damping")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -8132,6 +9208,10 @@
 				(value "RC0402FR-0733RL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -8141,9 +9221,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "f4f78dbd-8ec4-4a09-9bb8-0053a9e0a0e2")
+			(tstamps "c46de728-24ae-49fd-88da-f3eaac5a2b93")
 			(units
 				(unit
 					(name "A")
@@ -8162,17 +9242,19 @@
 			(ref "R31")
 			(value "33R")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "DShot Series Damping")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0733RL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "DShot Series Damping")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -8184,6 +9266,10 @@
 				(value "RC0402FR-0733RL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -8193,9 +9279,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "f58f3cfa-4d02-43b8-a525-1d3d70f4dc2f")
+			(tstamps "38678485-febc-4b88-93a2-5527cfd7e67b")
 			(units
 				(unit
 					(name "A")
@@ -8214,17 +9300,19 @@
 			(ref "R32")
 			(value "33R")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "DShot Series Damping")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0733RL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "DShot Series Damping")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -8236,6 +9324,10 @@
 				(value "RC0402FR-0733RL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -8245,9 +9337,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "f1af5e33-9e5f-489b-b083-aa42e18d7630")
+			(tstamps "7f2d5e1b-bf90-47e7-acfc-8d580f4f60f4")
 			(units
 				(unit
 					(name "A")
@@ -8266,17 +9358,19 @@
 			(ref "R33")
 			(value "33R")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "DShot Series Damping")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-0733RL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "DShot Series Damping")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -8288,6 +9382,10 @@
 				(value "RC0402FR-0733RL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -8297,9 +9395,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "2a01a4f2-bdc6-4095-99a2-f1f44c6ab565")
+			(tstamps "3f4d67b5-e138-4952-9f1c-fb4c10847cbc")
 			(units
 				(unit
 					(name "A")
@@ -8318,17 +9416,19 @@
 			(ref "R39")
 			(value "330R")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "WS2812B Series R")
 			(fields
 				(field
 					(name "MPN") "RC0402FR-07330RL")
+				(field
+					(name "Manufacturer") "Yageo")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description")
-				)
+					(name "Description") "WS2812B Series R")
 			)
 			(libsource
 				(lib "DRONE_FC_Rev6")
@@ -8340,6 +9440,10 @@
 				(value "RC0402FR-07330RL")
 			)
 			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
 				(name "Sheetname")
 				(value "06. ESC, Motors, Buzzer & LEDs")
 			)
@@ -8349,9 +9453,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
+				(tstamps "/8136aeed-e2c1-49c4-aec9-b6e34af5be7d/")
 			)
-			(tstamps "703e55e2-5df2-4bcb-8191-331be586b523")
+			(tstamps "3f87ce6d-1375-417f-b7e9-1e9cc9355944")
 			(units
 				(unit
 					(name "A")

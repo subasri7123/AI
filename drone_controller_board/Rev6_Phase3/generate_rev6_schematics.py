@@ -118,6 +118,7 @@ def make_ic_symbol(name, ref_prefix, left_pins, right_pins, top_pins=None, botto
         "half_w": half_w, "half_h": half_h,
         "left_pins": left_pins, "right_pins": right_pins,
         "top_pins": top_pins, "bottom_pins": bottom_pins,
+        "sub_label": sub_label,
     }
 
     return f"""  (symbol "{name}" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
@@ -405,12 +406,12 @@ CONN_SPECS = [
     ("CONN_JP_2P", [("1", "1", "passive"), ("2", "2", "passive")], "comm", "2P Solder Jumper"),
 ]
 for cname, cpins, ccat, csub in CONN_SPECS:
-    sym_blocks.append(make_ic_symbol(cname, "J", [], cpins, cat=ccat, min_w=27.94 if len(cpins) > 2 else 22.86))
+    sym_blocks.append(make_ic_symbol(cname, "J", [], cpins, cat=ccat, min_w=27.94 if len(cpins) > 2 else 22.86, sub_label=csub))
 
 sym_blocks.append(make_ic_symbol("USB_C_16P", "J", [],
     [("A4", "VBUS (+5V)", "power_out"), ("A6", "DP1", "bidirectional"), ("A7", "DN1", "bidirectional"),
      ("A5", "CC1", "bidirectional"), ("B5", "CC2", "bidirectional"), ("A1", "GND", "power_in"), ("S1", "SHIELD", "passive")],
-    cat="comm", min_w=22.86))
+    cat="comm", min_w=22.86, sub_label="USB4105 16P"))
 
 with open(os.path.join(LIB_DIR, "DRONE_FC_Rev6.kicad_sym"), "w") as f:
     f.write('(kicad_symbol_lib (version 20241209) (generator "DRONE_FC_Rev6_GA")\n')
@@ -537,11 +538,18 @@ class SheetBuilder:
             ref_just = " (justify right)"
             val_pos = f"(at {x + hw + 1.27:.2f} {y + hh + 1.27:.2f} 0)"
             val_just = " (justify left)"
+            spec_pos = f"(at {x + hw + 1.27:.2f} {y + hh + 3.81:.2f} 0)"
+            spec_just = " (justify left)"
         else:
             ref_pos = f"(at {x:.2f} {y - hh - 2.03:.2f} 0)"
             ref_just = ""
             val_pos = f"(at {x:.2f} {y + hh + 2.29:.2f} 0)"
             val_just = ""
+            spec_pos = f"(at {x:.2f} {y + hh + 4.83:.2f} 0)"
+            spec_just = ""
+        spec_line = ""
+        if sym.get("sub_label"):
+            spec_line = f'\n    (property "Spec" "{sym["sub_label"]}" {spec_pos} (effects (font (size 1.016 1.016) italic){spec_just}))'
         pin_lines = "\n".join([f'    (pin "{p}" (uuid "{uid()}"))' for p in sym["pins"]])
         self.elements.append(f"""  (symbol (lib_id "DRONE_FC_Rev6:{lib_sym}") (at {x:.2f} {y:.2f} {angle}) (unit 1)
     (exclude_from_sim no) (in_bom {'yes' if in_bom else 'no'}) (on_board yes) (dnp {'yes' if dnp else 'no'})
@@ -551,6 +559,8 @@ class SheetBuilder:
     (property "Footprint" "{fp}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "{lc_url}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
     (property "MPN" "{mpn}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Manufacturer" "{mfg}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Description" "{desc}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide)){spec_line}
 {pin_lines}
   )""")
         if in_bom:
