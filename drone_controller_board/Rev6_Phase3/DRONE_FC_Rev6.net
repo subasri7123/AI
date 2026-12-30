@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/antigravity/subasri7123/AI/drone_controller_board/Rev6_Phase3/DRONE_FC_Rev6.kicad_sch")
-		(date "2026-12-30T11:14:56")
+		(date "2026-12-30T11:33:45")
 		(tool "Eeschema 10.0.9-10.0.9~ubuntu24.04.1")
 		(sheet
 			(number "1")
@@ -10,7 +10,7 @@
 			(tstamps "/")
 			(title_block
 				(title "DRONE_FC Rev 6.0 — 00. Main System Architecture")
-				(company "GRAPHITE AURORA — DRONE_FC Aerospace Engineering")
+				(company "DRONE_FC Aerospace Engineering")
 				(rev "6.0")
 				(date "2026-12-30")
 				(source "DRONE_FC_Rev6.kicad_sch")
@@ -55,10 +55,10 @@
 		(sheet
 			(number "2")
 			(name "/01. Power Management (2S-6S)/")
-			(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+			(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			(title_block
 				(title "DRONE_FC Rev 6.0 — 01. Power Management (2S-6S)")
-				(company "GRAPHITE AURORA — DRONE_FC Aerospace Engineering")
+				(company "DRONE_FC Aerospace Engineering")
 				(rev "6.0")
 				(date "2026-12-30")
 				(source "01_Power_Management.kicad_sch")
@@ -103,10 +103,10 @@
 		(sheet
 			(number "3")
 			(name "/07. ADC, Test Points & Spare GPIO/")
-			(tstamps "/cd5408eb-078e-40f5-b911-d2813caf791b/")
+			(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
 			(title_block
 				(title "DRONE_FC Rev 6.0 — 07. ADC, Test Points & Spare GPIO")
-				(company "GRAPHITE AURORA — DRONE_FC Aerospace Engineering")
+				(company "DRONE_FC Aerospace Engineering")
 				(rev "6.0")
 				(date "2026-12-30")
 				(source "07_Monitoring_Testing.kicad_sch")
@@ -151,10 +151,10 @@
 		(sheet
 			(number "4")
 			(name "/02. MCU, Clock, USB-C & SWD/")
-			(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+			(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			(title_block
 				(title "DRONE_FC Rev 6.0 — 02. MCU, Clock, USB-C & SWD")
-				(company "GRAPHITE AURORA — DRONE_FC Aerospace Engineering")
+				(company "DRONE_FC Aerospace Engineering")
 				(rev "6.0")
 				(date "2026-12-30")
 				(source "02_MCU_Clock_Debug.kicad_sch")
@@ -199,10 +199,10 @@
 		(sheet
 			(number "5")
 			(name "/03. Dual IMUs, Baro & Flash/")
-			(tstamps "/9353d669-f5cc-48cb-8d2e-3b4cd207f0a2/")
+			(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
 			(title_block
 				(title "DRONE_FC Rev 6.0 — 03. Dual IMUs, Baro & Flash")
-				(company "GRAPHITE AURORA — DRONE_FC Aerospace Engineering")
+				(company "DRONE_FC Aerospace Engineering")
 				(rev "6.0")
 				(date "2026-12-30")
 				(source "03_Sensors_Blackbox.kicad_sch")
@@ -247,10 +247,10 @@
 		(sheet
 			(number "6")
 			(name "/04. Video, OSD & VTX Power/")
-			(tstamps "/eb8531b4-1eee-4b16-ac0c-4e74da9149c0/")
+			(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
 			(title_block
 				(title "DRONE_FC Rev 6.0 — 04. Video, OSD & VTX Power")
-				(company "GRAPHITE AURORA — DRONE_FC Aerospace Engineering")
+				(company "DRONE_FC Aerospace Engineering")
 				(rev "6.0")
 				(date "2026-12-30")
 				(source "04_Video_OSD_VTX.kicad_sch")
@@ -295,10 +295,10 @@
 		(sheet
 			(number "7")
 			(name "/05. DroneCAN, GPS & UARTs/")
-			(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+			(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			(title_block
 				(title "DRONE_FC Rev 6.0 — 05. DroneCAN, GPS & UARTs")
-				(company "GRAPHITE AURORA — DRONE_FC Aerospace Engineering")
+				(company "DRONE_FC Aerospace Engineering")
 				(rev "6.0")
 				(date "2026-12-30")
 				(source "05_Communication.kicad_sch")
@@ -343,10 +343,10 @@
 		(sheet
 			(number "8")
 			(name "/06. ESC, Motors, Buzzer & LEDs/")
-			(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+			(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			(title_block
 				(title "DRONE_FC Rev 6.0 — 06. ESC, Motors, Buzzer & LEDs")
-				(company "GRAPHITE AURORA — DRONE_FC Aerospace Engineering")
+				(company "DRONE_FC Aerospace Engineering")
 				(rev "6.0")
 				(date "2026-12-30")
 				(source "06_Motors_Aux_IO.kicad_sch")
@@ -425,9 +425,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "bb0bd80b-bddd-4624-b9cd-bd39e11293c6")
+			(tstamps "db4233e8-625d-4223-aeb1-4d9fefe1c89d")
 			(units
 				(unit
 					(name "A")
@@ -477,9 +477,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "33feb94a-51f2-4ff6-82ce-952a0b868022")
+			(tstamps "486c4441-7538-4cfc-8bd4-2e2f6677e13d")
 			(units
 				(unit
 					(name "A")
@@ -529,9 +529,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "3b0a3814-5a1b-4d01-adcc-edb23bd15320")
+			(tstamps "effc0f6d-250a-4ccb-932f-ab802d4b793d")
 			(units
 				(unit
 					(name "A")
@@ -581,9 +581,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "0fe958ed-4223-4888-9110-baecb6dd6983")
+			(tstamps "0c2003bb-2236-4e8e-bd75-1e6288ce6788")
 			(units
 				(unit
 					(name "A")
@@ -633,9 +633,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "1ac09277-b8a1-4f94-88ba-abc9002ad98c")
+			(tstamps "5cf1a002-0fdb-4340-92dc-dcebfd8dac5a")
 			(units
 				(unit
 					(name "A")
@@ -685,9 +685,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "080cc698-189b-45ab-983d-d569f88fe922")
+			(tstamps "7815f4ae-d5b0-4ac2-9a46-256a8cfa0e2a")
 			(units
 				(unit
 					(name "A")
@@ -737,9 +737,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "27475dcf-54ce-4c78-a933-5f9f019c5555")
+			(tstamps "61e03950-22ed-4642-9f33-e0e313df35e6")
 			(units
 				(unit
 					(name "A")
@@ -789,9 +789,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "0c722002-4f52-49de-9654-b4484cbadc2b")
+			(tstamps "93ece378-877d-4dac-8133-83707dd8e099")
 			(units
 				(unit
 					(name "A")
@@ -841,9 +841,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "36649834-395a-4280-9ebf-3626e6011e21")
+			(tstamps "19ef6120-4b15-4460-b328-3f7084860f66")
 			(units
 				(unit
 					(name "A")
@@ -893,9 +893,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "e6d99957-8a40-4a4c-a98a-b52a320a1733")
+			(tstamps "5fcf48cb-db53-486f-8240-acdf270459a6")
 			(units
 				(unit
 					(name "A")
@@ -945,9 +945,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "73e229e1-a389-47b1-9550-414a7895405b")
+			(tstamps "196e6877-a28c-4659-aa6f-8262ff841f3e")
 			(units
 				(unit
 					(name "A")
@@ -997,9 +997,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "5fc1d682-9da5-42bb-af10-e80cadb79e79")
+			(tstamps "8957f2a1-f5c9-4fab-abb0-ddf9519c4c49")
 			(units
 				(unit
 					(name "A")
@@ -1049,9 +1049,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "b5437532-bf99-45ab-9f53-2bd2bda2a5f2")
+			(tstamps "f1c54991-fdff-4343-aed0-54ffbbc33717")
 			(units
 				(unit
 					(name "A")
@@ -1101,9 +1101,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "c8a47f4d-6efe-4e9e-83e5-72587357a46e")
+			(tstamps "f2447a7d-d25c-4061-8d66-963b1f662544")
 			(units
 				(unit
 					(name "A")
@@ -1153,9 +1153,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "f1a070f1-2b63-416e-9215-e82fb19eb0e7")
+			(tstamps "e72b9146-562a-4764-8abb-7eb684b7da51")
 			(units
 				(unit
 					(name "A")
@@ -1205,9 +1205,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "303507ec-c4e4-4432-a82c-0da1d498d623")
+			(tstamps "f8cc5202-7969-42ea-a76e-8860f7c45d2a")
 			(units
 				(unit
 					(name "A")
@@ -1257,9 +1257,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "d415aa30-4fe0-4512-a8aa-dc0a7211b35c")
+			(tstamps "e477acad-b6b2-4579-8792-bec95e041646")
 			(units
 				(unit
 					(name "A")
@@ -1309,9 +1309,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "18f33691-cf5a-4c0d-9bb1-12ee4a0ea7f2")
+			(tstamps "725c5d04-620b-4030-9195-56ebd4a57ec2")
 			(units
 				(unit
 					(name "A")
@@ -1361,9 +1361,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "0ab179be-0cca-4191-9148-ee4deb02ab74")
+			(tstamps "228223f7-78c4-4f7e-9afb-9927470d3c26")
 			(units
 				(unit
 					(name "A")
@@ -1413,9 +1413,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "459ff0b1-3d6c-409c-8315-204dd1351b60")
+			(tstamps "bb587177-1eb4-453d-b523-526837c8b482")
 			(units
 				(unit
 					(name "A")
@@ -1465,9 +1465,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "8b967134-30dd-4832-ae13-1acdb72bf589")
+			(tstamps "d39442d6-1e0e-4b5f-8a6f-96b6cd2075e3")
 			(units
 				(unit
 					(name "A")
@@ -1535,9 +1535,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "7e5baf1b-4aee-4a5f-899b-48169ac0f78a")
+			(tstamps "03fecd4f-7ad9-4158-9a9a-1cfff8bdbbb7")
 			(units
 				(unit
 					(name "A")
@@ -1605,9 +1605,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "81950a37-0db1-421f-9959-e3fa28a64242")
+			(tstamps "406b989f-e857-451c-8f9d-5525c3028797")
 			(units
 				(unit
 					(name "A")
@@ -1675,9 +1675,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "d8a8ae7e-0c1a-43b1-8c42-1b18363e0e8d")
+			(tstamps "9153ca13-294a-478b-8ef0-627b7dc7dcd7")
 			(units
 				(unit
 					(name "A")
@@ -1745,9 +1745,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "c6cf2cd6-3cc5-4fad-bc92-6953d431495a")
+			(tstamps "faba932d-6ef6-4320-a2ac-f983720088fc")
 			(units
 				(unit
 					(name "A")
@@ -1800,9 +1800,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "4fab33ee-7d98-4cc9-9fdc-654f080c1282")
+			(tstamps "fc5b24d0-ef19-4026-9485-5254ac188830")
 			(units
 				(unit
 					(name "A")
@@ -1852,9 +1852,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "49936e97-1cb6-4742-b46d-208e0b2290a0")
+			(tstamps "0aa3074d-c2aa-4812-93be-e40485faa9f7")
 			(units
 				(unit
 					(name "A")
@@ -1904,9 +1904,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "1c0f5aa2-02fb-4c10-87c8-6efd0196ffb6")
+			(tstamps "2bc492d1-f6dd-4320-8c06-d23e6b0cd3b1")
 			(units
 				(unit
 					(name "A")
@@ -1956,9 +1956,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "7bc65f48-1c3c-4dab-96d8-cca1c99c6a7c")
+			(tstamps "f3901b1c-f4d2-44ac-aa3f-4acc52b655df")
 			(units
 				(unit
 					(name "A")
@@ -2008,9 +2008,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "c0d58dcc-592e-464a-a34a-279305b78d58")
+			(tstamps "a855525d-5574-4c16-a75a-646acd19a499")
 			(units
 				(unit
 					(name "A")
@@ -2060,9 +2060,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "2080cc91-1012-41f4-8409-c50191addcab")
+			(tstamps "d3c3111a-12a4-4ca7-9dd0-c951a6d6b865")
 			(units
 				(unit
 					(name "A")
@@ -2112,9 +2112,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "7d80962b-c77c-475d-b986-4b2ce0b043d8")
+			(tstamps "e906bfa9-399e-4cf2-9560-d0cb6420dccd")
 			(units
 				(unit
 					(name "A")
@@ -2164,9 +2164,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "bb0a22d7-3751-49f0-9b7f-ae1cac741109")
+			(tstamps "67fd00b5-9d84-4dfd-856a-f07be22a0448")
 			(units
 				(unit
 					(name "A")
@@ -2216,9 +2216,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "8b7f71d6-7a71-49b9-9422-edede22442ee")
+			(tstamps "e2ddcd5a-281a-48d7-b20c-1983390b4fe5")
 			(units
 				(unit
 					(name "A")
@@ -2268,9 +2268,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "a4b16598-c553-43c1-aebc-452ad4bb633e")
+			(tstamps "547d29ab-4775-4db1-bc7f-8b6ced64232c")
 			(units
 				(unit
 					(name "A")
@@ -2320,9 +2320,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "3a80e513-6496-4786-86f9-77d30ec0c4da")
+			(tstamps "611e6fb5-09a9-4adb-bccd-178a6e4e8c87")
 			(units
 				(unit
 					(name "A")
@@ -2408,9 +2408,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "5fe1c0d7-89dd-4354-8996-2821c48ab5e3")
+			(tstamps "0eba54e6-3a70-44ec-afee-5f8ec0e29250")
 			(units
 				(unit
 					(name "A")
@@ -2538,9 +2538,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "98ce43ad-4e68-4d85-87ef-d28e4c25a347")
+			(tstamps "678aaa8e-c43c-4b78-ab94-852a25daecc0")
 			(units
 				(unit
 					(name "A")
@@ -2599,9 +2599,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "f443c32e-35ff-4b3a-b018-2f0f6f5cef78")
+			(tstamps "0c53f93f-6755-4e5a-a0c9-27b366f93978")
 			(units
 				(unit
 					(name "A")
@@ -2660,9 +2660,9 @@
 			)
 			(sheetpath
 				(names "/01. Power Management (2S-6S)/")
-				(tstamps "/8483e30d-5c68-4bf3-a481-0626a95ca26b/")
+				(tstamps "/030794ce-99f2-4a05-a7c8-168f3f1588fb/")
 			)
-			(tstamps "21080c65-d280-46fd-b18e-bfbe2f43d76f")
+			(tstamps "140af6af-2f9e-459d-8c60-97cc0eb3a7f1")
 			(units
 				(unit
 					(name "A")
@@ -2721,9 +2721,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cd5408eb-078e-40f5-b911-d2813caf791b/")
+				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
 			)
-			(tstamps "d3fc7900-dbc5-4577-97a7-a3ea87d71b9b")
+			(tstamps "75b50f07-1da6-4836-9d4f-7c6d5cf54b5b")
 			(units
 				(unit
 					(name "A")
@@ -2773,9 +2773,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cd5408eb-078e-40f5-b911-d2813caf791b/")
+				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
 			)
-			(tstamps "5f803e79-8320-4c03-92d4-43aa36f7bf41")
+			(tstamps "22b9626b-f306-4243-bf5b-a7bae89969a9")
 			(units
 				(unit
 					(name "A")
@@ -2825,9 +2825,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cd5408eb-078e-40f5-b911-d2813caf791b/")
+				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
 			)
-			(tstamps "fd3df4d6-0f27-45ba-8319-053e13ecc143")
+			(tstamps "96ed2300-6dae-4fe2-914e-03f2c7ab0119")
 			(units
 				(unit
 					(name "A")
@@ -2877,9 +2877,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cd5408eb-078e-40f5-b911-d2813caf791b/")
+				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
 			)
-			(tstamps "d3eb7ae1-4b1d-4861-8af3-01204e56241d")
+			(tstamps "73821eac-4142-45ad-985b-e5bceeb4d744")
 			(units
 				(unit
 					(name "A")
@@ -2929,9 +2929,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cd5408eb-078e-40f5-b911-d2813caf791b/")
+				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
 			)
-			(tstamps "d7d845ab-fe07-40be-bcee-8eb8e940c903")
+			(tstamps "7d2f1238-4d75-4b3f-8a1a-2e9aac586f2c")
 			(units
 				(unit
 					(name "A")
@@ -2984,9 +2984,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cd5408eb-078e-40f5-b911-d2813caf791b/")
+				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
 			)
-			(tstamps "f8df5bc8-2062-425d-9816-3478904c738a")
+			(tstamps "f4e0ddb0-219d-40db-8968-7a540fa0754b")
 			(units
 				(unit
 					(name "A")
@@ -3036,9 +3036,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cd5408eb-078e-40f5-b911-d2813caf791b/")
+				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
 			)
-			(tstamps "18a8f946-ca72-4e94-a017-c48ff5dd16f0")
+			(tstamps "317e091e-9346-401d-b676-289ccdf1d42c")
 			(units
 				(unit
 					(name "A")
@@ -3088,9 +3088,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cd5408eb-078e-40f5-b911-d2813caf791b/")
+				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
 			)
-			(tstamps "ed086454-fa62-45d3-8a44-f552adad40b7")
+			(tstamps "1de00162-7704-4d13-93be-9f3b96441e4a")
 			(units
 				(unit
 					(name "A")
@@ -3140,9 +3140,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cd5408eb-078e-40f5-b911-d2813caf791b/")
+				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
 			)
-			(tstamps "9514f129-c859-4253-b36d-cb02aa4b072f")
+			(tstamps "df654801-e83e-4392-b340-b59bbc3b46e6")
 			(units
 				(unit
 					(name "A")
@@ -3192,9 +3192,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cd5408eb-078e-40f5-b911-d2813caf791b/")
+				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
 			)
-			(tstamps "245df643-aadd-4bab-a2ae-968efb9d8aa0")
+			(tstamps "4126f396-b80d-4de1-984d-5069ac2baf56")
 			(units
 				(unit
 					(name "A")
@@ -3244,9 +3244,9 @@
 			)
 			(sheetpath
 				(names "/07. ADC, Test Points & Spare GPIO/")
-				(tstamps "/cd5408eb-078e-40f5-b911-d2813caf791b/")
+				(tstamps "/cfcbe3c9-758e-4375-9c22-771af582fb2f/")
 			)
-			(tstamps "75f31154-89b0-498d-96e9-aea0846ec429")
+			(tstamps "bbd3970a-1e63-4d4d-b76f-a5adddf262e6")
 			(units
 				(unit
 					(name "A")
@@ -3293,9 +3293,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "e110f2c8-c657-45e5-8680-f4f84fdae20c")
+			(tstamps "a19c3a12-8523-4cac-948a-c27f15fa4f69")
 			(units
 				(unit
 					(name "A")
@@ -3345,9 +3345,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "1c3e8ea2-41f1-4987-a3eb-25aaa8eb5698")
+			(tstamps "17bc9753-5100-4b72-9ce5-f481652493ab")
 			(units
 				(unit
 					(name "A")
@@ -3397,9 +3397,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "41a1917f-ed49-46e3-a3a3-81313931eb80")
+			(tstamps "45981033-69a0-4a1c-87c5-ce5dda25004e")
 			(units
 				(unit
 					(name "A")
@@ -3449,9 +3449,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "bf2997f2-47ff-4248-842a-a6263781725b")
+			(tstamps "bd75f0b4-93de-4fa8-b719-f3dcdead5696")
 			(units
 				(unit
 					(name "A")
@@ -3501,9 +3501,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "723c119e-4f22-48d4-93c2-d3cbd988165f")
+			(tstamps "0888aa4c-c08c-4196-99de-cb6e39c2076f")
 			(units
 				(unit
 					(name "A")
@@ -3553,9 +3553,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "00a665c4-edb0-4a50-a5c9-6c9f636cebf7")
+			(tstamps "a066a546-d8dc-4403-b914-705cec7f491f")
 			(units
 				(unit
 					(name "A")
@@ -3605,9 +3605,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "2965ff65-76ef-43b6-af08-8821cf3ef811")
+			(tstamps "22744391-98fc-4cea-81e4-1b86e3b45368")
 			(units
 				(unit
 					(name "A")
@@ -3657,9 +3657,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "d6db2881-23dd-4ab3-b5ae-4662057713f9")
+			(tstamps "41e843b6-0fec-427b-a851-2c3e3116ee10")
 			(units
 				(unit
 					(name "A")
@@ -3709,9 +3709,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "932a2f97-6735-4725-a36d-a0b08274b67b")
+			(tstamps "7a965c24-14b1-43d7-a8f6-f79b921e203e")
 			(units
 				(unit
 					(name "A")
@@ -3761,9 +3761,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "6e67abbd-f02e-4921-852f-d448e13af86b")
+			(tstamps "5338a48e-60ca-42aa-a651-ed089acceaee")
 			(units
 				(unit
 					(name "A")
@@ -3813,9 +3813,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "af060c0d-2745-4c3d-8ff8-b1a85a4cff7c")
+			(tstamps "e6795aff-bf1b-453d-b0e2-816ea43ec9a8")
 			(units
 				(unit
 					(name "A")
@@ -3865,9 +3865,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "fb6ed2fd-b4b5-492b-872b-4a1652c510e1")
+			(tstamps "801ca1ad-0e6c-46dc-8f22-925cd5c11260")
 			(units
 				(unit
 					(name "A")
@@ -3917,9 +3917,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "db634edc-0786-4f3c-befc-a4c4c2f436a7")
+			(tstamps "60217e52-0844-4151-bed2-03def8c63ded")
 			(units
 				(unit
 					(name "A")
@@ -3969,9 +3969,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "029ee0c7-bacd-4fcc-b37a-35a1f1f911a2")
+			(tstamps "b19ac114-8008-4b33-a71e-caf9b3329865")
 			(units
 				(unit
 					(name "A")
@@ -4036,9 +4036,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "63fea071-b260-4d46-9b69-896a5238038d")
+			(tstamps "79db0495-4404-424c-ae6c-8923946d6982")
 			(units
 				(unit
 					(name "A")
@@ -4094,9 +4094,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "9d8cbef4-11d3-4ccb-9aa0-743843c4d8cc")
+			(tstamps "d64a3ac5-52ca-499c-b8b7-d7185f92c892")
 			(units
 				(unit
 					(name "A")
@@ -4146,9 +4146,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "9875dd3c-9dbc-4216-addb-ab6ff0cf458e")
+			(tstamps "62c57c82-1b1e-40ba-b78b-78f2d63426a8")
 			(units
 				(unit
 					(name "A")
@@ -4198,9 +4198,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "6f60a71f-58fd-4ce9-a5f4-3ac4e011560f")
+			(tstamps "b1d2a550-e18f-4cfe-98d9-f0a37c7d50a3")
 			(units
 				(unit
 					(name "A")
@@ -4250,9 +4250,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "381af325-8e49-4793-aa8f-f877fb7106cc")
+			(tstamps "50b58c05-2dcc-4e40-9996-e2b92881ef44")
 			(units
 				(unit
 					(name "A")
@@ -4302,9 +4302,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "b0bedeba-1bf9-4f9e-9eaa-3643d19034cb")
+			(tstamps "d1ded682-57b9-45c3-ad84-faa7cb03cf3c")
 			(units
 				(unit
 					(name "A")
@@ -4354,9 +4354,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "a224233e-25da-4352-af2b-f90822d0fd2a")
+			(tstamps "dfcbc6aa-efcc-4fde-bd37-0527e064350e")
 			(units
 				(unit
 					(name "A")
@@ -4406,9 +4406,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "182c29b2-302b-49ab-85dc-2a7c358c1344")
+			(tstamps "7f12a279-0035-44a9-9619-075be5f004e5")
 			(units
 				(unit
 					(name "A")
@@ -4752,9 +4752,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "9e399d4b-3cef-4798-aa32-1717f628ee94")
+			(tstamps "dea44ee8-7be1-45ca-a0e8-8bf8327bd294")
 			(units
 				(unit
 					(name "A")
@@ -4816,9 +4816,9 @@
 			)
 			(sheetpath
 				(names "/02. MCU, Clock, USB-C & SWD/")
-				(tstamps "/cec79809-5770-4f6c-a263-3d06d4d14074/")
+				(tstamps "/e286c23e-7135-40f6-aa50-fc8116f43a52/")
 			)
-			(tstamps "1322329f-8e4f-4afb-92a5-a0fd9980ef37")
+			(tstamps "16407af2-5bda-4deb-9118-4477aa4e23b5")
 			(units
 				(unit
 					(name "A")
@@ -4874,9 +4874,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/9353d669-f5cc-48cb-8d2e-3b4cd207f0a2/")
+				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
 			)
-			(tstamps "5c340efa-f6ec-47aa-bd23-eabdf71e41b9")
+			(tstamps "844b79d2-14e9-401a-bfed-c68017e1a579")
 			(units
 				(unit
 					(name "A")
@@ -4926,9 +4926,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/9353d669-f5cc-48cb-8d2e-3b4cd207f0a2/")
+				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
 			)
-			(tstamps "c4ba5da0-bc21-4650-8fb4-b7e31085fc85")
+			(tstamps "95bc78e6-c55c-4f19-bcc7-c5432021a5f2")
 			(units
 				(unit
 					(name "A")
@@ -4978,9 +4978,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/9353d669-f5cc-48cb-8d2e-3b4cd207f0a2/")
+				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
 			)
-			(tstamps "92b89b60-0cb2-4059-ba7e-969c69aff7f4")
+			(tstamps "f159e749-6c40-4460-bf62-beab46c98c9f")
 			(units
 				(unit
 					(name "A")
@@ -5030,9 +5030,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/9353d669-f5cc-48cb-8d2e-3b4cd207f0a2/")
+				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
 			)
-			(tstamps "e7e03354-de49-4283-bd60-ba6687e43aa6")
+			(tstamps "483227c9-acec-408b-9db4-9b8ee62feb56")
 			(units
 				(unit
 					(name "A")
@@ -5082,9 +5082,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/9353d669-f5cc-48cb-8d2e-3b4cd207f0a2/")
+				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
 			)
-			(tstamps "cde8554d-e8dc-46f5-ba6c-86df59a09efb")
+			(tstamps "a60cc54e-3a9f-4058-8e04-910d0fb8d68c")
 			(units
 				(unit
 					(name "A")
@@ -5134,9 +5134,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/9353d669-f5cc-48cb-8d2e-3b4cd207f0a2/")
+				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
 			)
-			(tstamps "146ff806-27f2-40c7-b6fb-b3118c8b5a48")
+			(tstamps "a9842517-30c9-4197-a7c4-bd28e3e0146b")
 			(units
 				(unit
 					(name "A")
@@ -5186,9 +5186,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/9353d669-f5cc-48cb-8d2e-3b4cd207f0a2/")
+				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
 			)
-			(tstamps "075eb5f7-03af-4009-a35a-b6c6d8a0eaa5")
+			(tstamps "2606c71d-5e80-4b8c-b421-9c5f76a64e7c")
 			(units
 				(unit
 					(name "A")
@@ -5238,9 +5238,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/9353d669-f5cc-48cb-8d2e-3b4cd207f0a2/")
+				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
 			)
-			(tstamps "5825175d-ed50-4b05-9a76-b70c20a5fe88")
+			(tstamps "389847a2-a088-498c-8a85-c734091cd927")
 			(units
 				(unit
 					(name "A")
@@ -5290,9 +5290,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/9353d669-f5cc-48cb-8d2e-3b4cd207f0a2/")
+				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
 			)
-			(tstamps "0b7bcf99-8b52-4627-a54b-ff4c56f7b2f8")
+			(tstamps "3dce6df2-e0ff-4fa5-9da4-4a643ab4601a")
 			(units
 				(unit
 					(name "A")
@@ -5366,9 +5366,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/9353d669-f5cc-48cb-8d2e-3b4cd207f0a2/")
+				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
 			)
-			(tstamps "fa60317d-7ede-44d8-9fa8-47efe1a31bcc")
+			(tstamps "a5f62533-dd38-4877-b7aa-340c838c3f84")
 			(units
 				(unit
 					(name "A")
@@ -5442,9 +5442,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/9353d669-f5cc-48cb-8d2e-3b4cd207f0a2/")
+				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
 			)
-			(tstamps "785ca8dd-0365-4e63-9bc8-8ffc78f31925")
+			(tstamps "6e096043-0c1f-4faf-bb61-7e7185575756")
 			(units
 				(unit
 					(name "A")
@@ -5518,9 +5518,9 @@
 			)
 			(sheetpath
 				(names "/03. Dual IMUs, Baro & Flash/")
-				(tstamps "/9353d669-f5cc-48cb-8d2e-3b4cd207f0a2/")
+				(tstamps "/a4c855e6-39d0-45ce-ac23-daab0d6ed130/")
 			)
-			(tstamps "931fa234-f694-445d-9fab-debe27e96504")
+			(tstamps "b96b97da-7e83-4d0a-8c98-9fd036f23b95")
 			(units
 				(unit
 					(name "A")
@@ -5591,9 +5591,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/eb8531b4-1eee-4b16-ac0c-4e74da9149c0/")
+				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
 			)
-			(tstamps "85f4f3a4-cced-422a-b1d1-a41ce54cb2e9")
+			(tstamps "268c11d8-f4c8-4afc-ae51-d16ebec594a7")
 			(units
 				(unit
 					(name "A")
@@ -5646,9 +5646,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/eb8531b4-1eee-4b16-ac0c-4e74da9149c0/")
+				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
 			)
-			(tstamps "fff06e96-0eea-460a-a2c0-bc122b8fdb2e")
+			(tstamps "639b8baa-9578-420f-b41b-8e7ad9914005")
 			(units
 				(unit
 					(name "A")
@@ -5704,9 +5704,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/eb8531b4-1eee-4b16-ac0c-4e74da9149c0/")
+				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
 			)
-			(tstamps "7b8de0e0-7ec5-44a6-8815-4c973ba5094f")
+			(tstamps "0580b486-8c82-4f40-ac0d-9dab029a7109")
 			(units
 				(unit
 					(name "A")
@@ -5759,9 +5759,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/eb8531b4-1eee-4b16-ac0c-4e74da9149c0/")
+				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
 			)
-			(tstamps "b55d76e6-f845-4a4f-9152-de0379c8430d")
+			(tstamps "57b77bbb-a76e-49d4-b606-846e661938a6")
 			(units
 				(unit
 					(name "A")
@@ -5823,9 +5823,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/eb8531b4-1eee-4b16-ac0c-4e74da9149c0/")
+				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
 			)
-			(tstamps "ca6be826-d5a6-4feb-a05f-2850aeef0a79")
+			(tstamps "d830bc7f-3c72-41ce-9497-da9a5485f35a")
 			(units
 				(unit
 					(name "A")
@@ -5875,9 +5875,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/eb8531b4-1eee-4b16-ac0c-4e74da9149c0/")
+				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
 			)
-			(tstamps "69c784e0-5848-4f6f-a19e-0aab0058b8b3")
+			(tstamps "7294ce96-171b-4fca-a54e-96fa884fe2b7")
 			(units
 				(unit
 					(name "A")
@@ -5927,9 +5927,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/eb8531b4-1eee-4b16-ac0c-4e74da9149c0/")
+				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
 			)
-			(tstamps "89a14d42-355f-4f3f-b070-246b988d1e6f")
+			(tstamps "15ca5b5b-ab46-4189-ab6f-76cdba3f73d7")
 			(units
 				(unit
 					(name "A")
@@ -5979,9 +5979,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/eb8531b4-1eee-4b16-ac0c-4e74da9149c0/")
+				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
 			)
-			(tstamps "911967cd-9de8-47e5-8fbc-093839670156")
+			(tstamps "d1e89643-9229-4d22-b455-01426f5fe25b")
 			(units
 				(unit
 					(name "A")
@@ -6088,9 +6088,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/eb8531b4-1eee-4b16-ac0c-4e74da9149c0/")
+				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
 			)
-			(tstamps "ca2c2c94-ecd8-44e0-85ae-76ee7a0e0156")
+			(tstamps "f37772aa-bf8b-4286-8997-d5dfd758c2c5")
 			(units
 				(unit
 					(name "A")
@@ -6155,9 +6155,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/eb8531b4-1eee-4b16-ac0c-4e74da9149c0/")
+				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
 			)
-			(tstamps "1700d462-49f4-4689-9166-b7b0eeb20aa6")
+			(tstamps "b25cac3b-6483-4409-aaae-421d39301445")
 			(units
 				(unit
 					(name "A")
@@ -6219,9 +6219,9 @@
 			)
 			(sheetpath
 				(names "/04. Video, OSD & VTX Power/")
-				(tstamps "/eb8531b4-1eee-4b16-ac0c-4e74da9149c0/")
+				(tstamps "/c6006db3-51a6-45aa-8187-e6e49e8e54fa/")
 			)
-			(tstamps "3b8f4022-7dff-46f8-b1f1-0d912c86c425")
+			(tstamps "db958782-94b9-45cf-8206-6617b4c5f5d4")
 			(units
 				(unit
 					(name "A")
@@ -6271,9 +6271,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "a7e680bd-71f3-449b-9e35-f293004e9b31")
+			(tstamps "f4969746-7081-462e-bf29-f74c48c99da6")
 			(units
 				(unit
 					(name "A")
@@ -6323,9 +6323,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "99c6725f-5042-4472-9477-8828fa084d84")
+			(tstamps "261a1862-418b-49b2-9ce3-95ad607402ca")
 			(units
 				(unit
 					(name "A")
@@ -6375,9 +6375,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "4bc62cae-9be7-46f1-8147-9a4a27f62ab5")
+			(tstamps "2b07e9e5-0828-47ac-bb48-2ea96d396af4")
 			(units
 				(unit
 					(name "A")
@@ -6430,9 +6430,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "57009838-428c-42da-b96c-42f2b830f5ea")
+			(tstamps "1edbe380-ee32-43a7-9e18-1ef9de0676e7")
 			(units
 				(unit
 					(name "A")
@@ -6494,9 +6494,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "865ab29c-57ec-4145-b0cc-866e00678223")
+			(tstamps "c99fea75-e198-4311-ae5a-2fc4031ac991")
 			(units
 				(unit
 					(name "A")
@@ -6552,9 +6552,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "480cf80a-26c1-4190-b32f-037207ab1a92")
+			(tstamps "8f04baad-e30c-4700-a12d-512ca086b03d")
 			(units
 				(unit
 					(name "A")
@@ -6610,9 +6610,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "e7a654a5-a61f-4595-ac15-5ca51aa7ece0")
+			(tstamps "55a8c5cb-46b8-4511-873a-bb9d34fc55a5")
 			(units
 				(unit
 					(name "A")
@@ -6668,9 +6668,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "a42efc53-e42e-4a97-a59e-c16409206575")
+			(tstamps "229009a3-8d7e-4f71-87f5-80250726f320")
 			(units
 				(unit
 					(name "A")
@@ -6726,9 +6726,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "e84ca2f9-af44-4b45-9706-4d6ecd9b69b4")
+			(tstamps "b014574f-d07c-47c9-b617-89b7444349fd")
 			(units
 				(unit
 					(name "A")
@@ -6784,9 +6784,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "07be0ef3-9d8b-489c-bad9-41f1399a69a7")
+			(tstamps "030316b3-29d5-4c8d-bbf2-cd4b68c4e7cf")
 			(units
 				(unit
 					(name "A")
@@ -6839,9 +6839,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "b4d1a3d7-b97e-4f38-9a23-370a2f5d0760")
+			(tstamps "0d3a5e02-28c9-43b2-a2d4-1e11b801053c")
 			(units
 				(unit
 					(name "A")
@@ -6897,9 +6897,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "463f9368-7cea-4968-89ab-236409d74427")
+			(tstamps "b6f1c764-eaa1-4074-a07b-d55761003fe8")
 			(units
 				(unit
 					(name "A")
@@ -6949,9 +6949,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "5c3705d5-fa7f-41e6-b8d8-b008efb9bbbb")
+			(tstamps "680145f8-a5ef-4644-82b8-07400665ee2c")
 			(units
 				(unit
 					(name "A")
@@ -7001,9 +7001,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "4c24e2e0-a28b-4c1d-a2fa-d3e80a5062e4")
+			(tstamps "00c1db64-eb8c-4bcb-a055-823d097701c8")
 			(units
 				(unit
 					(name "A")
@@ -7053,9 +7053,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "cc7429fe-ec0e-415e-8229-db9525d6e8eb")
+			(tstamps "51f8d258-e838-42f4-9295-3bde56ef1d60")
 			(units
 				(unit
 					(name "A")
@@ -7108,9 +7108,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "d54cc950-949d-4c27-b1dd-9b5d6b0c2bc3")
+			(tstamps "b566ea42-4898-416e-bd2b-50d895197a06")
 			(units
 				(unit
 					(name "A")
@@ -7160,9 +7160,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "f374262c-3231-45fb-a03a-619bd28d9f92")
+			(tstamps "7c8ab633-1c15-4bf1-a4a9-9907fc9dbbcc")
 			(units
 				(unit
 					(name "A")
@@ -7209,9 +7209,9 @@
 			)
 			(sheetpath
 				(names "/05. DroneCAN, GPS & UARTs/")
-				(tstamps "/3776d848-2d34-4b35-b2e4-e912b82dd88e/")
+				(tstamps "/f7e77f86-8314-4338-8cf7-66d57f434eaa/")
 			)
-			(tstamps "aa06b9d6-ee7c-4df8-bb11-b6c8362ba05a")
+			(tstamps "15bace7e-9018-4518-8482-ce9591f0bd42")
 			(units
 				(unit
 					(name "A")
@@ -7279,9 +7279,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "b0632b34-5216-43ab-8524-dbd0486d8171")
+			(tstamps "ef461854-8199-4421-85d2-e121bd71e585")
 			(units
 				(unit
 					(name "A")
@@ -7331,9 +7331,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "d8e59248-5ede-4cd0-9859-4921fcb2b2c4")
+			(tstamps "98fb7985-2da7-4dc7-8d0c-7f1724468b79")
 			(units
 				(unit
 					(name "A")
@@ -7401,9 +7401,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "ee72ea77-9312-4666-8278-2f164443c5d9")
+			(tstamps "ba9d402e-7301-48ca-876a-43fd6c9aa327")
 			(units
 				(unit
 					(name "A")
@@ -7459,9 +7459,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "a2a918ab-017e-40de-aec0-5a49b8eb7e65")
+			(tstamps "364459c5-f8fa-403d-8989-b588b0db2ef9")
 			(units
 				(unit
 					(name "A")
@@ -7514,9 +7514,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "911ffc28-8d8f-469f-b612-9d4a05860d4d")
+			(tstamps "69173557-fb98-41f3-9292-1cd9f8242057")
 			(units
 				(unit
 					(name "A")
@@ -7566,9 +7566,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "9e0bb039-f664-475a-9946-41901059f75c")
+			(tstamps "f6fe7794-bcf0-472b-b366-03187ea8bb47")
 			(units
 				(unit
 					(name "A")
@@ -7618,9 +7618,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "dbdbd2a4-2b8e-4a61-916b-88cfc4f8146a")
+			(tstamps "595de97b-9a83-436e-9fd4-a307e1950462")
 			(units
 				(unit
 					(name "A")
@@ -7670,9 +7670,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "9ffb379d-a76c-4de8-8f25-d9a9277c586c")
+			(tstamps "df3a5853-6e83-4a49-8430-046117a244d2")
 			(units
 				(unit
 					(name "A")
@@ -7725,9 +7725,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "9b943703-9950-411d-8285-d58f1bacddbe")
+			(tstamps "d361c7a2-fdbc-4486-845a-e67aa010e9fb")
 			(units
 				(unit
 					(name "A")
@@ -7777,9 +7777,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "bcd6b522-6293-46ff-825c-96954e555deb")
+			(tstamps "8d0b5286-1b0b-4de5-9e0f-17a6b68d7104")
 			(units
 				(unit
 					(name "A")
@@ -7829,9 +7829,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "1d9cb439-14fe-43aa-a4ea-312b2a4d85e5")
+			(tstamps "116acae8-7ad8-4c0b-8f4f-eb22153556a6")
 			(units
 				(unit
 					(name "A")
@@ -7881,9 +7881,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "eddcac9e-ad36-4cd0-8ba1-c2ae7aa6dbb1")
+			(tstamps "eb568e42-6fd5-412a-8fa7-aa8fd96354ae")
 			(units
 				(unit
 					(name "A")
@@ -7933,9 +7933,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "bae43a04-7154-476d-ad3a-ed1b864767c7")
+			(tstamps "c732fc40-90bd-4645-9bc8-b454cefa724c")
 			(units
 				(unit
 					(name "A")
@@ -7985,9 +7985,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "b79ec672-0784-4222-85e3-efd9a304ecb9")
+			(tstamps "8b76476f-83e5-4201-99e1-812491c70a56")
 			(units
 				(unit
 					(name "A")
@@ -8037,9 +8037,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "59708b94-0313-4b29-b383-a201c8acb041")
+			(tstamps "9df803d7-0aad-4bc6-acc8-e3853a17ca7b")
 			(units
 				(unit
 					(name "A")
@@ -8089,9 +8089,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "34c72afb-fa0d-443d-96b2-ff45c2b70763")
+			(tstamps "398b769c-7c5b-44bb-9c78-190281724e80")
 			(units
 				(unit
 					(name "A")
@@ -8141,9 +8141,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "8b96903f-2d76-42d0-97e5-dd67361a7efd")
+			(tstamps "f4f78dbd-8ec4-4a09-9bb8-0053a9e0a0e2")
 			(units
 				(unit
 					(name "A")
@@ -8193,9 +8193,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "37f327f0-2407-4b46-8817-c499801e495e")
+			(tstamps "f58f3cfa-4d02-43b8-a525-1d3d70f4dc2f")
 			(units
 				(unit
 					(name "A")
@@ -8245,9 +8245,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "62bc521f-5c55-4228-947e-e7e60eb9f549")
+			(tstamps "f1af5e33-9e5f-489b-b083-aa42e18d7630")
 			(units
 				(unit
 					(name "A")
@@ -8297,9 +8297,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "92e330a9-482c-4ee6-acbd-54cc283a0f97")
+			(tstamps "2a01a4f2-bdc6-4095-99a2-f1f44c6ab565")
 			(units
 				(unit
 					(name "A")
@@ -8349,9 +8349,9 @@
 			)
 			(sheetpath
 				(names "/06. ESC, Motors, Buzzer & LEDs/")
-				(tstamps "/ed77400e-8fe8-4e12-9926-eaefb1f5a275/")
+				(tstamps "/e04cda01-6704-4df0-bd60-695cfcf90856/")
 			)
-			(tstamps "af5e40bc-592a-4a4b-9994-ab50c0febffd")
+			(tstamps "703e55e2-5df2-4bcb-8191-331be586b523")
 			(units
 				(unit
 					(name "A")
@@ -13325,20 +13325,9 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C39")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "L2")
 				(pin "1")
 				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "L2")
-				(pin "2")
-				(pinfunction "2_2")
 				(pintype "passive")
 			)
 			(node
@@ -13351,24 +13340,6 @@
 				(ref "Q5")
 				(pin "5")
 				(pinfunction "D1_5")
-				(pintype "passive")
-			)
-			(node
-				(ref "Q6")
-				(pin "1")
-				(pinfunction "S1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "Q7")
-				(pin "5")
-				(pinfunction "D1_5")
-				(pintype "passive")
-			)
-			(node
-				(ref "U2")
-				(pin "16")
-				(pinfunction "SW2_16")
 				(pintype "passive")
 			)
 			(node
@@ -13442,6 +13413,40 @@
 		)
 		(net
 			(code "70")
+			(name "Net-(Q6-S1)")
+			(class "Default")
+			(node
+				(ref "C39")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "L2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q6")
+				(pin "1")
+				(pinfunction "S1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q7")
+				(pin "5")
+				(pinfunction "D1_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "16")
+				(pinfunction "SW2_16")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "71")
 			(name "Net-(Q7-G)")
 			(class "Default")
 			(node
@@ -13458,7 +13463,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "72")
 			(name "Net-(U1-BOOT)")
 			(class "Default")
 			(node
@@ -13474,7 +13479,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "73")
 			(name "Net-(U1-FB)")
 			(class "Default")
 			(node
@@ -13495,7 +13500,7 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "74")
 			(name "Net-(U1-RT)")
 			(class "Default")
 			(node
@@ -13511,7 +13516,7 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "75")
 			(name "Net-(U1-SS)")
 			(class "Default")
 			(node
@@ -13527,7 +13532,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "76")
 			(name "Net-(U1-SW1)")
 			(class "Default")
 			(node
@@ -13555,7 +13560,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "77")
 			(name "Net-(U1-VCC)")
 			(class "Default")
 			(node
@@ -13571,7 +13576,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "78")
 			(name "Net-(U2-BOOT1)")
 			(class "Default")
 			(node
@@ -13587,7 +13592,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "79")
 			(name "Net-(U2-BOOT2)")
 			(class "Default")
 			(node
@@ -13603,7 +13608,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "80")
 			(name "Net-(U2-COMP)")
 			(class "Default")
 			(node
@@ -13619,7 +13624,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "81")
 			(name "Net-(U2-FB)")
 			(class "Default")
 			(node
@@ -13640,7 +13645,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "82")
 			(name "Net-(U2-RT_SYNC)")
 			(class "Default")
 			(node
@@ -13656,7 +13661,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "83")
 			(name "Net-(U2-SLOPE)")
 			(class "Default")
 			(node
@@ -13672,7 +13677,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "84")
 			(name "Net-(U2-SS)")
 			(class "Default")
 			(node
@@ -13688,7 +13693,7 @@
 			)
 		)
 		(net
-			(code "84")
+			(code "85")
 			(name "Net-(U2-VCC)")
 			(class "Default")
 			(node
@@ -13704,7 +13709,7 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "86")
 			(name "Net-(U3-FB)")
 			(class "Default")
 			(node
@@ -13725,7 +13730,7 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "87")
 			(name "Net-(U3-SW)")
 			(class "Default")
 			(node
@@ -13742,7 +13747,7 @@
 			)
 		)
 		(net
-			(code "87")
+			(code "88")
 			(name "Net-(U5-VCAP1)")
 			(class "Default")
 			(node
@@ -13758,7 +13763,7 @@
 			)
 		)
 		(net
-			(code "88")
+			(code "89")
 			(name "Net-(U5-VCAP2)")
 			(class "Default")
 			(node
@@ -13774,7 +13779,7 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "90")
 			(name "Net-(U11-XIN)")
 			(class "Default")
 			(node
@@ -13803,7 +13808,7 @@
 			)
 		)
 		(net
-			(code "90")
+			(code "91")
 			(name "Net-(U12-STBY)")
 			(class "Default")
 			(node
@@ -13819,7 +13824,7 @@
 			)
 		)
 		(net
-			(code "91")
+			(code "92")
 			(name "Net-(U16-ILM)")
 			(class "Default")
 			(node
@@ -13835,7 +13840,7 @@
 			)
 		)
 		(net
-			(code "92")
+			(code "93")
 			(name "Net-(U17-ILIM)")
 			(class "Default")
 			(node
@@ -13851,7 +13856,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "94")
 			(name "OSC_IN")
 			(class "Default")
 			(node
@@ -13873,7 +13878,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "95")
 			(name "OSC_OUT")
 			(class "Default")
 			(node
@@ -13895,7 +13900,7 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "96")
 			(name "OSD_CS")
 			(class "Default")
 			(node
@@ -13912,7 +13917,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "97")
 			(name "PA7_SPARE")
 			(class "Default")
 			(node
@@ -13923,7 +13928,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "98")
 			(name "PA15_SPARE")
 			(class "Default")
 			(node
@@ -13934,7 +13939,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "99")
 			(name "PC8_SPARE")
 			(class "Default")
 			(node
@@ -13945,7 +13950,7 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "100")
 			(name "PC9_SPARE")
 			(class "Default")
 			(node
@@ -13956,7 +13961,7 @@
 			)
 		)
 		(net
-			(code "100")
+			(code "101")
 			(name "PC10_SPARE")
 			(class "Default")
 			(node
@@ -13967,7 +13972,7 @@
 			)
 		)
 		(net
-			(code "101")
+			(code "102")
 			(name "PC11_SPARE")
 			(class "Default")
 			(node
@@ -13978,7 +13983,7 @@
 			)
 		)
 		(net
-			(code "102")
+			(code "103")
 			(name "PC12_SPARE")
 			(class "Default")
 			(node
@@ -13989,7 +13994,7 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "104")
 			(name "PC13_SPARE")
 			(class "Default")
 			(node
@@ -14000,7 +14005,7 @@
 			)
 		)
 		(net
-			(code "104")
+			(code "105")
 			(name "PC14_SPARE")
 			(class "Default")
 			(node
@@ -14011,7 +14016,7 @@
 			)
 		)
 		(net
-			(code "105")
+			(code "106")
 			(name "PC15_SPARE")
 			(class "Default")
 			(node
@@ -14022,7 +14027,7 @@
 			)
 		)
 		(net
-			(code "106")
+			(code "107")
 			(name "PD2_SPARE")
 			(class "Default")
 			(node
@@ -14033,7 +14038,7 @@
 			)
 		)
 		(net
-			(code "107")
+			(code "108")
 			(name "PD3_SPARE")
 			(class "Default")
 			(node
@@ -14044,7 +14049,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "109")
 			(name "PD4_SPARE")
 			(class "Default")
 			(node
@@ -14055,7 +14060,7 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "110")
 			(name "PD10_SPARE")
 			(class "Default")
 			(node
@@ -14066,7 +14071,7 @@
 			)
 		)
 		(net
-			(code "110")
+			(code "111")
 			(name "PD11_SPARE")
 			(class "Default")
 			(node
@@ -14077,7 +14082,7 @@
 			)
 		)
 		(net
-			(code "111")
+			(code "112")
 			(name "PD14_SPARE")
 			(class "Default")
 			(node
@@ -14088,7 +14093,7 @@
 			)
 		)
 		(net
-			(code "112")
+			(code "113")
 			(name "PE0_SPARE")
 			(class "Default")
 			(node
@@ -14099,7 +14104,7 @@
 			)
 		)
 		(net
-			(code "113")
+			(code "114")
 			(name "PE1_SPARE")
 			(class "Default")
 			(node
@@ -14110,7 +14115,7 @@
 			)
 		)
 		(net
-			(code "114")
+			(code "115")
 			(name "PE5_SPARE")
 			(class "Default")
 			(node
@@ -14121,7 +14126,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "116")
 			(name "PE6_SPARE")
 			(class "Default")
 			(node
@@ -14132,7 +14137,7 @@
 			)
 		)
 		(net
-			(code "116")
+			(code "117")
 			(name "PE9_SPARE")
 			(class "Default")
 			(node
@@ -14143,7 +14148,7 @@
 			)
 		)
 		(net
-			(code "117")
+			(code "118")
 			(name "PE11_SPARE")
 			(class "Default")
 			(node
@@ -14154,7 +14159,7 @@
 			)
 		)
 		(net
-			(code "118")
+			(code "119")
 			(name "SPI1_MISO")
 			(class "Default")
 			(node
@@ -14171,7 +14176,7 @@
 			)
 		)
 		(net
-			(code "119")
+			(code "120")
 			(name "SPI1_MOSI")
 			(class "Default")
 			(node
@@ -14188,7 +14193,7 @@
 			)
 		)
 		(net
-			(code "120")
+			(code "121")
 			(name "SPI1_SCK")
 			(class "Default")
 			(node
@@ -14205,7 +14210,7 @@
 			)
 		)
 		(net
-			(code "121")
+			(code "122")
 			(name "SPI2_MISO")
 			(class "Default")
 			(node
@@ -14222,7 +14227,7 @@
 			)
 		)
 		(net
-			(code "122")
+			(code "123")
 			(name "SPI2_MOSI")
 			(class "Default")
 			(node
@@ -14239,7 +14244,7 @@
 			)
 		)
 		(net
-			(code "123")
+			(code "124")
 			(name "SPI2_SCK")
 			(class "Default")
 			(node
@@ -14256,7 +14261,7 @@
 			)
 		)
 		(net
-			(code "124")
+			(code "125")
 			(name "SPI3_MISO")
 			(class "Default")
 			(node
@@ -14273,7 +14278,7 @@
 			)
 		)
 		(net
-			(code "125")
+			(code "126")
 			(name "SPI3_MOSI")
 			(class "Default")
 			(node
@@ -14290,7 +14295,7 @@
 			)
 		)
 		(net
-			(code "126")
+			(code "127")
 			(name "SPI3_SCK")
 			(class "Default")
 			(node
@@ -14307,7 +14312,7 @@
 			)
 		)
 		(net
-			(code "127")
+			(code "128")
 			(name "SPI4_MISO")
 			(class "Default")
 			(node
@@ -14324,7 +14329,7 @@
 			)
 		)
 		(net
-			(code "128")
+			(code "129")
 			(name "SPI4_MOSI")
 			(class "Default")
 			(node
@@ -14341,7 +14346,7 @@
 			)
 		)
 		(net
-			(code "129")
+			(code "130")
 			(name "SPI4_SCK")
 			(class "Default")
 			(node
@@ -14358,7 +14363,7 @@
 			)
 		)
 		(net
-			(code "130")
+			(code "131")
 			(name "STAT_LED")
 			(class "Default")
 			(node
@@ -14374,7 +14379,7 @@
 			)
 		)
 		(net
-			(code "131")
+			(code "132")
 			(name "SWCLK")
 			(class "Default")
 			(node
@@ -14391,7 +14396,7 @@
 			)
 		)
 		(net
-			(code "132")
+			(code "133")
 			(name "SWDIO")
 			(class "Default")
 			(node
@@ -14408,7 +14413,7 @@
 			)
 		)
 		(net
-			(code "133")
+			(code "134")
 			(name "UART1_RX")
 			(class "Default")
 			(node
@@ -14425,7 +14430,7 @@
 			)
 		)
 		(net
-			(code "134")
+			(code "135")
 			(name "UART1_TX")
 			(class "Default")
 			(node
@@ -14448,7 +14453,7 @@
 			)
 		)
 		(net
-			(code "135")
+			(code "136")
 			(name "UART2_RX")
 			(class "Default")
 			(node
@@ -14465,7 +14470,7 @@
 			)
 		)
 		(net
-			(code "136")
+			(code "137")
 			(name "UART2_TX")
 			(class "Default")
 			(node
@@ -14482,7 +14487,7 @@
 			)
 		)
 		(net
-			(code "137")
+			(code "138")
 			(name "UART3_RX")
 			(class "Default")
 			(node
@@ -14499,7 +14504,7 @@
 			)
 		)
 		(net
-			(code "138")
+			(code "139")
 			(name "UART3_TX")
 			(class "Default")
 			(node
@@ -14516,7 +14521,7 @@
 			)
 		)
 		(net
-			(code "139")
+			(code "140")
 			(name "UART4_RX")
 			(class "Default")
 			(node
@@ -14533,7 +14538,7 @@
 			)
 		)
 		(net
-			(code "140")
+			(code "141")
 			(name "UART4_TX")
 			(class "Default")
 			(node
@@ -14544,7 +14549,7 @@
 			)
 		)
 		(net
-			(code "141")
+			(code "142")
 			(name "UART6_RX")
 			(class "Default")
 			(node
@@ -14567,7 +14572,7 @@
 			)
 		)
 		(net
-			(code "142")
+			(code "143")
 			(name "UART6_TX")
 			(class "Default")
 			(node
@@ -14584,7 +14589,7 @@
 			)
 		)
 		(net
-			(code "143")
+			(code "144")
 			(name "UART7_RX")
 			(class "Default")
 			(node
@@ -14601,7 +14606,7 @@
 			)
 		)
 		(net
-			(code "144")
+			(code "145")
 			(name "UART7_TX")
 			(class "Default")
 			(node
@@ -14618,7 +14623,7 @@
 			)
 		)
 		(net
-			(code "145")
+			(code "146")
 			(name "USB_DM")
 			(class "Default")
 			(node
@@ -14635,7 +14640,7 @@
 			)
 		)
 		(net
-			(code "146")
+			(code "147")
 			(name "USB_DP")
 			(class "Default")
 			(node
@@ -14652,7 +14657,7 @@
 			)
 		)
 		(net
-			(code "147")
+			(code "148")
 			(name "VBUS_5V")
 			(class "Default")
 			(node
@@ -14675,7 +14680,7 @@
 			)
 		)
 		(net
-			(code "148")
+			(code "149")
 			(name "VDDA")
 			(class "Default")
 			(node
@@ -14698,7 +14703,7 @@
 			)
 		)
 		(net
-			(code "149")
+			(code "150")
 			(name "VTX_PWR_EN")
 			(class "Default")
 			(node
@@ -14720,7 +14725,7 @@
 			)
 		)
 		(net
-			(code "150")
+			(code "151")
 			(name "VTX_VIDEO")
 			(class "Default")
 			(node
@@ -14737,7 +14742,7 @@
 			)
 		)
 		(net
-			(code "151")
+			(code "152")
 			(name "WS2812B_DATA")
 			(class "Default")
 			(node
@@ -14753,7 +14758,7 @@
 			)
 		)
 		(net
-			(code "152")
+			(code "153")
 			(name "unconnected-(Q4-D2-Pad6)")
 			(class "Default")
 			(node
@@ -14764,7 +14769,7 @@
 			)
 		)
 		(net
-			(code "153")
+			(code "154")
 			(name "unconnected-(Q4-D3-Pad7)")
 			(class "Default")
 			(node
@@ -14775,7 +14780,7 @@
 			)
 		)
 		(net
-			(code "154")
+			(code "155")
 			(name "unconnected-(Q4-D4-Pad8)")
 			(class "Default")
 			(node
@@ -14786,7 +14791,7 @@
 			)
 		)
 		(net
-			(code "155")
+			(code "156")
 			(name "unconnected-(Q4-S2-Pad2)")
 			(class "Default")
 			(node
@@ -14797,7 +14802,7 @@
 			)
 		)
 		(net
-			(code "156")
+			(code "157")
 			(name "unconnected-(Q4-S3-Pad3)")
 			(class "Default")
 			(node
@@ -14808,7 +14813,7 @@
 			)
 		)
 		(net
-			(code "157")
+			(code "158")
 			(name "unconnected-(Q5-D2-Pad6)")
 			(class "Default")
 			(node
@@ -14819,7 +14824,7 @@
 			)
 		)
 		(net
-			(code "158")
+			(code "159")
 			(name "unconnected-(Q5-D3-Pad7)")
 			(class "Default")
 			(node
@@ -14830,7 +14835,7 @@
 			)
 		)
 		(net
-			(code "159")
+			(code "160")
 			(name "unconnected-(Q5-D4-Pad8)")
 			(class "Default")
 			(node
@@ -14841,7 +14846,7 @@
 			)
 		)
 		(net
-			(code "160")
+			(code "161")
 			(name "unconnected-(Q5-S2-Pad2)")
 			(class "Default")
 			(node
@@ -14852,7 +14857,7 @@
 			)
 		)
 		(net
-			(code "161")
+			(code "162")
 			(name "unconnected-(Q5-S3-Pad3)")
 			(class "Default")
 			(node
@@ -14863,7 +14868,7 @@
 			)
 		)
 		(net
-			(code "162")
+			(code "163")
 			(name "unconnected-(Q6-D2-Pad6)")
 			(class "Default")
 			(node
@@ -14874,7 +14879,7 @@
 			)
 		)
 		(net
-			(code "163")
+			(code "164")
 			(name "unconnected-(Q6-D3-Pad7)")
 			(class "Default")
 			(node
@@ -14885,7 +14890,7 @@
 			)
 		)
 		(net
-			(code "164")
+			(code "165")
 			(name "unconnected-(Q6-D4-Pad8)")
 			(class "Default")
 			(node
@@ -14896,7 +14901,7 @@
 			)
 		)
 		(net
-			(code "165")
+			(code "166")
 			(name "unconnected-(Q6-S2-Pad2)")
 			(class "Default")
 			(node
@@ -14907,7 +14912,7 @@
 			)
 		)
 		(net
-			(code "166")
+			(code "167")
 			(name "unconnected-(Q6-S3-Pad3)")
 			(class "Default")
 			(node
@@ -14918,7 +14923,7 @@
 			)
 		)
 		(net
-			(code "167")
+			(code "168")
 			(name "unconnected-(Q7-D2-Pad6)")
 			(class "Default")
 			(node
@@ -14929,7 +14934,7 @@
 			)
 		)
 		(net
-			(code "168")
+			(code "169")
 			(name "unconnected-(Q7-D3-Pad7)")
 			(class "Default")
 			(node
@@ -14940,7 +14945,7 @@
 			)
 		)
 		(net
-			(code "169")
+			(code "170")
 			(name "unconnected-(Q7-D4-Pad8)")
 			(class "Default")
 			(node
@@ -14951,7 +14956,7 @@
 			)
 		)
 		(net
-			(code "170")
+			(code "171")
 			(name "unconnected-(Q7-S2-Pad2)")
 			(class "Default")
 			(node
@@ -14962,7 +14967,7 @@
 			)
 		)
 		(net
-			(code "171")
+			(code "172")
 			(name "unconnected-(Q7-S3-Pad3)")
 			(class "Default")
 			(node
@@ -14973,7 +14978,7 @@
 			)
 		)
 		(net
-			(code "172")
+			(code "173")
 			(name "unconnected-(U1-PGOOD-Pad14)")
 			(class "Default")
 			(node
@@ -14984,7 +14989,7 @@
 			)
 		)
 		(net
-			(code "173")
+			(code "174")
 			(name "unconnected-(U2-PGOOD-Pad12)")
 			(class "Default")
 			(node
@@ -14995,7 +15000,7 @@
 			)
 		)
 		(net
-			(code "174")
+			(code "175")
 			(name "unconnected-(U7-INT2-Pad9)")
 			(class "Default")
 			(node
@@ -15006,7 +15011,7 @@
 			)
 		)
 		(net
-			(code "175")
+			(code "176")
 			(name "unconnected-(U8-INT2-Pad9)")
 			(class "Default")
 			(node
@@ -15017,7 +15022,7 @@
 			)
 		)
 		(net
-			(code "176")
+			(code "177")
 			(name "unconnected-(U9-INT-Pad7)")
 			(class "Default")
 			(node
@@ -15028,7 +15033,7 @@
 			)
 		)
 		(net
-			(code "177")
+			(code "178")
 			(name "unconnected-(U11-HSYNC-Pad18)")
 			(class "Default")
 			(node
@@ -15039,7 +15044,7 @@
 			)
 		)
 		(net
-			(code "178")
+			(code "179")
 			(name "unconnected-(U11-LOS-Pad16)")
 			(class "Default")
 			(node
@@ -15050,7 +15055,7 @@
 			)
 		)
 		(net
-			(code "179")
+			(code "180")
 			(name "unconnected-(U11-SAG-Pad24)")
 			(class "Default")
 			(node
@@ -15061,7 +15066,7 @@
 			)
 		)
 		(net
-			(code "180")
+			(code "181")
 			(name "unconnected-(U11-VSYNC-Pad17)")
 			(class "Default")
 			(node
@@ -15072,7 +15077,7 @@
 			)
 		)
 		(net
-			(code "181")
+			(code "182")
 			(name "unconnected-(U11-VSYNC_EXT-Pad26)")
 			(class "Default")
 			(node
@@ -15083,7 +15088,7 @@
 			)
 		)
 		(net
-			(code "182")
+			(code "183")
 			(name "unconnected-(U14-NC-Pad4)")
 			(class "Default")
 			(node
@@ -15094,7 +15099,7 @@
 			)
 		)
 		(net
-			(code "183")
+			(code "184")
 			(name "unconnected-(U15-NC-Pad4)")
 			(class "Default")
 			(node
@@ -15105,7 +15110,7 @@
 			)
 		)
 		(net
-			(code "184")
+			(code "185")
 			(name "unconnected-(U16-FLT-Pad6)")
 			(class "Default")
 			(node
@@ -15116,7 +15121,7 @@
 			)
 		)
 		(net
-			(code "185")
+			(code "186")
 			(name "unconnected-(U17-FAULT-Pad4)")
 			(class "Default")
 			(node

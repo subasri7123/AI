@@ -85,15 +85,14 @@ SYMBOLS = {}
 
 def make_pin(num, name, etype, x, y, angle, length=2.54):
     return f"""      (pin {etype} line (at {x:.2f} {y:.2f} {angle}) (length {length:.2f})
-        (name "{name}" (effects (font (size 1.016 1.016))))
-        (number "{num}" (effects (font (size 1.016 1.016))))
+        (name "{name}" (effects (font (size 1.27 1.27))))
+        (number "{num}" (effects (font (size 1.27 1.27))))
       )"""
 
 def make_ic_symbol(name, ref_prefix, left_pins, right_pins, top_pins=None, bottom_pins=None,
-                   cat="mcu", min_w=20.32, sub_label=None):
+                   cat="mcu", min_w=25.4, sub_label=None):
     top_pins = top_pins or []
     bottom_pins = bottom_pins or []
-    stroke_rgb, fill_rgb = PALETTE[cat]
     pitch = 2.54
     n_lr = max(len(left_pins), len(right_pins), 2)
     n_tb = max(len(top_pins), len(bottom_pins), 0)
@@ -121,21 +120,16 @@ def make_ic_symbol(name, ref_prefix, left_pins, right_pins, top_pins=None, botto
         "top_pins": top_pins, "bottom_pins": bottom_pins,
     }
 
-    extra_txt = ""
-    if sub_label:
-        sub_y = 0.0 if bottom_pins else (-half_h + 1.27)
-        extra_txt = f'\n      (text "{sub_label}" (at 0 {sub_y:.2f} 0) (effects (font (size 0.889 0.889) italic (color {stroke_rgb}))))'
-
     return f"""  (symbol "{name}" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
-    (property "Reference" "{ref_prefix}" (at {-half_w:.2f} {half_h + 3.81:.2f} 0) (effects (font (size 1.27 1.27) bold) (justify left)))
+    (property "Reference" "{ref_prefix}" (at {-half_w:.2f} {half_h + 3.81:.2f} 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "{name}" (at {half_w:.2f} {half_h + 3.81:.2f} 0) (effects (font (size 1.27 1.27)) (justify right)))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "{name}_0_1"
       (rectangle (start {-half_w:.2f} {half_h:.2f}) (end {half_w:.2f} {-half_h:.2f})
-        (stroke (width 0.3048) (type default) (color {stroke_rgb}))
-        (fill (type color) (color {fill_rgb}))
-      ){extra_txt}
+        (stroke (width 0.254) (type default))
+        (fill (type background))
+      )
     )
     (symbol "{name}_1_1"
 {chr(10).join(pin_strs)}
@@ -150,22 +144,22 @@ def make_power_symbol(name, val, is_gnd=False):
         ty = -3.81
     else:
         gfx = """      (polyline (pts (xy -0.762 1.27) (xy 0 2.54) (xy 0.762 1.27))
-        (stroke (width 0.254) (type default) (color 184 115 14 1.0)) (fill (type none)))
+        (stroke (width 0.254) (type default)) (fill (type none)))
       (polyline (pts (xy 0 0) (xy 0 2.54))
-        (stroke (width 0.254) (type default) (color 184 115 14 1.0)) (fill (type none)))"""
-        ty = 3.556
+        (stroke (width 0.254) (type default)) (fill (type none)))"""
+        ty = 3.81
     return f"""  (symbol "{name}" (power) (pin_names (offset 0)) (exclude_from_sim no) (in_bom yes) (on_board yes)
-    (property "Reference" "#PWR" (at 0 -3.81 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Value" "{val}" (at 0 {ty:.3f} 0) (effects (font (size 1.016 1.016) bold)))
-    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.016 1.016)) hide))
+    (property "Reference" "#PWR" (at 0 -3.81 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "{val}" (at 0 {ty:.3f} 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "{name}_0_1"
 {gfx}
     )
     (symbol "{name}_1_1"
       (pin power_in line (at 0 0 90) (length 0)
-        (name "{val}" (effects (font (size 1.016 1.016))))
-        (number "1" (effects (font (size 1.016 1.016))))
+        (name "{val}" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27))))
       )
     )
   )"""
@@ -173,18 +167,18 @@ def make_power_symbol(name, val, is_gnd=False):
 def make_pwr_flag():
     SYMBOLS["PWR_FLAG"] = {"is_power": True, "pins": {"1": ("pwr", "power_out")}}
     return """  (symbol "PWR_FLAG" (power) (pin_names (offset 0)) (exclude_from_sim no) (in_bom no) (on_board no)
-    (property "Reference" "#FLG" (at 0 2.54 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Value" "PWR_FLAG" (at 0 3.81 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.016 1.016)) hide))
+    (property "Reference" "#FLG" (at 0 2.54 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "PWR_FLAG_0_1"
       (polyline (pts (xy 0 0) (xy 0 2.54) (xy -1.016 1.778) (xy 0 1.016))
         (stroke (width 0.254) (type default)) (fill (type none)))
     )
     (symbol "PWR_FLAG_1_1"
       (pin power_out line (at 0 0 90) (length 0)
-        (name "pwr" (effects (font (size 1.016 1.016))))
-        (number "1" (effects (font (size 1.016 1.016))))
+        (name "pwr" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27))))
       )
     )
   )"""
@@ -204,7 +198,10 @@ def make_2pin(name, ref, p1, p2, kind="passive"):
       (polyline (pts (xy -2.54 0) (xy -0.635 0)) (stroke (width 0.2032) (type default)) (fill (type none)))
       (polyline (pts (xy 0.635 0) (xy 2.54 0)) (stroke (width 0.2032) (type default)) (fill (type none)))"""
     elif name == "L":
-        gfx = """      (rectangle (start -2.54 1.016) (end 2.54 -1.016) (stroke (width 0.254) (type default) (color 184 115 14 1.0)) (fill (type color) (color 232 173 81 0.2)))"""
+        gfx = """      (arc (start -2.54 0) (mid -1.905 0.889) (end -1.27 0) (stroke (width 0.254) (type default)) (fill (type none)))
+      (arc (start -1.27 0) (mid -0.635 0.889) (end 0 0) (stroke (width 0.254) (type default)) (fill (type none)))
+      (arc (start 0 0) (mid 0.635 0.889) (end 1.27 0) (stroke (width 0.254) (type default)) (fill (type none)))
+      (arc (start 1.27 0) (mid 1.905 0.889) (end 2.54 0) (stroke (width 0.254) (type default)) (fill (type none)))"""
     elif name in ("D", "TVS", "LED"):
         gfx = """      (polyline (pts (xy -1.27 1.27) (xy -1.27 -1.27) (xy 1.27 0) (xy -1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
       (polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
@@ -212,10 +209,10 @@ def make_2pin(name, ref, p1, p2, kind="passive"):
     else:
         gfx = """      (rectangle (start -2.54 1.27) (end 2.54 -1.27) (stroke (width 0.254) (type default)) (fill (type none)))"""
     return f"""  (symbol "{name}" (pin_names (offset 1.016) hide) (exclude_from_sim no) (in_bom yes) (on_board yes)
-    (property "Reference" "{ref}" (at 0 2.286 0) (effects (font (size 1.143 1.143) bold)))
-    (property "Value" "{name}" (at 0 -2.286 0) (effects (font (size 1.143 1.143))))
-    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.016 1.016)) hide))
+    (property "Reference" "{ref}" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "{name}" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "{name}_0_1"
 {gfx}
     )
@@ -296,7 +293,7 @@ mcu_right = [
     ("79", "PC11_SPARE", "bidirectional"), ("80", "PC12_SPARE", "bidirectional"), ("83", "PD2_SPARE", "bidirectional"),
     ("84", "PD3_SPARE", "bidirectional"), ("85", "PD4_SPARE", "bidirectional"), ("97", "PE0_SPARE", "bidirectional"), ("98", "PE1_SPARE", "bidirectional"),
 ]
-sym_blocks.append(make_ic_symbol("STM32H743VIT6", "U", mcu_left, mcu_right, mcu_top, mcu_bot, cat="mcu", min_w=43.18, sub_label="480 MHz Cortex-M7 | LQFP-100"))
+sym_blocks.append(make_ic_symbol("STM32H743VIT6", "U", mcu_left, mcu_right, mcu_top, mcu_bot, cat="mcu", min_w=66.04))
 
 sym_blocks.append(make_ic_symbol("LM76003RNPR", "U",
     [("3", "EN", "input"), ("4", "RT", "input"), ("5", "SS", "passive"), ("15", "FPWM", "input")],
@@ -408,12 +405,12 @@ CONN_SPECS = [
     ("CONN_JP_2P", [("1", "1", "passive"), ("2", "2", "passive")], "comm", "2P Solder Jumper"),
 ]
 for cname, cpins, ccat, csub in CONN_SPECS:
-    sym_blocks.append(make_ic_symbol(cname, "J", [], cpins, cat=ccat, min_w=20.32 if len(cpins) > 2 else 15.24, sub_label=csub))
+    sym_blocks.append(make_ic_symbol(cname, "J", [], cpins, cat=ccat, min_w=27.94 if len(cpins) > 2 else 22.86))
 
 sym_blocks.append(make_ic_symbol("USB_C_16P", "J", [],
     [("A4", "VBUS (+5V)", "power_out"), ("A6", "DP1", "bidirectional"), ("A7", "DN1", "bidirectional"),
      ("A5", "CC1", "bidirectional"), ("B5", "CC2", "bidirectional"), ("A1", "GND", "power_in"), ("S1", "SHIELD", "passive")],
-    cat="comm", min_w=17.78, sub_label="USB4105 16P"))
+    cat="comm", min_w=22.86))
 
 with open(os.path.join(LIB_DIR, "DRONE_FC_Rev6.kicad_sym"), "w") as f:
     f.write('(kicad_symbol_lib (version 20241209) (generator "DRONE_FC_Rev6_GA")\n')
@@ -454,23 +451,22 @@ class SheetBuilder:
         self.elements = []
         self.hpins = []  # (name, shape, side) for root sheet auto-pin generation
 
-    def text(self, x, y, txt, size=1.27, bold=False, color="24 35 47 1.0"):
+    def text(self, x, y, txt, size=1.27, bold=False, color=None):
         b = " bold" if bold else ""
         self.elements.append(f"""  (text "{txt}" (exclude_from_sim no)
     (at {x:.2f} {y:.2f} 0)
-    (effects (font (size {size:.3f} {size:.3f}){b} (color {color})) (justify left))
+    (effects (font (size {size:.3f} {size:.3f}){b}) (justify left))
     (uuid "{uid()}")
   )""")
 
     def box(self, x1, y1, x2, y2, title=None, cat="graphite"):
-        stroke_rgb, _ = PALETTE[cat]
         self.elements.append(f"""  (rectangle (start {x1:.2f} {y1:.2f}) (end {x2:.2f} {y2:.2f})
-    (stroke (width 0.1524) (type dash) (color {stroke_rgb}))
+    (stroke (width 0.1524) (type dash))
     (fill (type none))
     (uuid "{uid()}")
   )""")
         if title:
-            self.text(x1 + 2.54, y1 + 3.50, title, size=1.397, bold=True, color=stroke_rgb)
+            self.text(x1 + 2.54, y1 + 3.81, title, size=1.524, bold=True)
 
     def wire(self, x1, y1, x2, y2):
         x1, y1, x2, y2 = snap(x1), snap(y1), snap(x2), snap(y2)
@@ -481,20 +477,24 @@ class SheetBuilder:
     (uuid "{uid()}")
   )""")
 
+    def junction(self, x, y):
+        x, y = snap(x), snap(y)
+        self.elements.append(f"""  (junction (at {x:.2f} {y:.2f}) (diameter 0) (color 0 0 0 0) (uuid "{uid()}"))""")
+
     def glabel(self, x, y, name, angle=0, shape="bidirectional"):
         x, y = snap(x), snap(y)
         just = "right" if angle == 180 else "left"
         self.elements.append(f"""  (global_label "{name}" (shape {shape}) (at {x:.2f} {y:.2f} {angle}) (fields_autoplaced yes)
-    (effects (font (size 1.016 1.016)) (justify {just}))
+    (effects (font (size 1.27 1.27)) (justify {just}))
     (uuid "{uid()}")
-    (property "Intersheetrefs" "${{INTERSHEET_REFS}}" (at 0 0 0) (effects (font (size 1.016 1.016)) hide))
+    (property "Intersheetrefs" "${{INTERSHEET_REFS}}" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
   )""")
 
     def hlabel(self, x, y, name, angle=0, shape="bidirectional"):
         x, y = snap(x), snap(y)
         just = "right" if angle == 180 else "left"
         self.elements.append(f"""  (hierarchical_label "{name}" (shape {shape}) (at {x:.2f} {y:.2f} {angle}) (fields_autoplaced yes)
-    (effects (font (size 1.016 1.016) bold) (justify {just}))
+    (effects (font (size 1.27 1.27)) (justify {just}))
     (uuid "{uid()}")
   )""")
 
@@ -508,10 +508,10 @@ class SheetBuilder:
         self.elements.append(f"""  (symbol (lib_id "DRONE_FC_Rev6:{name}") (at {x:.2f} {y:.2f} 0) (unit 1)
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "{uid()}")
-    (property "Reference" "#PWR{PWR_COUNTER[0]:03d}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Value" "{name}" (at {x:.2f} {y + (3.0 if name != 'GND' else -3.0):.2f} 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Datasheet" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) hide))
+    (property "Reference" "#PWR{PWR_COUNTER[0]:03d}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "{name}" (at {x:.2f} {y + (3.81 if name != 'GND' else -3.81):.2f} 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "{uid()}"))
   )""")
 
@@ -521,10 +521,10 @@ class SheetBuilder:
         self.elements.append(f"""  (symbol (lib_id "DRONE_FC_Rev6:PWR_FLAG") (at {x:.2f} {y:.2f} 0) (unit 1)
     (exclude_from_sim no) (in_bom no) (on_board no) (dnp no)
     (uuid "{uid()}")
-    (property "Reference" "#FLG{FLG_COUNTER[0]:02d}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Value" "PWR_FLAG" (at {x:.2f} {y + 3.0:.2f} 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Datasheet" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) hide))
+    (property "Reference" "#FLG{FLG_COUNTER[0]:02d}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG" (at {x:.2f} {y + 3.81:.2f} 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "{uid()}"))
   )""")
 
@@ -538,19 +538,19 @@ class SheetBuilder:
             val_pos = f"(at {x + hw + 1.27:.2f} {y + hh + 1.27:.2f} 0)"
             val_just = " (justify left)"
         else:
-            ref_pos = f"(at {x:.2f} {y - hh - 1.8:.2f} 0)"
+            ref_pos = f"(at {x:.2f} {y - hh - 2.03:.2f} 0)"
             ref_just = ""
-            val_pos = f"(at {x:.2f} {y + hh + 2.2:.2f} 0)"
+            val_pos = f"(at {x:.2f} {y + hh + 2.29:.2f} 0)"
             val_just = ""
         pin_lines = "\n".join([f'    (pin "{p}" (uuid "{uid()}"))' for p in sym["pins"]])
         self.elements.append(f"""  (symbol (lib_id "DRONE_FC_Rev6:{lib_sym}") (at {x:.2f} {y:.2f} {angle}) (unit 1)
     (exclude_from_sim no) (in_bom {'yes' if in_bom else 'no'}) (on_board yes) (dnp {'yes' if dnp else 'no'})
     (uuid "{uid()}")
-    (property "Reference" "{ref}" {ref_pos} (effects (font (size 1.016 1.016) bold){ref_just}))
-    (property "Value" "{val}" {val_pos} (effects (font (size 1.016 1.016)){val_just}))
-    (property "Footprint" "{fp}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Datasheet" "{lc_url}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) hide))
-    (property "MPN" "{mpn}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) hide))
+    (property "Reference" "{ref}" {ref_pos} (effects (font (size 1.27 1.27)){ref_just}))
+    (property "Value" "{val}" {val_pos} (effects (font (size 1.27 1.27)){val_just}))
+    (property "Footprint" "{fp}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "{lc_url}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "{mpn}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
 {pin_lines}
   )""")
         if in_bom:
@@ -598,8 +598,60 @@ class SheetBuilder:
         self.glabel(px + dx, py, name, angle=ang, shape=shape)
 
     def wire_pwr(self, px, py, pname, side="up"):
-        dx, dy = {"up": (0, -5.08), "down": (0, 5.08), "left": (-3.81, 0), "right": (3.81, 0)}[side]
-        self.wire(px, py, px + dx, py + dy)
+        if side == "up":
+            self.wire(px, py, px, py - 5.08)
+            self.pwr(px, py - 5.08, pname)
+        elif side == "down":
+            self.wire(px, py, px, py + 5.08)
+            self.pwr(px, py + 5.08, pname)
+        elif side == "left":
+            self.wire(px, py, px - 5.08, py)
+            dy = 5.08 if pname == "GND" else -5.08
+            self.wire(px - 5.08, py, px - 5.08, py + dy)
+            self.pwr(px - 5.08, py + dy, pname)
+        elif side == "right":
+            self.wire(px, py, px + 5.08, py)
+            dy = 5.08 if pname == "GND" else -5.08
+            self.wire(px + 5.08, py, px + 5.08, py + dy)
+            self.pwr(px + 5.08, py + dy, pname)
+
+    def bus_pwr(self, pin_coords, pname, side="up", offset=6.35):
+        if not pin_coords:
+            return
+        if len(pin_coords) == 1:
+            self.wire_pwr(*pin_coords[0], pname, side=side)
+            return
+        if side in ("up", "down"):
+            by = snap(pin_coords[0][1] - offset) if side == "up" else snap(pin_coords[0][1] + offset)
+            xs = sorted(snap(p[0]) for p in pin_coords)
+            for px, py in pin_coords:
+                self.wire(px, py, px, by)
+            self.wire(xs[0], by, xs[-1], by)
+            for x in xs[1:-1]:
+                self.junction(x, by)
+            mid_x = snap((xs[0] + xs[-1]) / 2)
+            dy = -5.08 if side == "up" else 5.08
+            self.wire(mid_x, by, mid_x, by + dy)
+            if xs[0] < mid_x < xs[-1]:
+                self.junction(mid_x, by)
+            self.pwr(mid_x, by + dy, pname)
+        else:
+            bx = snap(pin_coords[0][0] - offset) if side == "left" else snap(pin_coords[0][0] + offset)
+            ys = sorted(snap(p[1]) for p in pin_coords)
+            for px, py in pin_coords:
+                self.wire(px, py, bx, py)
+            self.wire(bx, ys[0], bx, ys[-1])
+            for y in ys[1:-1]:
+                self.junction(bx, y)
+            dy = 5.08 if pname == "GND" else -5.08
+            end_y = ys[-1] if pname == "GND" else ys[0]
+            self.wire(bx, end_y, bx, end_y + dy)
+            self.pwr(bx, end_y + dy, pname)
+
+    def conn_pwr(self, px, py, pname, is_gnd=False, dx=7.62):
+        self.wire(px, py, px + dx, py)
+        dy = 5.08 if is_gnd else -5.08
+        self.wire(px + dx, py, px + dx, py + dy)
         self.pwr(px + dx, py + dy, pname)
 
 # ==============================================================================
